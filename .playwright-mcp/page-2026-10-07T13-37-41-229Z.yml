@@ -1,0 +1,62 @@
+- generic [ref=e2]:
+  - navigation "Copilot 検索" [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Bing ホームページに移動する" [ref=e7] [cursor=pointer]:
+          - /url: /?FORM=Z9FD1
+          - img [ref=e8]
+        - separator [ref=e13]
+      - button "新しいチャット" [ref=e14] [cursor=pointer]:
+        - img [ref=e16]
+    - button "サインイン" [ref=e19] [cursor=pointer]:
+      - img [ref=e21]
+  - generic [ref=e23]:
+    - navigation "検索フィルター" [ref=e24]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "すべて" [ref=e27] [cursor=pointer]:
+            - /url: /search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&FORM=HDRSC1
+        - listitem [ref=e28]:
+          - link "Web" [ref=e29] [cursor=pointer]:
+            - /url: /search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&webscp=1&FORM=HDRWSC
+        - link "検索":
+          - img
+          - text: 検索
+        - listitem [ref=e30]:
+          - link "画像" [ref=e31] [cursor=pointer]:
+            - /url: /images/search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&FORM=HDRSC3
+        - listitem [ref=e32]:
+          - link "動画" [ref=e33] [cursor=pointer]:
+            - /url: /videos/search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&FORM=HDRSC4
+      - button "さらに表示" [ref=e35] [cursor=pointer]:
+        - text: さらに表示
+        - img [ref=e37]
+    - complementary "アカウント リワードと設定" [ref=e39]:
+      - button "Microsoft Rewards" [ref=e40] [cursor=pointer]:
+        - generic [ref=e42]:
+          - generic [ref=e43]: Rewards
+          - img [ref=e45]
+      - link "ログイン" [ref=e57] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "ログイン" [ref=e60]
+  - generic [ref=e62]:
+    - list [ref=e64]:
+      - listitem [ref=e65]:
+        - generic "あなたが送信しました。 Claude Code Gmail 連携 中小企業 メール自動化" [ref=e67]: Claude Code Gmail 連携 中小企業 メール自動化
+        - iframe [ref=e69]:
+          - main "検索結果" [ref=f6e3]:
+            - generic [ref=f6e4]:
+              - list [ref=f6e5]:
+                - listitem [ref=f6e6]:
+                  - region "Copilot 検索" [ref=f6e10]:
+                    - generic [ref=f6e11]:
+                      - generic [ref=f6e17]: "\"Claude Code Gmail 連携 中小企業 メール自動化\" を検索しています"
+                      - generic [ref=f6e18]: "\"Claude Code Gmail 連携 中小企業 メール自動化\" を検索しています"
+                    - list
+              - list
+              - complementary "追加の検索結果" [ref=f6e19]:
+                - list
+    - generic [ref=e70]:
+      - generic:
+        - status [ref=e71]
+        - textbox "フォローアップを依頼" [ref=e75]

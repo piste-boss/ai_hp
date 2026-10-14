@@ -1,0 +1,335 @@
+- generic [ref=e2]:
+  - navigation "Copilot 検索" [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Bing ホームページに移動する" [ref=e7] [cursor=pointer]:
+          - /url: /?FORM=Z9FD1
+          - img [ref=e8]
+        - separator [ref=e13]
+      - button "新しいチャット" [ref=e14] [cursor=pointer]:
+        - img [ref=e16]
+    - button "サインイン" [ref=e19] [cursor=pointer]:
+      - img [ref=e21]
+  - generic [ref=e23]:
+    - navigation "検索フィルター" [ref=e24]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "すべて" [ref=e27] [cursor=pointer]:
+            - /url: /search?q=Claude%20Code%20%E3%83%9A%E3%83%A9%E3%82%A4%E3%83%81%20%E9%80%A3%E6%90%BA&FORM=HDRSC1
+        - link "検索":
+          - img
+          - text: 検索
+        - listitem [ref=e28]:
+          - link "画像" [ref=e29] [cursor=pointer]:
+            - /url: /images/search?q=Claude%20Code%20%E3%83%9A%E3%83%A9%E3%82%A4%E3%83%81%20%E9%80%A3%E6%90%BA&FORM=HDRSC3
+        - listitem [ref=e30]:
+          - link "動画" [ref=e31] [cursor=pointer]:
+            - /url: /videos/search?q=Claude%20Code%20%E3%83%9A%E3%83%A9%E3%82%A4%E3%83%81%20%E9%80%A3%E6%90%BA&FORM=HDRSC4
+        - listitem [ref=e32]:
+          - link "地図" [ref=e33] [cursor=pointer]:
+            - /url: /maps?q=Claude%20Code%20%E3%83%9A%E3%83%A9%E3%82%A4%E3%83%81%20%E9%80%A3%E6%90%BA&FORM=HDRSC6
+      - button "さらに表示" [ref=e35] [cursor=pointer]:
+        - text: さらに表示
+        - img [ref=e37]
+    - complementary "アカウント リワードと設定" [ref=e39]:
+      - button "Microsoft Rewards" [ref=e58] [cursor=pointer]:
+        - generic [ref=e60]:
+          - generic [ref=e61]: Rewards
+          - img [ref=e63]
+      - link "ログイン" [ref=e40] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "ログイン" [ref=e43]
+  - generic [ref=e45]:
+    - list [ref=e47]:
+      - listitem [ref=e48]:
+        - generic "あなたが送信しました。 Claude Code ペライチ 連携" [ref=e50]: Claude Code ペライチ 連携
+        - iframe [ref=e76]:
+          - main "検索結果" [ref=f28e3]:
+            - generic [ref=f28e4]:
+              - list [ref=f28e5]:
+                - listitem [ref=f28e6]:
+                  - region "Copilot 検索" [ref=f28e10]:
+                    - list
+                    - generic [ref=f28e14]:
+                      - generic [ref=f28e18]:
+                        - heading "Claude Code とペライチは 外部連携（特にブラウザ操作やAPI/MCP）を組み合わせることで、LP作成・更新をAI自動化できるのがポイントです。" [level=2] [ref=f28e19]:
+                          - generic [ref=f28e20]:
+                            - text: Claude Code とペライチは
+                            - strong [ref=f28e21]: 外部連携（特にブラウザ操作やAPI/MCP）を組み合わせることで、LP作成・更新をAI自動化できる
+                            - text: のがポイントです。
+                        - generic [ref=f28e22]:
+                          - heading "✅ まず結論：ペライチは「ブラウザ操作」中心で連携するのが現実的" [level=2] [ref=f28e23]
+                          - generic [ref=f28e24]:
+                            - generic [ref=f28e25]: 検索結果では、Claude Code とペライチを組み合わせて LP を自動生成・更新する方法が紹介されています
+                            - link "ソースの表示 ココナラ" [ref=f28e27] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=b8480a408bc5f156be50b80e6f046dad950680a53bb8cc77d20dc45a1c31ea14JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83Njg3Njc&ntb=1
+                              - button "1 citation" [ref=f28e28]:
+                                - img [ref=f28e30]
+                                - generic [ref=f28e33]: ココナラ
+                            - text: 。
+                            - text: ただしペライチは現時点で
+                            - strong [ref=f28e34]: 公式APIやMCPコネクターを提供していない
+                            - text: ため、Claude Code の外部連携方式のうち、次が主な手段になります。
+                          - heading "Claude Code の外部連携 5 方式（重要度順） ソースの表示 Note" [level=3] [ref=f28e35]:
+                            - generic [ref=f28e36]: Claude Code の外部連携 5 方式（重要度順）
+                            - link "ソースの表示 Note" [ref=f28e38] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=45cd9312b17bdca3733f44e4573b1190d0132b25e2df7a084a0417a1d9612460JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9vcHRpZW5zL24vbjExZGMxY2E2N2YwZA&ntb=1
+                              - button "1 citation" [ref=f28e39]:
+                                - img [ref=f28e41]
+                                - generic [ref=f28e44]: Note
+                          - list [ref=f28e45]:
+                            - listitem [ref=f28e46]:
+                              - generic [ref=f28e47]:
+                                - strong [ref=f28e48]: 標準コネクター
+                                - text: （Notion / Google Drive など）→ ペライチは非対応
+                            - listitem [ref=f28e49]:
+                              - generic [ref=f28e50]:
+                                - strong [ref=f28e51]: カスタム MCP
+                                - text: → ペライチは非対応
+                            - listitem [ref=f28e52]:
+                              - generic [ref=f28e53]:
+                                - strong [ref=f28e54]: API
+                                - text: → ペライチは非対応
+                            - listitem [ref=f28e55]:
+                              - generic [ref=f28e56]:
+                                - strong [ref=f28e57]: CLI
+                                - text: → Webサービスの操作には不向き
+                            - listitem [ref=f28e58]:
+                              - generic [ref=f28e59]:
+                                - text: ✅
+                                - strong [ref=f28e60]: ブラウザ操作（Claude for Chrome）
+                                - text: → ペライチ操作に最適
+                          - generic [ref=f28e61]:
+                            - text: つまり、ペライチ連携は
+                            - strong [ref=f28e62]: Claude Code + Claude for Chrome（ブラウザ自動操作）
+                            - text: が最も実用的です。
+                          - separator [ref=f28e63]
+                          - heading "✅ Claude Code × ペライチ連携の実現方法（実務向け）" [level=2] [ref=f28e64]
+                          - generic [ref=f28e65]:
+                            - generic [ref=f28e66]: 検索結果
+                            - link "ソースの表示 ココナラ" [ref=f28e68] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=b8480a408bc5f156be50b80e6f046dad950680a53bb8cc77d20dc45a1c31ea14JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83Njg3Njc&ntb=1
+                              - button "1 citation" [ref=f28e69]:
+                                - img [ref=f28e71]
+                                - generic [ref=f28e74]: ココナラ
+                            - generic [ref=f28e75]: の内容と、Claude Code の外部連携方式
+                            - link "ソースの表示 Note" [ref=f28e77] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=45cd9312b17bdca3733f44e4573b1190d0132b25e2df7a084a0417a1d9612460JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9vcHRpZW5zL24vbjExZGMxY2E2N2YwZA&ntb=1
+                              - button "1 citation" [ref=f28e78]:
+                                - img [ref=f28e80]
+                                - generic [ref=f28e83]: Note
+                            - text: を組み合わせると、次のワークフローが最適です。
+                          - heading "1. Claude Code で LP の原稿・HTML/CSS を生成する" [level=3] [ref=f28e84]
+                          - list [ref=f28e85]:
+                            - listitem [ref=f28e86]:
+                              - generic [ref=f28e87]: ペライチに載せたい内容（商品説明・構成・画像）を Claude Code に渡す
+                            - listitem [ref=f28e88]:
+                              - generic [ref=f28e89]: Claude Code が HTML や文章を生成
+                            - listitem [ref=f28e90]:
+                              - generic [ref=f28e91]:
+                                - generic [ref=f28e92]: Plan モードで構成案を整理し、必要に応じて修正
+                                - link "ソースの表示 Qiita" [ref=f28e94] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=046466869b8d80db63322c4ac9dfe2b2f5e81f4a28975c7c0ac720e5d977cfb5JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9xaWl0YS5jb20vdXRhbmVzdWtlL2l0ZW1zLzA3Y2ZkYzE3M2VmYTY3ZTI1Zjdm&ntb=1
+                                  - button "1 citation" [ref=f28e95]:
+                                    - img [ref=f28e97]
+                                    - strong [ref=f28e100]: "1"
+                            - listitem [ref=f28e101]:
+                              - generic [ref=f28e107]:
+                                - img [ref=f28e109]
+                                - link "1 ソース" [ref=f28e111]
+                          - heading "2. Claude for Chrome を使ってペライチ編集画面を自動操作する" [level=3] [ref=f28e112]
+                          - generic [ref=f28e113]:
+                            - generic [ref=f28e114]: Claude Code はブラウザ拡張を通じて次の操作が可能です
+                            - link "ソースの表示 Note" [ref=f28e116] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=45cd9312b17bdca3733f44e4573b1190d0132b25e2df7a084a0417a1d9612460JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9vcHRpZW5zL24vbjExZGMxY2E2N2YwZA&ntb=1
+                              - button "1 citation" [ref=f28e117]:
+                                - img [ref=f28e119]
+                                - generic [ref=f28e122]: Note
+                            - text: ：
+                          - list [ref=f28e123]:
+                            - listitem [ref=f28e124]:
+                              - generic [ref=f28e125]: ペライチにログイン
+                            - listitem [ref=f28e126]:
+                              - generic [ref=f28e127]: 新規ページ作成
+                            - listitem [ref=f28e128]:
+                              - generic [ref=f28e129]: テキストブロックへの貼り付け
+                            - listitem [ref=f28e130]:
+                              - generic [ref=f28e131]: 画像アップロード
+                            - listitem [ref=f28e132]:
+                              - generic [ref=f28e133]: ボタンやリンクの設定
+                            - listitem [ref=f28e134]:
+                              - generic [ref=f28e135]: 公開処理
+                          - generic [ref=f28e136]: APIがないサービスでも、ブラウザ操作なら自動化できます。
+                          - heading "3. 更新・改善も Claude Code に任せられる" [level=3] [ref=f28e137]
+                          - list [ref=f28e138]:
+                            - listitem [ref=f28e139]:
+                              - generic [ref=f28e140]: ページURLを渡す
+                            - listitem [ref=f28e141]:
+                              - generic [ref=f28e142]: 「このページを改善して」と依頼
+                            - listitem [ref=f28e143]:
+                              - generic [ref=f28e144]: Claude Code が内容を解析し、改善案を生成
+                            - listitem [ref=f28e145]:
+                              - generic [ref=f28e146]: ブラウザ操作で自動反映
+                          - generic [ref=f28e147]:
+                            - generic [ref=f28e148]: 検索結果
+                            - link "ソースの表示 ココナラ" [ref=f28e150] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=b8480a408bc5f156be50b80e6f046dad950680a53bb8cc77d20dc45a1c31ea14JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83Njg3Njc&ntb=1
+                              - button "1 citation" [ref=f28e151]:
+                                - img [ref=f28e153]
+                                - generic [ref=f28e156]: ココナラ
+                            - text: でも「作成から更新・改善までAIに任せる方法」が解説されています。
+                          - separator [ref=f28e157]
+                          - heading "✅ Claude Code × ペライチ連携のメリット" [level=2] [ref=f28e158]
+                          - list [ref=f28e159]:
+                            - listitem [ref=f28e160]:
+                              - generic [ref=f28e161]:
+                                - strong [ref=f28e163]: 非エンジニアでもLP制作が自動化できる
+                                - link "ソースの表示 ココナラ" [ref=f28e165] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=b8480a408bc5f156be50b80e6f046dad950680a53bb8cc77d20dc45a1c31ea14JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83Njg3Njc&ntb=1
+                                  - button "1 citation" [ref=f28e166]:
+                                    - img [ref=f28e168]
+                                    - strong [ref=f28e171]: "1"
+                            - listitem [ref=f28e172]:
+                              - generic [ref=f28e173]: デザイン案を Claude Code に生成させて、そのままペライチに反映可能
+                            - listitem [ref=f28e174]:
+                              - generic [ref=f28e175]: 更新作業（文言変更・画像差し替え）も自動化できる
+                            - listitem [ref=f28e176]:
+                              - generic [ref=f28e177]:
+                                - generic [ref=f28e178]: FigmaデザインをMCP経由で読み込み、ペライチに寄せることも可能
+                                - link "ソースの表示 Qiita" [ref=f28e180] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=046466869b8d80db63322c4ac9dfe2b2f5e81f4a28975c7c0ac720e5d977cfb5JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9xaWl0YS5jb20vdXRhbmVzdWtlL2l0ZW1zLzA3Y2ZkYzE3M2VmYTY3ZTI1Zjdm&ntb=1
+                                  - button "1 citation" [ref=f28e181]:
+                                    - img [ref=f28e183]
+                                    - strong [ref=f28e186]: "1"
+                            - listitem [ref=f28e187]:
+                              - generic [ref=f28e195]:
+                                - img [ref=f28e197]
+                                - link "2 ソース" [ref=f28e199]
+                          - separator [ref=f28e200]
+                          - heading "✅ 注意点（重要）" [level=2] [ref=f28e201]
+                          - list [ref=f28e202]:
+                            - listitem [ref=f28e203]:
+                              - generic [ref=f28e204]:
+                                - generic [ref=f28e205]:
+                                  - text: ペライチはAPI非対応のため、
+                                  - strong [ref=f28e206]: 完全自動化にはブラウザ操作が必須
+                                - link "ソースの表示 Note" [ref=f28e208] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=45cd9312b17bdca3733f44e4573b1190d0132b25e2df7a084a0417a1d9612460JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9vcHRpZW5zL24vbjExZGMxY2E2N2YwZA&ntb=1
+                                  - button "1 citation" [ref=f28e209]:
+                                    - img [ref=f28e211]
+                                    - strong [ref=f28e214]: "1"
+                            - listitem [ref=f28e215]:
+                              - generic [ref=f28e216]: ブラウザ操作は他方式より精度が落ちるため、最終確認は必要
+                            - listitem [ref=f28e217]:
+                              - generic [ref=f28e218]: 大規模なデザイン変更は、Claude Code 側でHTML案を作ってから貼り付ける方が安定
+                            - listitem [ref=f28e219]:
+                              - generic [ref=f28e225]:
+                                - img [ref=f28e227]
+                                - link "1 ソース" [ref=f28e229]
+                          - separator [ref=f28e230]
+                          - heading "✅ まとめ：最適な連携構成" [level=2] [ref=f28e231]
+                          - table [ref=f28e232]:
+                            - rowgroup [ref=f28e233]:
+                              - row "目的 最適な連携方式" [ref=f28e234]:
+                                - columnheader "目的" [ref=f28e235]:
+                                  - generic [ref=f28e236]: 目的
+                                - columnheader "最適な連携方式" [ref=f28e237]:
+                                  - generic [ref=f28e238]: 最適な連携方式
+                            - rowgroup [ref=f28e239]:
+                              - row "LPの文章生成 Claude Code" [ref=f28e240]:
+                                - cell "LPの文章生成" [ref=f28e241]:
+                                  - generic [ref=f28e242]: LPの文章生成
+                                - cell "Claude Code" [ref=f28e243]:
+                                  - generic [ref=f28e244]: Claude Code
+                              - row "デザイン案生成 Claude Code / Figma MCP ソースの表示 Qiita" [ref=f28e245]:
+                                - cell "デザイン案生成" [ref=f28e246]:
+                                  - generic [ref=f28e247]: デザイン案生成
+                                - cell "Claude Code / Figma MCP ソースの表示 Qiita" [ref=f28e248]:
+                                  - generic [ref=f28e249]:
+                                    - generic [ref=f28e250]: Claude Code / Figma MCP
+                                    - link "ソースの表示 Qiita" [ref=f28e252] [cursor=pointer]:
+                                      - /url: https://www.bing.com/ck/a?!&&p=046466869b8d80db63322c4ac9dfe2b2f5e81f4a28975c7c0ac720e5d977cfb5JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9xaWl0YS5jb20vdXRhbmVzdWtlL2l0ZW1zLzA3Y2ZkYzE3M2VmYTY3ZTI1Zjdm&ntb=1
+                                      - button "1 citation" [ref=f28e253]:
+                                        - img [ref=f28e255]
+                                        - strong [ref=f28e258]: "1"
+                              - row "ペライチへの反映 ✅ Claude for Chrome（ブラウザ操作） ソースの表示 Note" [ref=f28e259]:
+                                - cell "ペライチへの反映" [ref=f28e260]:
+                                  - generic [ref=f28e261]: ペライチへの反映
+                                - cell "✅ Claude for Chrome（ブラウザ操作） ソースの表示 Note" [ref=f28e262]:
+                                  - generic [ref=f28e263]:
+                                    - generic [ref=f28e264]: ✅ Claude for Chrome（ブラウザ操作）
+                                    - link "ソースの表示 Note" [ref=f28e266] [cursor=pointer]:
+                                      - /url: https://www.bing.com/ck/a?!&&p=45cd9312b17bdca3733f44e4573b1190d0132b25e2df7a084a0417a1d9612460JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9vcHRpZW5zL24vbjExZGMxY2E2N2YwZA&ntb=1
+                                      - button "1 citation" [ref=f28e267]:
+                                        - img [ref=f28e269]
+                                        - strong [ref=f28e272]: "1"
+                              - row "更新・改善 Claude Code + ブラウザ操作" [ref=f28e273]:
+                                - cell "更新・改善" [ref=f28e274]:
+                                  - generic [ref=f28e275]: 更新・改善
+                                - cell "Claude Code + ブラウザ操作" [ref=f28e276]:
+                                  - generic [ref=f28e277]: Claude Code + ブラウザ操作
+                              - row "完全自動化 Claude Code + Chrome拡張 + ペライチ編集画面" [ref=f28e278]:
+                                - cell "完全自動化" [ref=f28e279]:
+                                  - generic [ref=f28e280]: 完全自動化
+                                - cell "Claude Code + Chrome拡張 + ペライチ編集画面" [ref=f28e281]:
+                                  - generic [ref=f28e282]: Claude Code + Chrome拡張 + ペライチ編集画面
+                              - row "2 ソース" [ref=f28e283]:
+                                - cell "2 ソース" [ref=f28e284]:
+                                  - generic [ref=f28e292]:
+                                    - img [ref=f28e294]
+                                    - link "2 ソース" [ref=f28e296]
+                          - separator [ref=f28e297]
+                          - heading "✅ 次に知りたい内容を1つ教えてください" [level=2] [ref=f28e298]
+                          - generic [ref=f28e299]: どれを深掘りしましょう？
+                          - list [ref=f28e300]:
+                            - listitem [ref=f28e301]:
+                              - generic [ref=f28e302]:
+                                - text: ペライチを Claude Code で
+                                - strong [ref=f28e303]: 完全自動更新する手順
+                            - listitem [ref=f28e304]:
+                              - generic [ref=f28e305]:
+                                - text: Claude Code に
+                                - strong [ref=f28e306]: LP構成を作らせるプロンプト例
+                            - listitem [ref=f28e307]:
+                              - generic [ref=f28e308]:
+                                - text: Claude for Chrome を使った
+                                - strong [ref=f28e309]: 自動操作の設定方法
+                            - listitem [ref=f28e310]:
+                              - generic [ref=f28e311]:
+                                - text: Figmaデザイン → ペライチ反映の
+                                - strong [ref=f28e312]: 高精度ワークフロー
+                          - generic [ref=f28e313]: どれが必要ですか？
+                      - generic [ref=f28e315]:
+                        - link "ココナラ Claude Code × ペライチ連携でLP・ホームページ作成をAI自動化 ... この記事では、Anthropic公式のAIコーディングツール Claude Code と、ノーコードでLP・ホームページが作れるペライチを組み合わせ、ページの作成から更新・改善までをAIに任せる方法を、非エンジニアの方にも分かるように解説します。" [ref=f28e317] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=b8480a408bc5f156be50b80e6f046dad950680a53bb8cc77d20dc45a1c31ea14JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83Njg3Njc&ntb=1
+                          - generic [ref=f28e318]:
+                            - generic [ref=f28e321]: ココナラ
+                            - generic [ref=f28e323]: Claude Code × ペライチ連携でLP・ホームページ作成をAI自動化 ...
+                            - generic [ref=f28e324]: この記事では、Anthropic公式のAIコーディングツール Claude Code と、ノーコードでLP・ホームページが作れるペライチを組み合わせ、ページの作成から更新・改善までをAIに任せる方法を、非エンジニアの方にも分かるように解説します。
+                        - link "Qiita 【2026完全版】Claude Code を2時間でゼロから実務レベル ... この記事では、これまでXで分けて整理していた Claude Code の基礎編 と 中級編 をまとめて、インストールや基本操作から、Figma MCP 連携、コンテキスト管理、CLAUDE.md、Hook、Skill、Subagent、Plugin といった応用機能・高度拡張までを一気に整理します。" [ref=f28e326] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=046466869b8d80db63322c4ac9dfe2b2f5e81f4a28975c7c0ac720e5d977cfb5JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9xaWl0YS5jb20vdXRhbmVzdWtlL2l0ZW1zLzA3Y2ZkYzE3M2VmYTY3ZTI1Zjdm&ntb=1
+                          - generic [ref=f28e327]:
+                            - generic [ref=f28e330]: Qiita
+                            - generic [ref=f28e332]: 【2026完全版】Claude Code を2時間でゼロから実務レベル ...
+                            - generic [ref=f28e333]: この記事では、これまでXで分けて整理していた Claude Code の基礎編 と 中級編 をまとめて、インストールや基本操作から、Figma MCP 連携、コンテキスト管理、CLAUDE.md、Hook、Skill、Subagent、Plugin といった応用機能・高度拡張までを一気に整理します。
+                        - link "Note Claude Code の本当の力は外部連携にある ── 5 方式の ... Claude Code をローカルファイル操作だけで使っているなら、それは性能の一部しか活かせていません。 本稿では Claude Code が外部サービスと連携する 5 つの方式（コネクター・MCP・API・CLI・ブラウザ操作）の使い分けと、組み合わせ実例を整理します。" [ref=f28e335] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=45cd9312b17bdca3733f44e4573b1190d0132b25e2df7a084a0417a1d9612460JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9vcHRpZW5zL24vbjExZGMxY2E2N2YwZA&ntb=1
+                          - generic [ref=f28e336]:
+                            - generic [ref=f28e339]: Note
+                            - generic [ref=f28e341]: Claude Code の本当の力は外部連携にある ── 5 方式の ...
+                            - generic [ref=f28e342]: Claude Code をローカルファイル操作だけで使っているなら、それは性能の一部しか活かせていません。 本稿では Claude Code が外部サービスと連携する 5 つの方式（コネクター・MCP・API・CLI・ブラウザ操作）の使い分けと、組み合わせ実例を整理します。
+              - list
+              - complementary "追加の検索結果" [ref=f28e343]:
+                - list
+        - generic [ref=e77]:
+          - generic [ref=e79]:
+            - button "いいね!" [ref=e80]:
+              - img [ref=e81]
+            - button "興味なし" [ref=e83]:
+              - img [ref=e84]
+          - button "AI 免責事項" [ref=e87] [cursor=pointer]:
+            - img [ref=e88]
+    - generic [ref=e52]:
+      - generic:
+        - status [ref=e92]
+        - textbox "フォローアップを依頼" [ref=e56]

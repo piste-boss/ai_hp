@@ -1,0 +1,137 @@
+- generic [ref=e2]:
+  - navigation "Copilot 検索" [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Bing ホームページに移動する" [ref=e7] [cursor=pointer]:
+          - /url: /?FORM=Z9FD1
+          - img [ref=e8]
+        - separator [ref=e13]
+      - button "新しいチャット" [ref=e14] [cursor=pointer]:
+        - img [ref=e16]
+    - button "サインイン" [ref=e19] [cursor=pointer]:
+      - img [ref=e21]
+  - generic [ref=e23]:
+    - navigation "検索フィルター" [ref=e24]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "すべて" [ref=e27] [cursor=pointer]:
+            - /url: /search?q=Claude%20Instagram%20%E9%80%A3%E6%90%BA%20%E5%88%86%E6%9E%90&FORM=HDRSC1
+        - listitem [ref=e28]:
+          - link "Web" [ref=e29] [cursor=pointer]:
+            - /url: /search?q=Claude%20Instagram%20%E9%80%A3%E6%90%BA%20%E5%88%86%E6%9E%90&webscp=1&FORM=HDRWSC
+        - link "検索":
+          - img
+          - text: 検索
+        - listitem [ref=e30]:
+          - link "画像" [ref=e31] [cursor=pointer]:
+            - /url: /images/search?q=Claude%20Instagram%20%E9%80%A3%E6%90%BA%20%E5%88%86%E6%9E%90&FORM=HDRSC3
+        - listitem [ref=e32]:
+          - link "動画" [ref=e33] [cursor=pointer]:
+            - /url: /videos/search?q=Claude%20Instagram%20%E9%80%A3%E6%90%BA%20%E5%88%86%E6%9E%90&FORM=HDRSC4
+      - button "さらに表示" [ref=e35] [cursor=pointer]:
+        - text: さらに表示
+        - img [ref=e37]
+    - complementary "アカウント リワードと設定" [ref=e39]:
+      - button "Microsoft Rewards" [ref=e58] [cursor=pointer]:
+        - generic [ref=e60]:
+          - generic [ref=e61]: Rewards
+          - img [ref=e63]
+      - link "ログイン" [ref=e40] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "ログイン" [ref=e43]
+  - generic [ref=e45]:
+    - list [ref=e47]:
+      - listitem [ref=e48]:
+        - generic "あなたが送信しました。 Claude Instagram 連携 分析" [ref=e50]: Claude Instagram 連携 分析
+        - iframe [ref=e76]:
+          - main "検索結果" [ref=f24e3]:
+            - generic [ref=f24e4]:
+              - list [ref=f24e5]:
+                - listitem [ref=f24e6]:
+                  - region "Copilot 検索" [ref=f24e10]:
+                    - list
+                    - generic [ref=f24e14]:
+                      - generic [ref=f24e19]:
+                        - generic [ref=f24e20]: ClaudeはAIアシスタントで、Instagramを直接操作する公式APIとの統合を活用することで投稿の分析やフォロワー情報の統計、エンゲージメントの確認などが可能です。以下に連携方法と分析の基本的な内容を説明します。
+                        - heading "1. Instagram APIとの連携" [level=2] [ref=f24e21]
+                        - generic [ref=f24e22]:
+                          - text: Instagramの投稿やアカウント情報を取得するには
+                          - strong [ref=f24e23]: Instagram Graph API
+                          - text: が必要です。基本手順は以下の通りです。
+                        - code [ref=f24e25]: 1. Facebook 開発者アカウントを作成 2. Facebookアプリを作成し、Instagram Basic Display API または Instagram Graph API を有効化 3. アクセストークンを取得（長期トークン推奨） 4. ClaudeからAPIリクエストを送れるよう設定
+                        - list [ref=f24e26]:
+                          - listitem [ref=f24e27]:
+                            - generic [ref=f24e28]: アクセストークンを使ってユーザーメディア、コメント、フォロワー数などの情報を取得可能。
+                          - listitem [ref=f24e29]:
+                            - generic [ref=f24e30]: ClaudeはPythonやNode.jsのスクリプトからHTTPリクエストでInstagram APIを呼び出せます。
+                        - heading "Python例（Instagram Graph API）" [level=3] [ref=f24e31]
+                        - code [ref=f24e33]: "# Python: requestsを使用してInstagramメディア取得 import requests ACCESS_TOKEN = \"YOUR_INSTAGRAM_ACCESS_TOKEN\" USER_ID = \"YOUR_INSTAGRAM_USER_ID\" URL = f\"https://graph.instagram.com/{USER_ID}/media?fields=id,caption,media_type,media_url,timestamp,like_count,comments_count&access_token={ACCESS_TOKEN}\" response = requests.get(URL) data = response.json() # 投稿ごとの簡単な分析表示 for post in data.get('data', []): print(f\"ID: {post['id']}, Likes: {post.get('like_count', 0)}, Comments: {post.get('comments_count', 0)}\")"
+                        - list [ref=f24e34]:
+                          - listitem [ref=f24e35]:
+                            - generic [ref=f24e36]: 上記で投稿ごとの「いいね数」「コメント数」を取得可能。
+                          - listitem [ref=f24e37]:
+                            - generic [ref=f24e38]: Claudeにこの結果を渡せば、自然言語で投稿分析やグラフ化も可能。
+                        - heading "2. 分析可能な内容" [level=2] [ref=f24e39]
+                        - generic [ref=f24e40]: Claudeを活用して以下の分析が行えます：
+                        - list [ref=f24e41]:
+                          - listitem [ref=f24e42]:
+                            - generic [ref=f24e43]: 投稿のエンゲージメント率（いいね＋コメント÷フォロワー数）
+                          - listitem [ref=f24e44]:
+                            - generic [ref=f24e45]: ユーザーのアクティブ時間帯分析
+                          - listitem [ref=f24e46]:
+                            - generic [ref=f24e47]: ハッシュタグの有効度や関連性分析
+                          - listitem [ref=f24e48]:
+                            - generic [ref=f24e49]: テキスト分析（キャプションの感情分析やトピック分類）
+                        - heading "3. 注意点" [level=2] [ref=f24e50]
+                        - list [ref=f24e51]:
+                          - listitem [ref=f24e52]:
+                            - generic [ref=f24e53]: Instagramのプライバシー規約を厳守する必要があります。
+                          - listitem [ref=f24e54]:
+                            - generic [ref=f24e55]: 連携には公式APIが必須で、個人アカウントでは利用制限に注意。
+                          - listitem [ref=f24e56]:
+                            - generic [ref=f24e57]: 長期運用ではアクセストークンのリフレッシュが必要です。
+                        - heading "まとめ" [level=2] [ref=f24e58]
+                        - generic [ref=f24e59]:
+                          - text: ClaudeとInstagramを連携することで、AIによる投稿分析やフォロワー動向の把握が可能です。ポイントは
+                          - strong [ref=f24e60]: Instagram Graph APIを使って安全にデータを取得し、Claudeが分析・可視化できる形に整えること
+                          - text: です。
+                        - generic [ref=f24e61]: これらの手順を踏むことで、投稿効率やマーケティング戦略の改善につなげられます。
+                      - generic [ref=f24e63]:
+                        - link "Note 【2026年版】ClaudeでSNS運用を完全自動化する方法｜有料 ... しかし現在は、 Claude、Claude Code、各SNSの公式API を組み合わせることで、これらの作業の多くを自動化できます。 今回作成するシステムでは、毎日決まった時間になるとClaudeが自動的に起動し、次の処理を行います。 一度仕組みを作れば、毎日SNSの文章を考えて、各アプリを開き、投稿時間を設定する必要はありません。 この記事では、Clau…" [ref=f24e65] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=dd3b470cfd5545626b0f149853c480f19233e005cf718d647e867647e35fa8b1JmltdHM9MTc5MTMzMTIwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9tYWtlbWVtby9uL25iODgwOTJkNzcwNDc&ntb=1
+                          - generic [ref=f24e66]:
+                            - generic [ref=f24e69]: Note
+                            - generic [ref=f24e71]: 【2026年版】ClaudeでSNS運用を完全自動化する方法｜有料 ...
+                            - generic [ref=f24e72]: しかし現在は、 Claude、Claude Code、各SNSの公式API を組み合わせることで、これらの作業の多くを自動化できます。 今回作成するシステムでは、毎日決まった時間になるとClaudeが自動的に起動し、次の処理を行います。 一度仕組みを作れば、毎日SNSの文章を考えて、各アプリを開き、投稿時間を設定する必要はありません。 この記事では、Clau…
+                        - link "shiftb.dev Claude CodeでInstagram投稿を完全自動化する方法【Pencil ... Claude CodeとPencil MCP、Meta Graph APIを組み合わせて、Instagramカルーセル投稿の企画からデザイン・投稿までをエージェントに任せる自動化フローを、実装コード付きで解説します。" [ref=f24e74] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=265f3c95cbb45f54620b2f12191711ac84d8b853ce2c613a300d5ceeeb82a8cbJmltdHM9MTc5MTMzMTIwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9zaGlmdGIuZGV2L2FydGljbGVzL2luc3RhZ3JhbS1hdXRvbWF0aW9uLWNsYXVkZS1jb2Rl&ntb=1
+                          - generic [ref=f24e75]:
+                            - generic [ref=f24e78]: shiftb.dev
+                            - generic [ref=f24e80]: Claude CodeでInstagram投稿を完全自動化する方法【Pencil ...
+                            - generic [ref=f24e81]: Claude CodeとPencil MCP、Meta Graph APIを組み合わせて、Instagramカルーセル投稿の企画からデザイン・投稿までをエージェントに任せる自動化フローを、実装コード付きで解説します。
+                        - link "ココナラ Claude Code × Instagram連携で投稿・コメント・分析をAI自動化 ... この記事では、AnthropicのAIコーディングツール「Claude Code」と、集客に欠かせない「Instagram」を組み合わせ、投稿キャプションの作成、投稿企画、コメント返信の下書き、ストーリーズ・リールの構成案づくり、反応データの分析までを非エンジニアでも効率 ..." [ref=f24e83] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=b3beb81b0d101247c1fdb67b60002975d578b945018b3a48845e45c65419cdb6JmltdHM9MTc5MTMzMTIwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NjE2Nzc&ntb=1
+                          - generic [ref=f24e84]:
+                            - generic [ref=f24e87]: ココナラ
+                            - generic [ref=f24e89]: Claude Code × Instagram連携で投稿・コメント・分析をAI自動化 ...
+                            - generic [ref=f24e90]: この記事では、AnthropicのAIコーディングツール「Claude Code」と、集客に欠かせない「Instagram」を組み合わせ、投稿キャプションの作成、投稿企画、コメント返信の下書き、ストーリーズ・リールの構成案づくり、反応データの分析までを非エンジニアでも効率 ...
+                        - button "すべてのリンクを表示" [ref=f24e95]:
+                          - generic [ref=f24e96]: すべて表示
+              - list
+              - complementary "追加の検索結果" [ref=f24e97]:
+                - list
+        - generic [ref=e77]:
+          - generic [ref=e79]:
+            - button "いいね!" [ref=e80]:
+              - img [ref=e81]
+            - button "興味なし" [ref=e83]:
+              - img [ref=e84]
+          - button "AI 免責事項" [ref=e87] [cursor=pointer]:
+            - img [ref=e88]
+    - generic [ref=e52]:
+      - generic:
+        - status [ref=e92]
+        - generic [ref=e54]:
+          - textbox "フォローアップを依頼" [active] [ref=e56]
+          - button "送信" [disabled] [ref=e94]:
+            - img [ref=e95]

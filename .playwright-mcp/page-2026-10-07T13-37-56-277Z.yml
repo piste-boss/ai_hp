@@ -1,0 +1,140 @@
+- generic [ref=e2]:
+  - navigation "Copilot 検索" [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Bing ホームページに移動する" [ref=e7] [cursor=pointer]:
+          - /url: /?FORM=Z9FD1
+          - img [ref=e8]
+        - separator [ref=e13]
+      - button "新しいチャット" [ref=e14] [cursor=pointer]:
+        - img [ref=e16]
+    - button "サインイン" [ref=e19] [cursor=pointer]:
+      - img [ref=e21]
+  - generic [ref=e23]:
+    - navigation "検索フィルター" [ref=e24]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "すべて" [ref=e27] [cursor=pointer]:
+            - /url: /search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&FORM=HDRSC1
+        - listitem [ref=e28]:
+          - link "Web" [ref=e29] [cursor=pointer]:
+            - /url: /search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&webscp=1&FORM=HDRWSC
+        - link "検索":
+          - img
+          - text: 検索
+        - listitem [ref=e30]:
+          - link "画像" [ref=e31] [cursor=pointer]:
+            - /url: /images/search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&FORM=HDRSC3
+        - listitem [ref=e32]:
+          - link "動画" [ref=e33] [cursor=pointer]:
+            - /url: /videos/search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&FORM=HDRSC4
+      - button "さらに表示" [ref=e35] [cursor=pointer]:
+        - text: さらに表示
+        - img [ref=e37]
+    - complementary "アカウント リワードと設定" [ref=e39]:
+      - button "Microsoft Rewards" [ref=e40] [cursor=pointer]:
+        - generic [ref=e77]:
+          - generic [ref=e78]: Rewards
+          - img [ref=e80]
+      - link "ログイン" [ref=e57] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "ログイン" [ref=e60]
+  - generic [ref=e62]:
+    - list [ref=e64]:
+      - listitem [ref=e65]:
+        - generic "あなたが送信しました。 Claude Code Gmail 連携 中小企業 メール自動化" [ref=e67]: Claude Code Gmail 連携 中小企業 メール自動化
+        - iframe [ref=e93]:
+          - main "検索結果" [ref=f8e3]:
+            - generic [ref=f8e4]:
+              - list [ref=f8e5]:
+                - listitem [ref=f8e6]:
+                  - region "Copilot 検索" [ref=f8e10]:
+                    - list
+                    - generic [ref=f8e14]:
+                      - generic [ref=f8e19]:
+                        - generic [ref=f8e20]: 中小企業ではメールの自動処理が業務効率化に大きく役立ちます。以下はClaude（AIモデル）とGmailを連携して自動返信・メール整理を行う方法の例です。
+                        - heading "必要な環境とライブラリ" [level=2] [ref=f8e21]
+                        - code [ref=f8e23]: pip install google-api-python-client google-auth-httplib2 google-auth-oauthlib openai
+                        - list [ref=f8e24]:
+                          - listitem [ref=f8e25]:
+                            - generic [ref=f8e26]:
+                              - code [ref=f8e27]: google-api-python-client
+                              - text: ：Gmail APIと通信するため。
+                          - listitem [ref=f8e28]:
+                            - generic [ref=f8e29]:
+                              - code [ref=f8e30]: google-auth-xxxx
+                              - text: ：Google認証に必要。
+                          - listitem [ref=f8e31]:
+                            - generic [ref=f8e32]:
+                              - code [ref=f8e33]: openai
+                              - text: ：Claude APIやOpenAI互換APIを利用する場合に使用。
+                        - heading "Gmail APIのセットアップ" [level=2] [ref=f8e34]
+                        - list [ref=f8e35]:
+                          - listitem [ref=f8e36]:
+                            - generic [ref=f8e37]: Google Cloud Consoleでプロジェクトを作成
+                          - listitem [ref=f8e38]:
+                            - generic [ref=f8e39]: Gmail APIを有効化
+                          - listitem [ref=f8e40]:
+                            - generic [ref=f8e41]:
+                              - text: OAuth 2.0クライアントIDを作成して
+                              - code [ref=f8e42]: credentials.json
+                              - text: を取得
+                          - listitem [ref=f8e43]:
+                            - generic [ref=f8e44]: 下記のコードで認証とメール取得を実装
+                        - code [ref=f8e46]: "# Python from google_auth_oauthlib.flow import InstalledAppFlow from googleapiclient.discovery import build import base64 import email # Gmailスコープ SCOPES = ['https://www.googleapis.com/auth/gmail.modify'] # 認証フロー flow = InstalledAppFlow.from_client_secrets_file('credentials.json', SCOPES) creds = flow.run_local_server(port=0) service = build('gmail', 'v1', credentials=creds) # 未読メール取得 results = service.users().messages().list(userId='me', labelIds=['INBOX'], q='is:unread').execute() messages = results.get('messages', []) for msg in messages: msg_data = service.users().messages().get(userId='me', id=msg['id']).execute() msg_str = base64.urlsafe_b64decode(msg_data['payload']['body']['data'].encode('ASCII')).decode('utf-8') print(msg_str)"
+                        - heading "Claudeを使った自動返信生成例" [level=2] [ref=f8e47]
+                        - code [ref=f8e49]: "# Claude API例：pseudoコード import openai openai.api_key = \"YOUR_CLAUDE_API_KEY\" def generate_reply(email_text): response = openai.Completion.create( model=\"claude-v1\", prompt=f\"以下のメールに対するビジネス向け丁寧な返信を書いてください: {email_text}\", max_tokens=200 ) return response.choices[0].text.strip()"
+                        - heading "自動返信送信" [level=2] [ref=f8e50]
+                        - code [ref=f8e52]: "from email.mime.text import MIMEText def send_reply(to_email, subject, body_text): message = MIMEText(body_text) message['to'] = to_email message['subject'] = \"Re: \" + subject raw = base64.urlsafe_b64encode(message.as_bytes()).decode() service.users().messages().send(userId='me', body={'raw': raw}).execute()"
+                        - heading "活用ポイント" [level=2] [ref=f8e53]
+                        - list [ref=f8e54]:
+                          - listitem [ref=f8e55]:
+                            - generic [ref=f8e56]: 事前にテンプレートとAIを組み合わせることで、簡単な問い合わせやフォローアップを自動化可能
+                          - listitem [ref=f8e57]:
+                            - generic [ref=f8e58]: 中小企業では自社のメール対応ルールに応じて、自動返信のトーンや頻度を調整
+                          - listitem [ref=f8e59]:
+                            - generic [ref=f8e60]: セキュリティ面ではOAuth 2.0認証を必ず使用、従業員の認証情報管理を徹底
+                        - heading "まとめ" [level=2] [ref=f8e61]
+                        - generic [ref=f8e62]: この方法を使えば、Claudeでメール内容を解析して返信文を自動作成し、Gmail API経由で送信できます。業務効率化や問い合わせ対応の迅速化に非常に有効です。
+                        - list [ref=f8e63]:
+                          - listitem [ref=f8e64]:
+                            - generic [ref=f8e65]: 必要に応じて、Slack連携やスケジューリングも組み込み可能です。
+                      - generic [ref=f8e67]:
+                        - link "ココナラ Claude Code × Gmail連携でメール業務を完全自動化！中小企業 ... 本記事では、Claude Code × Gmail連携で中小企業のメール業務を丸ごと自動化する実践パターンと、すぐに導入できる活用例を解説します。 中小企業のメール業務には、以下のような共通の課題があります。" [ref=f8e69] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=25f703f2c92204c1f0cc6c9d630799bf526068f21d013992cf479dcc48f6c3d1JmltdHM9MTc5MTMzMTIwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                          - generic [ref=f8e70]:
+                            - generic [ref=f8e73]: ココナラ
+                            - generic [ref=f8e75]: Claude Code × Gmail連携でメール業務を完全自動化！中小企業 ...
+                            - generic [ref=f8e76]: 本記事では、Claude Code × Gmail連携で中小企業のメール業務を丸ごと自動化する実践パターンと、すぐに導入できる活用例を解説します。 中小企業のメール業務には、以下のような共通の課題があります。
+                        - link "manabinoyakata.com Claude CodeでGmailを自動処理する方法｜メール要約・返信 ... Claude CodeとGmailを連携してメールを自動処理する方法を解説。 未読メールの要約、定型フォーマットでの返信下書き、ラベル整理まで、コピペで使えるプロンプト付きで紹介します。" [ref=f8e78] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=6a4888e5c4d74a4f82f654bac3fe5f55043e11b354b40932f65cdc34b25d09bbJmltdHM9MTc5MTMzMTIwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9tYW5hYmlub3lha2F0YS5jb20vMjAyNi8wNi8xMi9jbGF1ZGUtY29kZS1nbWFpbC1hdXRvbWF0aW9uLw&ntb=1
+                          - generic [ref=f8e79]:
+                            - generic [ref=f8e82]: manabinoyakata.com
+                            - generic [ref=f8e84]: Claude CodeでGmailを自動処理する方法｜メール要約・返信 ...
+                            - generic [ref=f8e85]: Claude CodeとGmailを連携してメールを自動処理する方法を解説。 未読メールの要約、定型フォーマットでの返信下書き、ラベル整理まで、コピペで使えるプロンプト付きで紹介します。
+                        - link "Note 【非エンジニアが体験】Claude Code × Gmail連携でメール ... そこで今回は、AnthropicのAIコーディングツール Claude Code と Gmail をMCP連携させ、受信メールの仕分け・返信ドラフト生成・営業フォローを自動化し" [ref=f8e87] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=25a3d563f535d8a32cb3bcf24da445cde1fc920bef9995a78f562f208f51597bJmltdHM9MTc5MTMzMTIwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9sb2Z0eV9rbm90NDE2NS9uL25lMjQ3NzU5ODRkNzA&ntb=1
+                          - generic [ref=f8e88]:
+                            - generic [ref=f8e91]: Note
+                            - generic [ref=f8e93]: 【非エンジニアが体験】Claude Code × Gmail連携でメール ...
+                            - generic [ref=f8e94]: そこで今回は、AnthropicのAIコーディングツール Claude Code と Gmail をMCP連携させ、受信メールの仕分け・返信ドラフト生成・営業フォローを自動化し
+                        - button "すべてのリンクを表示" [ref=f8e99]:
+                          - generic [ref=f8e100]: すべて表示
+              - list
+              - complementary "追加の検索結果" [ref=f8e101]:
+                - list
+        - generic [ref=e94]:
+          - generic [ref=e96]:
+            - button "いいね!" [ref=e97]:
+              - img [ref=e98]
+            - button "興味なし" [ref=e100]:
+              - img [ref=e101]
+          - button "AI 免責事項" [ref=e104] [cursor=pointer]:
+            - img [ref=e105]
+    - generic [ref=e70]:
+      - generic:
+        - status [ref=e71]
+        - generic [ref=e73]:
+          - textbox "フォローアップを依頼" [active] [ref=e75]
+          - button "送信" [disabled] [ref=e110]:
+            - img [ref=e111]

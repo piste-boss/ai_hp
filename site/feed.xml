@@ -6,7 +6,151 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Mon, 28 Sep 2026 06:50:24 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 14 Oct 2026 07:47:02 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで取引先の振込先の記録を整える！中小企業のための取引先ごとの振込先一覧づくりと確かめてから払う変更・そのまま払える支払いを分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-vendor-bank-account-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-vendor-bank-account-records.html</guid>
+    <pubDate>Wed, 14 Oct 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>取引先の振込先の記録を請求書の欄・振込先の案内・ネットバンキングの一覧・経理の手帳から一つの一覧にそろえ、振込先の番号は入れずに取引先の向きと変更の向きで並べて確かめてから払う変更とそのまま払える支払いを分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-vendor-bank-account-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで健康診断の受診記録を整える！中小企業のための従業員別の受診一覧づくりと受診を急ぐ人・済んでいる人を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-health-checkup-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-health-checkup-records.html</guid>
+    <pubDate>Tue, 13 Oct 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>従業員の健康診断の受診記録を結果票の表紙・医療機関の一覧・総務の付箋から一つの一覧にそろえ、結果の中身は入れずに人の向きと時期の向きで並べて受診を急ぐ人と済んでいる人を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-health-checkup-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで小口現金と現金払いの記録を整える！中小企業のための日別の出し入れ一覧づくりと現金で残す支払い・振込やカードへ移す支払いを分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-petty-cash-record.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-petty-cash-record.html</guid>
+    <pubDate>Mon, 12 Oct 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>金庫の現金・封筒のレシート・付箋のメモ・立替の精算記録に分かれて残る小口現金の記録を、Claude Codeで日別の出し入れ一覧にそろえ、残高の食い違いを見つけ、現金で残す支払いと振込やカードへ移す支払いを分ける判断材料を整える手順を、非エンジニア向けに解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-petty-cash-record-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで会社の許認可と届出の記録を整える！中小企業のための許可・登録ごとの有効期限一覧づくりと更新を急ぐ許可・待てる届出を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-business-license-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-business-license-records.html</guid>
+    <pubDate>Sun, 11 Oct 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>会社が持つ許可・登録・届出の記録を壁の許可証・引き出しの控え・士業の事務所の書類から一つの一覧にそろえ、期限の向きと出す先の向きで並べて更新を急ぐ許可と待てる届出を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-business-license-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで社印と代表印の押印記録を整える！中小企業のための押した書類ごとの押印一覧づくりと代表者が押す書類・担当者に任せられる書類を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-seal-stamping-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-seal-stamping-records.html</guid>
+    <pubDate>Sat, 10 Oct 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>社印・代表印・銀行印の押印記録を契約書の控え・注文書の写し・届出の控えから一つの一覧にそろえ、書類の種類の向きと相手先の向きで並べて代表者が押す書類と担当者に任せられる書類を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-seal-stamping-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで制服・作業着の支給記録を整える！中小企業のための従業員別の支給一覧づくりと買い替え時期の来た物・まだ使える物を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-uniform-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-uniform-records.html</guid>
+    <pubDate>Fri, 09 Oct 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>制服・作業着・安全靴の支給記録を納品書・受け取りのサイン・帳簿から一つの一覧にそろえ、従業員の向きと品目の向きで並べて買い替え時期の来た物とまだ使える物を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-uniform-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで保証書と保証期間の記録を整える！中小企業のための設備・備品ごとの保証一覧づくりと保証で直せる修理・自費になる修理を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-warranty-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-warranty-records.html</guid>
+    <pubDate>Thu, 08 Oct 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>Claude Codeで納品書・箱の中の保証書・販売店の会員ページ・固定資産の一覧に散らばった保証の記録を設備ごとにそろえ、買った日と保証の期限と範囲と修理の履歴を並べて保証で直せる修理と自費になる修理を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-warranty-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで回数券と前払いの記録を整える！中小企業のためのお客様ごとの残り回数一覧づくりと使われずに眠る回数券・よく使われる回数券を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-prepaid-ticket-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-prepaid-ticket-records.html</guid>
+    <pubDate>Wed, 07 Oct 2026 09:00:00 +0900</pubDate>
+    <category>営業・顧客対応</category>
+    <description>Claude Codeでレジの控え・券の半券・押印カード・予約の帳面に散らばった回数券と前払いの記録をお客様ごと券ごとにそろえ、買った回数と使った回数と残りの回数を並べて眠っている回数券とよく使われる回数券を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-prepaid-ticket-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeでお客様からの預かり品の記録を整える！中小企業のための預かり品ごとの受け取り日と返却日の一覧づくりと長く留まる預かり品・すぐお返しできる預かり品を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-customer-deposit-items-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-customer-deposit-items-records.html</guid>
+    <pubDate>Tue, 06 Oct 2026 09:00:00 +0900</pubDate>
+    <category>営業・顧客対応</category>
+    <description>Claude Codeで預かり票の控え・荷札・作業の伝票・担当の手帳に散らばったお客様からの預かり品の記録を品物ごとにそろえ、受け取った日と作業が終わった日と返した日を並べて長く留まる預かり品とすぐお返しできる預かり品を分け、週に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-customer-deposit-items-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで収入印紙の記録を整える！中小企業のための文書ごとの印紙一覧づくりと紙のまま続ける文書・電子の契約に切り替える文書を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-revenue-stamp-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-revenue-stamp-records.html</guid>
+    <pubDate>Mon, 05 Oct 2026 09:00:00 +0900</pubDate>
+    <category>経理・財務・資金</category>
+    <description>Claude Codeで契約書の控え・領収書の控え・印紙を買った記録・金庫の買い置きに散らばった収入印紙の記録を文書ごと取引先ごとにそろえ、貼った額と回数と文書の種類を並べて紙のまま続ける文書と電子の契約に切り替える文書を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-revenue-stamp-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで見本と試供品の記録を整える！中小企業のためのお客様別の提供一覧づくりと注文につながる見本・つながらない見本を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-sample-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-sample-records.html</guid>
+    <pubDate>Sun, 04 Oct 2026 09:00:00 +0900</pubDate>
+    <category>営業・顧客対応</category>
+    <description>Claude Codeで出荷の伝票・送り状の控え・営業の手帳・展示会の名簿に散らばった見本と試供品の記録をお客様ごと商品ごとにそろえ、お渡しの回数とそのあとの注文と費用を並べて注文につながる見本とつながらない見本を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-sample-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeでお客様からの苦情・クレームの記録を整える！中小企業のための申し出一覧づくりと同じ原因でくり返す申し出・一度きりの申し出を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-complaint-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-complaint-records.html</guid>
+    <pubDate>Sat, 03 Oct 2026 09:00:00 +0900</pubDate>
+    <category>営業・顧客対応</category>
+    <description>Claude Codeで日報・口頭報告のメモ・レビューの返信・やり直しや値引きの伝票に散らばったお客様からの苦情・クレームの記録を原因ごとお客様ごとにそろえ、回数と収め方と費用を並べて同じ原因でくり返す申し出と一度きりの申し出を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-complaint-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで立替経費の記録を整える！中小企業のための従業員別の立替一覧づくりと立替のまま続ける支払い・会社払いに切り替える支払いを分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-reimbursement-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-reimbursement-records.html</guid>
+    <pubDate>Fri, 02 Oct 2026 09:00:00 +0900</pubDate>
+    <category>経理・財務・資金</category>
+    <description>Claude Codeで精算の申請書・領収書・振込の控え・出納帳に散らばった立替経費の記録を従業員ごと支払いの種類ごとにそろえ、金額と戻るまでの日数を並べて立替のまま続ける支払いと会社払いに切り替える支払いを分け、毎月一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-reimbursement-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで残業の記録を整える！中小企業のための従業員別・月別の残業一覧づくりと繁忙の山と人の偏りを分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-overtime-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-overtime-records.html</guid>
+    <pubDate>Thu, 01 Oct 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>Claude Codeで打刻・残業の申請書・シフト表・日報・給与計算の控えに散らばった残業の記録を従業員ごと月ごとにそろえ、繁忙の山と人の偏りを分けて並べ、上限の目安と突き合わせて毎月確かめる運用まで5ステップを中小企業向けに整理します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-overtime-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで社員研修とセミナー参加の記録を整える！中小企業のための研修ごとの費用と受講者の一覧づくりと続ける研修・見直す研修を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-training-seminar-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-training-seminar-records.html</guid>
+    <pubDate>Wed, 30 Sep 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>Claude Codeで申込みの控え・参加費の領収書・交通費の精算書類・帳簿に散らばった社員研修とセミナー参加の記録を研修ごとにそろえ、費用と受けた人と持ち帰ったものを並べて続ける研修と見直す研修を分け、半年に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-training-seminar-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで会費と協賛金の記録を整える！中小企業のための団体・行事ごとの支出一覧づくりと続ける支出・見直す支出を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-membership-sponsorship-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-membership-sponsorship-records.html</guid>
+    <pubDate>Tue, 29 Sep 2026 09:00:00 +0900</pubDate>
+    <category>経理・財務・資金</category>
+    <description>Claude Codeで会費の請求書・協賛の領収書・冊子広告の申込書・引き落とし明細・帳簿に散らばった会費と協賛金の記録を団体や行事ごとにそろえ、支出と参加の実績を並べて続ける支出と見直す支出を分け、一年に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-membership-sponsorship-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで会社のパソコンとスマホの台帳を整える！中小企業のための端末ごとの利用者と購入時期の一覧づくりと買い替える端末・使い続ける端末を分ける判断材料整理ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-device-inventory-records.html</link>
@@ -132,150 +276,6 @@
     <category>営業・顧客対応</category>
     <description>Claude Codeで帳簿・レジ記録・売上集計・実施メモに散らばった販促の記録を施策ごとにそろえ、種類を分け、前年同期・直前期間を横に並べて費用と値引きを差し引いた利益を出し、翌月の反動まで見て続ける施策を決める運用まで5ステップを中小企業向けに整理します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-promotion-campaign-results-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで仕入単価の推移を整える！中小企業のための仕入先別の値上がり一覧づくりと仕入れ条件を見直す判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-purchase-price-history.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-purchase-price-history.html</guid>
-    <pubDate>Mon, 14 Sep 2026 09:00:00 +0900</pubDate>
-    <category>経理・財務・資金</category>
-    <description>Claude Codeで請求書・納品書に散らばった仕入単価を品目ごとにそろえ、表記ゆれをまとめて仕入先別に日付順の推移を並べ、一年前との値上がり幅を年間の影響額に換算して金額の大きい順に見直し、品目ごとの基準を決めて月に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-purchase-price-history-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで廃棄・ロスの記録を整える！中小企業のための廃棄一覧づくりと捨てているお金を見つける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-waste-loss-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-waste-loss-records.html</guid>
-    <pubDate>Sun, 13 Sep 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで日報・仕込み表・棚卸表に散らばった廃棄・ロスの記録を一覧にそろえ、期限切れ・作りすぎ・作り損じ・保管傷み・仕様変更・理由不明の六つに型分けして仕入れ値に換算し、品目別・曜日別・場所別に集計して繰り返し廃棄に印をつけ、品目ごとの基準を決めて月に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-waste-loss-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで値引きの記録を整える！中小企業のための値引き一覧づくりと利益の漏れを見つける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-discount-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-discount-records.html</guid>
-    <pubDate>Sat, 12 Sep 2026 09:00:00 +0900</pubDate>
-    <category>経理・財務・資金</category>
-    <description>Claude Codeで見積書・請求書に散らばった値引きを一覧にそろえ、端数調整・数量・競合対抗・関係維持・条件引き換え・理由不明の六つに型分けして値引き後の利益に換算し、お客様別・担当者別に集計して定価化した値引きに印をつけ、型ごとの基準を決めて月に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-discount-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで従業員の資格・免許・講習の有効期限を切らさない！中小企業のための期限一覧づくりと更新手配の判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-license-expiry-tracking.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-license-expiry-tracking.html</guid>
-    <pubDate>Fri, 11 Sep 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで従業員の資格・免許・講習の記録を一覧にそろえ、更新型・定期講習型・年数失効型・期限なし型の四つに型分けして期限日を計算し、作業ごとの必要人数と照らして切れると仕事が止まる資格に印をつけ、月に一度三か月以内の期限を確かめる運用まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-license-expiry-tracking-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで外注先・協力会社の依頼記録を整える！中小企業のための取引実績の一覧づくりと次に頼む先の判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-subcontractor-track-record.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-subcontractor-track-record.html</guid>
-    <pubDate>Thu, 10 Sep 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで外注先・協力会社への過去の依頼を一覧にそろえ、外注先名の表記ゆれと仕事の種類を整理し、納期・金額・手直しの三つの実績を数えて同じ種類の仕事で比べる手順を解説。新しい依頼を一言で足す運用まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-subcontractor-track-record-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで返品・不良品の記録を整える！中小企業のための発生一覧づくりと原因別の再発防止整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-returns-defect-log.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-returns-defect-log.html</guid>
-    <pubDate>Wed, 09 Sep 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで返品・不良品の発生記録を一覧にそろえ、原因の言葉を十個以内に統一し、一件ごとの損失額と原因別・相手先別の集計で同じ失敗の繰り返しを見える化する手順を解説。新しい不良を一言で足す運用まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-returns-defect-log-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで納期遅れの兆候を早めに見つける！中小企業のための受注案件の進捗一覧づくりと遅れの原因整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-delivery-delay-early-warning.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-delivery-delay-early-warning.html</guid>
-    <pubDate>Tue, 08 Sep 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで受注案件の状況を一覧に整え、待ち日数の計算と三つの遅れ基準で止まっている案件に印をつけ、納期遅れの兆候を毎朝つかめる状態にする手順を解説。遅れの原因を四つに仕分けて月に一度数える方法まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-delivery-delay-early-warning-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで失注した見積もりを振り返る！中小企業のための断られた理由の整理と次の提案に活かす記録づくりガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-lost-deal-review.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-lost-deal-review.html</guid>
-    <pubDate>Mon, 07 Sep 2026 09:00:00 +0900</pubDate>
-    <category>営業・顧客対応</category>
-    <description>Claude Codeで失注した見積もりの経緯を集め、断られた理由を値段・納期・内容・対応・相手側の事情の五つに仕分け、繰り返しを数えて次の提案に活かす記録として残す手順を解説。相手の言葉を原文で残す方法から改善候補の決め方まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-lost-deal-review-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeでヒヤリハットの記録を整える！中小企業のための現場の気づきの集め方と事故を防ぐ対策一覧づくりガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-near-miss-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-near-miss-records.html</guid>
-    <pubDate>Sun, 06 Sep 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで現場のヒヤリハット（あと一歩で事故だった気づき）を軽い手間で集め、場所・作業・時間帯で数えて繰り返しを見つけ、事故を防ぐ対策一覧として残す手順を解説。報告の入口を四点に絞る方法から対策の結果を現場に返す運用まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-near-miss-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで仕様変更の記録を残す！中小企業のための変更履歴づくりと追加費用の根拠整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-spec-change-log.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-spec-change-log.html</guid>
-    <pubDate>Sat, 05 Sep 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで散らばった仕様変更の指示を一覧に集め、当初の約束と照らして追加・削除・置き換え・明確化に仕分け、追加費用の根拠として示せる形に整える手順を解説。基準の版づくりから版管理まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-spec-change-log-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで受け取った請求書のインボイス対応を確かめる！中小企業のための登録番号チェックと保存整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-invoice-registration-check.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-invoice-registration-check.html</guid>
-    <pubDate>Fri, 04 Sep 2026 09:00:00 +0900</pubDate>
-    <category>経理・財務・資金</category>
-    <description>Claude Codeで受け取った請求書のインボイス要件を一枚ずつ確かめる手順を解説。記載項目の写し取り、登録番号の形式確認、不足一覧と取引先への確認、確認結果を添えた保存まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-invoice-registration-check-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude CodeでBCP（事業継続計画）の下地をつくる！中小企業のための緊急連絡網と事業継続の備えガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-bcp-emergency-preparedness.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-bcp-emergency-preparedness.html</guid>
-    <pubDate>Thu, 03 Sep 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで社内に散らばる情報からBCPの下地を短時間で組み立てる手順を解説。緊急連絡網づくり、業務の棚卸しと影響整理、守る業務の決定、代替手段の候補出し、年一回の鮮度確認まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-bcp-emergency-preparedness-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで設備・備品の点検記録を整える！中小企業のための点検一覧づくりと故障予防の記録ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-equipment-inspection-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-equipment-inspection-records.html</guid>
-    <pubDate>Tue, 01 Sep 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで散らばった設備・備品の情報を一枚の点検一覧にまとめ、故障を先回りで防ぐ手順を解説。十項目の型づくり、納品書・保証書の写し替え、次回点検時期の計算、点検結果の追記、修理と買い替えの判断材料づくりまで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-equipment-inspection-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで借入の返済予定を整理する！中小企業のための返済一覧づくりと金利負担の見える化ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-loan-repayment-overview.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-loan-repayment-overview.html</guid>
-    <pubDate>Mon, 31 Aug 2026 09:00:00 +0900</pubDate>
-    <category>経理・財務・資金</category>
-    <description>Claude Codeで散らばった借入の情報を一枚の返済一覧にまとめ、金利負担を見える化する手順を解説。九項目の型づくり、返済予定表の写し替え、毎月の返済合計と年間利息の算出、完済時期の一覧化、繰り上げ返済や借り換えの選択肢づくりまで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-loan-repayment-overview-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで新しい取引先を取引前に見極める！中小企業のための与信チェックと判断材料づくりガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-new-client-credit-check.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-new-client-credit-check.html</guid>
-    <pubDate>Sun, 30 Aug 2026 09:00:00 +0900</pubDate>
-    <category>経理・財務・資金</category>
-    <description>Claude Codeで新規取引先の与信チェックを仕組み化する手順を解説。確認項目の型づくり、手元情報の仕分け、公開情報との突き合わせ、3区分での一覧化、前受け・上限額など取引条件の設計まで5ステップと、つまずきやすい5つの型を中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-new-client-credit-check-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで売掛金の未入金を見逃さない！中小企業のための入金確認と督促のご案内文づくりガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-receivables-payment-check.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-receivables-payment-check.html</guid>
-    <pubDate>Sat, 29 Aug 2026 09:00:00 +0900</pubDate>
-    <category>経理・財務・資金</category>
-    <description>Claude Codeで売掛金の未入金チェックを仕組み化する手順を解説。請求一覧と入金記録の集め方、照合ルールの決め方、未入金一覧の出し方、経過日数での段階分け、督促のご案内文の下書きまで5ステップと、つまずきやすい4つの型を中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-receivables-payment-check-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

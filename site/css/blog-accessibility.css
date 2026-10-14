@@ -9,5 +9,29 @@ a:focus-visible, button:focus-visible { outline: 3px solid #e6c66c; outline-offs
   header > a { flex: 0 0 auto; }
   header nav { display: flex; flex-wrap: wrap; gap: 12px; }
   header nav a { margin-left: 0 !important; font-size: 14px; }
-  h1 { font-size: 26px; overflow-wrap: anywhere; }
+  h1 { font-size: 22px; line-height: 1.45; overflow-wrap: anywhere; }
 }
+
+/* スマホの読みやすさと相談導線（2026-09-30）
+   - 本文までの距離を縮める（上余白 40→20px、見出し画像の余白 30→18px）
+   - 相談ボタンを画面下に常時表示。記事末尾の相談枠が見えている間は隠す（seo_build.py の float_cta_block） */
+.float-cta { display: none; }
+@media (max-width: 767px) {
+  body main { margin-top: 20px; }
+  body.piste-theme .wrap h1, body main h1 { font-size: 22px; line-height: 1.45; }
+  body .blog-hero-image { margin: 18px 0; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .float-cta {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(8, 15, 26, 0.94); border-top: 1px solid #d6b77355;
+    transition: transform .25s ease;
+  }
+  .float-cta.is-hidden { transform: translateY(110%); }
+  .float-cta a {
+    display: block; text-align: center; padding: 13px 16px; border-radius: 30px;
+    background: linear-gradient(115deg, #f1dfb4, #d4ae66); color: #15212c;
+    font-size: 16px; font-weight: 700; text-decoration: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .float-cta { transition: none; } }

@@ -59,6 +59,10 @@ def main():
         s = re.sub(r'(href=["\'])([^"\']+)(["\'])', local_link, s)
         if path.parent.name == 'blog' and path.name != 'index.html' and not path.name.startswith('category-') and '/css/blog-accessibility.css' not in s:
             s = s.replace('</head>', '<link rel="stylesheet" href="/css/blog-accessibility.css">\n</head>')
+        # Google Fonts（Noto Sans JP 約700KB）がモバイルで描画を止め FCP 8.5s になっていた（2026-09-30 Lighthouse）。
+        # スマホは端末標準の日本語フォント（iOS ヒラギノ / Android Noto Sans CJK）で表示し、PC だけ読み込む。
+        s = re.sub(r'<link\b(?![^>]*\smedia=)([^>]*fonts\.googleapis\.com/css2[^>]*?)\s*(/?)>',
+            lambda m: f'<link{m[1]} media="(min-width: 768px)"{" /" if m[2] else ""}>', s)
         if path.parent.name == 'blog':
             def prioritize_image(match):
                 tag = match[0]

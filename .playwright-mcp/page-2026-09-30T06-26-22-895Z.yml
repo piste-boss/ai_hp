@@ -1,0 +1,427 @@
+- generic [ref=e2]:
+  - navigation "Copilot 検索" [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Bing ホームページに移動する" [ref=e7] [cursor=pointer]:
+          - /url: /?FORM=Z9FD1
+          - img [ref=e8]
+        - separator [ref=e13]
+      - button "新しいチャット" [ref=e14] [cursor=pointer]:
+        - img [ref=e16]
+    - button "サインイン" [ref=e19] [cursor=pointer]:
+      - img [ref=e21]
+  - generic [ref=e23]:
+    - navigation "検索フィルター" [ref=e24]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "すべて" [ref=e27] [cursor=pointer]:
+            - /url: /search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&FORM=HDRSC1
+        - link "検索":
+          - img
+          - text: 検索
+        - listitem [ref=e28]:
+          - link "画像" [ref=e29] [cursor=pointer]:
+            - /url: /images/search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&FORM=HDRSC3
+        - listitem [ref=e30]:
+          - link "動画" [ref=e31] [cursor=pointer]:
+            - /url: /videos/search?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&FORM=HDRSC4
+        - listitem [ref=e32]:
+          - link "地図" [ref=e33] [cursor=pointer]:
+            - /url: /maps?q=Claude%20Code%20Gmail%20%E9%80%A3%E6%90%BA%20%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%20%E3%83%A1%E3%83%BC%E3%83%AB%E8%87%AA%E5%8B%95%E5%8C%96&FORM=HDRSC6
+      - button "さらに表示" [ref=e35] [cursor=pointer]:
+        - text: さらに表示
+        - img [ref=e37]
+    - complementary "アカウント リワードと設定" [ref=e39]:
+      - button "Microsoft Rewards" [ref=e40] [cursor=pointer]:
+        - generic [ref=e75]:
+          - generic [ref=e76]: Rewards
+          - img [ref=e78]
+      - link "ログイン" [ref=e57] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "ログイン" [ref=e60]
+  - generic [ref=e62]:
+    - list [ref=e64]:
+      - listitem [ref=e65]:
+        - generic "あなたが送信しました。 Claude Code Gmail 連携 中小企業 メール自動化" [ref=e67]: Claude Code Gmail 連携 中小企業 メール自動化
+        - iframe [ref=e91]:
+          - main "検索結果" [ref=f8e3]:
+            - generic [ref=f8e4]:
+              - list [ref=f8e5]:
+                - listitem [ref=f8e6]:
+                  - region "Copilot 検索" [ref=f8e10]:
+                    - list
+                    - generic [ref=f8e14]:
+                      - generic [ref=f8e18]:
+                        - heading "中小企業が Claude Code × Gmail連携 を使うと、問い合わせ仕分け・返信ドラフト作成・営業フォローなどのメール業務を 非エンジニアでも短時間で自動化 できます。" [level=2] [ref=f8e19]:
+                          - generic [ref=f8e20]:
+                            - text: 中小企業が
+                            - strong [ref=f8e21]: Claude Code × Gmail連携
+                            - text: を使うと、問い合わせ仕分け・返信ドラフト作成・営業フォローなどのメール業務を
+                            - strong [ref=f8e22]: 非エンジニアでも短時間で自動化
+                            - text: できます。
+                        - generic [ref=f8e23]:
+                          - heading "✅ まず知っておくべき「できること」" [level=2] [ref=f8e24]
+                          - generic [ref=f8e25]: 検索結果から整理すると、Claude Code × Gmail連携で中小企業が実現できる主な自動化は次のとおりです。
+                          - list [ref=f8e26]:
+                            - listitem [ref=f8e27]:
+                              - generic [ref=f8e28]:
+                                - generic [ref=f8e29]:
+                                  - strong [ref=f8e30]: 受信メールのAI自動仕分け
+                                  - text: （重要度・カテゴリ別）
+                                - link "ソースの表示 ココナラ" [ref=f8e32] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e33]:
+                                    - img [ref=f8e35]
+                                    - strong [ref=f8e38]: "1"
+                            - listitem [ref=f8e39]:
+                              - generic [ref=f8e40]:
+                                - generic [ref=f8e41]:
+                                  - strong [ref=f8e42]: 返信ドラフトの自動生成
+                                  - text: （過去の履歴やFAQを踏まえた文面）
+                                - link "ソースの表示 ココナラ" [ref=f8e44] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e45]:
+                                    - img [ref=f8e47]
+                                    - strong [ref=f8e50]: "1"
+                            - listitem [ref=f8e51]:
+                              - generic [ref=f8e52]:
+                                - generic [ref=f8e53]:
+                                  - strong [ref=f8e54]: 営業フォローの自動化
+                                  - text: （3日後・7日後など段階的フォロー）
+                                - link "ソースの表示 ココナラ" [ref=f8e56] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e57]:
+                                    - img [ref=f8e59]
+                                    - strong [ref=f8e62]: "1"
+                            - listitem [ref=f8e63]:
+                              - generic [ref=f8e64]:
+                                - strong [ref=f8e66]: 未読メールの要約・優先度付け
+                                - link "ソースの表示 manabinoyakata.com" [ref=f8e68] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=5aae3a5dfa14a5d409c1b8cc03ce8f2092b17b5122878cbe2522ccce5ee2f909JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9tYW5hYmlub3lha2F0YS5jb20vMjAyNi8wNi8xMi9jbGF1ZGUtY29kZS1nbWFpbC1hdXRvbWF0aW9uLw&ntb=1
+                                  - button "1 citation" [ref=f8e69]:
+                                    - img [ref=f8e71]
+                                    - strong [ref=f8e74]: "1"
+                            - listitem [ref=f8e75]:
+                              - generic [ref=f8e76]:
+                                - generic [ref=f8e77]:
+                                  - strong [ref=f8e78]: フォロー漏れ検知
+                                  - text: （返信が来ていない案件を毎朝抽出）
+                                - link "ソースの表示 Note" [ref=f8e80] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=1d195bf605ece21824f2652a2fdb00fc21a2ec1292b9d584c35e78ee5f229c59JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9haV9oYWNrX2R4L24vbmFjMjJmYzVhZTE1OQ&ntb=1
+                                  - button "1 citation" [ref=f8e81]:
+                                    - img [ref=f8e83]
+                                    - strong [ref=f8e86]: "1"
+                            - listitem [ref=f8e87]:
+                              - generic [ref=f8e88]:
+                                - generic [ref=f8e89]:
+                                  - strong [ref=f8e90]: 長文スレッドの要約
+                                  - text: （金額・納期・懸念点などを整理）
+                                - link "ソースの表示 Note" [ref=f8e92] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=1d195bf605ece21824f2652a2fdb00fc21a2ec1292b9d584c35e78ee5f229c59JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9haV9oYWNrX2R4L24vbmFjMjJmYzVhZTE1OQ&ntb=1
+                                  - button "1 citation" [ref=f8e93]:
+                                    - img [ref=f8e95]
+                                    - strong [ref=f8e98]: "1"
+                            - listitem [ref=f8e99]:
+                              - generic [ref=f8e100]:
+                                - generic [ref=f8e101]:
+                                  - strong [ref=f8e102]: Slack/Discordへの通知
+                                  - text: （緊急メールや社内連絡の要約）
+                                - link "ソースの表示 ココナラ" [ref=f8e104] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e105]:
+                                    - img [ref=f8e107]
+                                    - strong [ref=f8e110]: "1"
+                            - listitem [ref=f8e111]:
+                              - generic [ref=f8e119]:
+                                - img [ref=f8e121]
+                                - link "3 ソース" [ref=f8e123]
+                          - generic [ref=f8e124]:
+                            - generic [ref=f8e125]:
+                              - text: これらはすべて
+                              - strong [ref=f8e126]: 日本語の指示だけで構築可能
+                              - text: とされています
+                            - link "ソースの表示 ココナラ" [ref=f8e128] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                              - button "2 citations" [ref=f8e129]:
+                                - img [ref=f8e131]
+                                - generic [ref=f8e133]:
+                                  - generic [ref=f8e134]: ココナラ
+                                  - strong [ref=f8e135]: "+1"
+                            - text: 。
+                          - separator [ref=f8e136]
+                          - heading "✅ 導入ステップ（最短 1〜2 時間）" [level=2] [ref=f8e137]
+                          - generic [ref=f8e138]: 検索結果の共通点から、最短で動かすための流れをまとめます。
+                          - heading "1. Gmail API の設定（30分）" [level=3] [ref=f8e139]:
+                            - strong [ref=f8e140]: 1. Gmail API の設定（30分）
+                          - generic [ref=f8e141]:
+                            - generic [ref=f8e142]: Google Cloud Consoleでプロジェクト作成 → Gmail API有効化 → OAuth認証情報を取得
+                            - link "ソースの表示 ココナラ" [ref=f8e144] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                              - button "3 citations" [ref=f8e145]:
+                                - img [ref=f8e147]
+                                - generic [ref=f8e149]:
+                                  - generic [ref=f8e150]: ココナラ
+                                  - strong [ref=f8e151]: "+2"
+                            - text: 。
+                          - heading "2. Gmail MCPサーバーをClaude Codeに接続（30分）" [level=3] [ref=f8e152]:
+                            - strong [ref=f8e153]: 2. Gmail MCPサーバーをClaude Codeに接続（30分）
+                          - generic [ref=f8e154]:
+                            - generic [ref=f8e155]:
+                              - code [ref=f8e156]: mcp.json
+                              - text: に認証情報を設定するか、
+                              - code [ref=f8e157]: claude mcp add gmail
+                              - text: コマンドで追加
+                            - link "ソースの表示 ココナラ" [ref=f8e159] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                              - button "2 citations" [ref=f8e160]:
+                                - img [ref=f8e162]
+                                - generic [ref=f8e164]:
+                                  - generic [ref=f8e165]: ココナラ
+                                  - strong [ref=f8e166]: "+1"
+                            - text: 。
+                          - heading "3. 自動化ロジックをClaude Codeに依頼（1時間）" [level=3] [ref=f8e167]:
+                            - strong [ref=f8e168]: 3. 自動化ロジックをClaude Codeに依頼（1時間）
+                          - generic [ref=f8e169]:
+                            - generic [ref=f8e170]:
+                              - text: 例：
+                              - text: 「毎朝9時に未読メールを取得し、件名と本文からカテゴリ分類し、返信ドラフトを下書きに保存して」
+                            - link "ソースの表示 ココナラ" [ref=f8e172] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                              - button "2 citations" [ref=f8e173]:
+                                - img [ref=f8e175]
+                                - generic [ref=f8e177]:
+                                  - generic [ref=f8e178]: ココナラ
+                                  - strong [ref=f8e179]: "+1"
+                            - text: 。
+                          - heading "4. 定期実行の設定" [level=3] [ref=f8e180]:
+                            - strong [ref=f8e181]: 4. 定期実行の設定
+                          - generic [ref=f8e182]:
+                            - generic [ref=f8e183]: Claude Codeのスケジュール機能（cron/loop）で毎朝・毎時などの自動実行が可能
+                            - link "ソースの表示 ココナラ" [ref=f8e185] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                              - button "2 citations" [ref=f8e186]:
+                                - img [ref=f8e188]
+                                - generic [ref=f8e190]:
+                                  - generic [ref=f8e191]: ココナラ
+                                  - strong [ref=f8e192]: "+1"
+                            - text: 。
+                          - separator [ref=f8e193]
+                          - heading "✅ 中小企業で特に効果が大きい実践例" [level=2] [ref=f8e194]
+                          - generic [ref=f8e195]: 検索結果に基づき、効果が大きい順に整理します。
+                          - heading "1. 問い合わせメールの自動仕分け" [level=3] [ref=f8e196]:
+                            - strong [ref=f8e197]: 1. 問い合わせメールの自動仕分け
+                          - list [ref=f8e198]:
+                            - listitem [ref=f8e199]:
+                              - generic [ref=f8e200]:
+                                - generic [ref=f8e201]: 不動産会社：問い合わせ分類＋Slack通知で対応速度3倍
+                                - link "ソースの表示 ココナラ" [ref=f8e203] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e204]:
+                                    - img [ref=f8e206]
+                                    - strong [ref=f8e209]: "1"
+                            - listitem [ref=f8e210]:
+                              - generic [ref=f8e211]:
+                                - generic [ref=f8e212]: 士業事務所：労務/税務/法務に自動分類し、月40→15時間に削減
+                                - link "ソースの表示 ココナラ" [ref=f8e214] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e215]:
+                                    - img [ref=f8e217]
+                                    - strong [ref=f8e220]: "1"
+                            - listitem [ref=f8e221]:
+                              - generic [ref=f8e227]:
+                                - img [ref=f8e229]
+                                - link "1 ソース" [ref=f8e231]
+                          - heading "2. 返信ドラフトの自動生成" [level=3] [ref=f8e232]:
+                            - strong [ref=f8e233]: 2. 返信ドラフトの自動生成
+                          - list [ref=f8e234]:
+                            - listitem [ref=f8e235]:
+                              - generic [ref=f8e236]:
+                                - generic [ref=f8e237]:
+                                  - text: 返信作成時間が
+                                  - strong [ref=f8e238]: 10分 → 2分
+                                  - text: に短縮
+                                - link "ソースの表示 ココナラ" [ref=f8e240] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e241]:
+                                    - img [ref=f8e243]
+                                    - strong [ref=f8e246]: "1"
+                            - listitem [ref=f8e247]:
+                              - generic [ref=f8e248]:
+                                - generic [ref=f8e249]: 月20時間削減した企業の実例あり
+                                - link "ソースの表示 Note" [ref=f8e251] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=ce7848e0b9ff5e617500bb4d6221c769a8caaacfa09c730bf7e4eaa107f78425JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9sb2Z0eV9rbm90NDE2NS9uL25lMjQ3NzU5ODRkNzA&ntb=1
+                                  - button "1 citation" [ref=f8e252]:
+                                    - img [ref=f8e254]
+                                    - strong [ref=f8e257]: "1"
+                            - listitem [ref=f8e258]:
+                              - generic [ref=f8e266]:
+                                - img [ref=f8e268]
+                                - link "2 ソース" [ref=f8e270]
+                          - heading "3. 営業フォローの自動化" [level=3] [ref=f8e271]:
+                            - strong [ref=f8e272]: 3. 営業フォローの自動化
+                          - list [ref=f8e273]:
+                            - listitem [ref=f8e274]:
+                              - generic [ref=f8e275]:
+                                - generic [ref=f8e276]: 「3日後お礼 → 7日後資料 → 14日後再フォロー」を自動化し成約率15%向上
+                                - link "ソースの表示 ココナラ" [ref=f8e278] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e279]:
+                                    - img [ref=f8e281]
+                                    - strong [ref=f8e284]: "1"
+                            - listitem [ref=f8e285]:
+                              - generic [ref=f8e291]:
+                                - img [ref=f8e293]
+                                - link "1 ソース" [ref=f8e295]
+                          - heading "4. 予約・キャンセル対応の自動化（美容サロン）" [level=3] [ref=f8e296]:
+                            - strong [ref=f8e297]: 4. 予約・キャンセル対応の自動化（美容サロン）
+                          - list [ref=f8e298]:
+                            - listitem [ref=f8e299]:
+                              - generic [ref=f8e300]:
+                                - generic [ref=f8e301]: 予約管理シートと照合し、返信ドラフトを自動生成
+                                - link "ソースの表示 ココナラ" [ref=f8e303] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e304]:
+                                    - img [ref=f8e306]
+                                    - strong [ref=f8e309]: "1"
+                            - listitem [ref=f8e310]:
+                              - generic [ref=f8e316]:
+                                - img [ref=f8e318]
+                                - link "1 ソース" [ref=f8e320]
+                          - separator [ref=f8e321]
+                          - heading "✅ セキュリティ・安全運用のポイント" [level=2] [ref=f8e322]
+                          - generic [ref=f8e323]: 検索結果で強調されている重要ポイントをまとめます。
+                          - list [ref=f8e324]:
+                            - listitem [ref=f8e325]:
+                              - generic [ref=f8e326]:
+                                - strong [ref=f8e328]: 送信は必ず人間が行う（下書きまでが基本）
+                                - link "ソースの表示 manabinoyakata.com" [ref=f8e330] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=5aae3a5dfa14a5d409c1b8cc03ce8f2092b17b5122878cbe2522ccce5ee2f909JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9tYW5hYmlub3lha2F0YS5jb20vMjAyNi8wNi8xMi9jbGF1ZGUtY29kZS1nbWFpbC1hdXRvbWF0aW9uLw&ntb=1
+                                  - button "2 citations" [ref=f8e331]:
+                                    - img [ref=f8e333]
+                                    - strong [ref=f8e336]: "2"
+                            - listitem [ref=f8e337]:
+                              - generic [ref=f8e338]:
+                                - strong [ref=f8e340]: OAuth権限は最小限に
+                                - link "ソースの表示 manabinoyakata.com" [ref=f8e342] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=5aae3a5dfa14a5d409c1b8cc03ce8f2092b17b5122878cbe2522ccce5ee2f909JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9tYW5hYmlub3lha2F0YS5jb20vMjAyNi8wNi8xMi9jbGF1ZGUtY29kZS1nbWFpbC1hdXRvbWF0aW9uLw&ntb=1
+                                  - button "1 citation" [ref=f8e343]:
+                                    - img [ref=f8e345]
+                                    - strong [ref=f8e348]: "1"
+                            - listitem [ref=f8e349]:
+                              - generic [ref=f8e350]:
+                                - generic [ref=f8e351]:
+                                  - strong [ref=f8e352]: プロンプトインジェクション対策
+                                  - text: （HTMLメールに隠し指示がある場合）
+                                - link "ソースの表示 manabinoyakata.com" [ref=f8e354] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=5aae3a5dfa14a5d409c1b8cc03ce8f2092b17b5122878cbe2522ccce5ee2f909JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9tYW5hYmlub3lha2F0YS5jb20vMjAyNi8wNi8xMi9jbGF1ZGUtY29kZS1nbWFpbC1hdXRvbWF0aW9uLw&ntb=1
+                                  - button "1 citation" [ref=f8e355]:
+                                    - img [ref=f8e357]
+                                    - strong [ref=f8e360]: "1"
+                            - listitem [ref=f8e361]:
+                              - generic [ref=f8e362]:
+                                - strong [ref=f8e364]: 機密情報メールは社内ルールを確認
+                                - link "ソースの表示 manabinoyakata.com" [ref=f8e366] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=5aae3a5dfa14a5d409c1b8cc03ce8f2092b17b5122878cbe2522ccce5ee2f909JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9tYW5hYmlub3lha2F0YS5jb20vMjAyNi8wNi8xMi9jbGF1ZGUtY29kZS1nbWFpbC1hdXRvbWF0aW9uLw&ntb=1
+                                  - button "1 citation" [ref=f8e367]:
+                                    - img [ref=f8e369]
+                                    - strong [ref=f8e372]: "1"
+                            - listitem [ref=f8e373]:
+                              - generic [ref=f8e374]:
+                                - strong [ref=f8e376]: 大量処理はレート制限に注意
+                                - link "ソースの表示 Note" [ref=f8e378] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=1d195bf605ece21824f2652a2fdb00fc21a2ec1292b9d584c35e78ee5f229c59JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9haV9oYWNrX2R4L24vbmFjMjJmYzVhZTE1OQ&ntb=1
+                                  - button "1 citation" [ref=f8e379]:
+                                    - img [ref=f8e381]
+                                    - strong [ref=f8e384]: "1"
+                            - listitem [ref=f8e385]:
+                              - generic [ref=f8e393]:
+                                - img [ref=f8e395]
+                                - link "3 ソース" [ref=f8e397]
+                          - separator [ref=f8e398]
+                          - heading "✅ 費用感（中小企業向け）" [level=2] [ref=f8e399]
+                          - list [ref=f8e400]:
+                            - listitem [ref=f8e401]:
+                              - generic [ref=f8e402]:
+                                - generic [ref=f8e403]:
+                                  - strong [ref=f8e404]: Gmail API：無料
+                                  - text: （Google Workspace内）
+                                - link "ソースの表示 ココナラ" [ref=f8e406] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e407]:
+                                    - img [ref=f8e409]
+                                    - strong [ref=f8e412]: "1"
+                            - listitem [ref=f8e413]:
+                              - generic [ref=f8e414]:
+                                - strong [ref=f8e416]: Claude Code：月数千円〜1〜2万円台
+                                - link "ソースの表示 ココナラ" [ref=f8e418] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e419]:
+                                    - img [ref=f8e421]
+                                    - strong [ref=f8e424]: "1"
+                            - listitem [ref=f8e425]:
+                              - generic [ref=f8e426]:
+                                - generic [ref=f8e427]: 外注すると数十万円かかる仕組みが、内製で構築可能
+                                - link "ソースの表示 ココナラ" [ref=f8e429] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                                  - button "1 citation" [ref=f8e430]:
+                                    - img [ref=f8e432]
+                                    - strong [ref=f8e435]: "1"
+                            - listitem [ref=f8e436]:
+                              - generic [ref=f8e442]:
+                                - img [ref=f8e444]
+                                - link "1 ソース" [ref=f8e446]
+                          - separator [ref=f8e447]
+                          - heading "✅ 岡崎市の中小企業がまずやるべき「最初の一歩」" [level=2] [ref=f8e448]
+                          - list [ref=f8e449]:
+                            - listitem [ref=f8e450]:
+                              - generic [ref=f8e451]:
+                                - strong [ref=f8e452]: 標準コネクタでGmailを接続
+                                - text: （最短5分）
+                            - listitem [ref=f8e453]:
+                              - generic [ref=f8e454]:
+                                - text: Claude Codeに
+                                - text: 「今日の未読メールを要約して重要度順に並べて」
+                                - text: と依頼して動作確認
+                            - listitem [ref=f8e455]:
+                              - generic [ref=f8e456]: 次に「返信ドラフトの自動生成」へ進む
+                          - separator [ref=f8e457]
+                          - heading "✅ 次に確認したいこと" [level=2] [ref=f8e458]
+                          - generic [ref=f8e459]:
+                            - text: どの業務（問い合わせ対応・営業フォロー・社内連絡）を最優先で自動化したいですか？
+                            - text: 優先順位に合わせて、最適な自動化シナリオを具体的に設計できます。
+                      - generic [ref=f8e461]:
+                        - link "ココナラ Claude Code × Gmail連携でメール業務を完全自動化！中小企業 ... 本記事では、Claude Code × Gmail連携で中小企業のメール業務を丸ごと自動化する実践パターンと、すぐに導入できる活用例を解説します。 中小企業のメール業務には、以下のような共通の課題があります。" [ref=f8e463] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=8ec2a93bb27c45a968474c416246c19bcfd02e1c9f2d150175087db9e6796d0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83NDA2OTg&ntb=1
+                          - generic [ref=f8e464]:
+                            - generic [ref=f8e467]: ココナラ
+                            - generic [ref=f8e469]: Claude Code × Gmail連携でメール業務を完全自動化！中小企業 ...
+                            - generic [ref=f8e470]: 本記事では、Claude Code × Gmail連携で中小企業のメール業務を丸ごと自動化する実践パターンと、すぐに導入できる活用例を解説します。 中小企業のメール業務には、以下のような共通の課題があります。
+                        - link "manabinoyakata.com Claude CodeでGmailを自動処理する方法｜メール要約・返信 ... Claude CodeとGmailを連携してメールを自動処理する方法を解説。 未読メールの要約、定型フォーマットでの返信下書き、ラベル整理まで、コピペで使えるプロンプト付きで紹介します。" [ref=f8e472] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=5aae3a5dfa14a5d409c1b8cc03ce8f2092b17b5122878cbe2522ccce5ee2f909JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9tYW5hYmlub3lha2F0YS5jb20vMjAyNi8wNi8xMi9jbGF1ZGUtY29kZS1nbWFpbC1hdXRvbWF0aW9uLw&ntb=1
+                          - generic [ref=f8e473]:
+                            - generic [ref=f8e476]: manabinoyakata.com
+                            - generic [ref=f8e478]: Claude CodeでGmailを自動処理する方法｜メール要約・返信 ...
+                            - generic [ref=f8e479]: Claude CodeとGmailを連携してメールを自動処理する方法を解説。 未読メールの要約、定型フォーマットでの返信下書き、ラベル整理まで、コピペで使えるプロンプト付きで紹介します。
+                        - link "Note 【非エンジニアが体験】Claude Code × Gmail連携でメール ... そこで今回は、AnthropicのAIコーディングツール Claude Code と Gmail をMCP連携させ、受信メールの仕分け・返信ドラフト生成・営業フォローを自動化し" [ref=f8e481] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=ce7848e0b9ff5e617500bb4d6221c769a8caaacfa09c730bf7e4eaa107f78425JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9sb2Z0eV9rbm90NDE2NS9uL25lMjQ3NzU5ODRkNzA&ntb=1
+                          - generic [ref=f8e482]:
+                            - generic [ref=f8e485]: Note
+                            - generic [ref=f8e487]: 【非エンジニアが体験】Claude Code × Gmail連携でメール ...
+                            - generic [ref=f8e488]: そこで今回は、AnthropicのAIコーディングツール Claude Code と Gmail をMCP連携させ、受信メールの仕分け・返信ドラフト生成・営業フォローを自動化し
+                        - button "すべてのリンクを表示" [ref=f8e495]:
+                          - generic [ref=f8e496]: すべて表示
+              - list
+              - complementary "追加の検索結果" [ref=f8e497]:
+                - list
+        - generic [ref=e92]:
+          - generic [ref=e94]:
+            - button "いいね!" [ref=e95]:
+              - img [ref=e96]
+            - button "興味なし" [ref=e98]:
+              - img [ref=e99]
+          - button "AI 免責事項" [ref=e102] [cursor=pointer]:
+            - img [ref=e103]
+    - generic [ref=e69]:
+      - generic:
+        - status [ref=e107]
+        - textbox "フォローアップを依頼" [ref=e73]

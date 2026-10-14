@@ -1,0 +1,269 @@
+[
+  {
+    "metricName": "DeadClickCount",
+    "information": [
+      {
+        "sessionsCount": 14,
+        "sessionsWithMetricPercentage": 14.29,
+        "sessionsWithoutMetricPercentage": 85.71000000000001,
+        "pagesViews": 2,
+        "subTotal": 2
+      }
+    ]
+  },
+  {
+    "metricName": "ExcessiveScroll",
+    "information": [
+      {
+        "sessionsCount": 14,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "RageClickCount",
+    "information": [
+      {
+        "sessionsCount": 14,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "QuickbackClick",
+    "information": [
+      {
+        "sessionsCount": 14,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ScriptErrorCount",
+    "information": [
+      {
+        "sessionsCount": 14,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ErrorClickCount",
+    "information": [
+      {
+        "sessionsCount": 14,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ScrollDepth",
+    "information": [
+      {
+        "averageScrollDepth": 66
+      }
+    ]
+  },
+  {
+    "metricName": "Traffic",
+    "information": [
+      {
+        "totalSessionCount": 14,
+        "totalBotSessionCount": 5,
+        "distinctUserCount": 14,
+        "pagesPerSessionPercentage": 1.0714285714285714
+      }
+    ]
+  },
+  {
+    "metricName": "EngagementTime",
+    "information": [
+      {
+        "totalTime": 200,
+        "activeTime": 49
+      }
+    ]
+  },
+  {
+    "metricName": "Browser",
+    "information": [
+      {
+        "name": "Edge",
+        "sessionsCount": 8
+      },
+      {
+        "name": "Chrome",
+        "sessionsCount": 5
+      },
+      {
+        "name": "ChromeMobile",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "Device",
+    "information": [
+      {
+        "name": "PC",
+        "sessionsCount": 13
+      },
+      {
+        "name": "Mobile",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "OS",
+    "information": [
+      {
+        "name": "Windows",
+        "sessionsCount": 12
+      },
+      {
+        "name": "Android",
+        "sessionsCount": 1
+      },
+      {
+        "name": "MacOSX",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "Country",
+    "information": [
+      {
+        "name": "Japan",
+        "sessionsCount": 13
+      },
+      {
+        "name": "United States",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "PageTitle",
+    "information": [
+      {
+        "name": "Claude Code × YouTube連携で動画運用をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × 弥生会計連携で記帳・仕訳・月次決算をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "AI導入コンサルティング | Piste AI EVANGELISTS",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × Etsy連携で海外販売・英語商品ページを自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × Instagram連携で投稿・コメント・分析をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × Make連携で複数ステップの業務自動化を設計",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × Sansan連携で名刺管理・人脈情報をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × アメブロ連携でブログ集客をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × サイボウズ Office連携で申請・掲示板を自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × ペライチ連携でLP・ホームページ作成をAI自動化",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "ReferrerUrl",
+    "information": [
+      {
+        "name": "www.bing.com",
+        "sessionsCount": 8
+      },
+      {
+        "name": "www.google.com",
+        "sessionsCount": 5
+      },
+      {
+        "name": "workona.com",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "PopularPages",
+    "information": [
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-yayoi-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-youtube-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-ameblo-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-confidential-data-rules",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-cybozu-office-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-etsy-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-instagram-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-make-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-peraichi-integration",
+        "visitsCount": 1
+      }
+    ]
+  }
+]

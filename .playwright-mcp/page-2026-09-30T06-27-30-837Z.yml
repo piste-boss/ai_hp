@@ -1,0 +1,46 @@
+- generic [ref=e2]:
+  - navigation "Copilot 検索" [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Bing ホームページに移動する" [ref=e7] [cursor=pointer]:
+          - /url: /?FORM=Z9FD1
+          - img [ref=e8]
+        - separator [ref=e13]
+      - button "新しいチャット" [ref=e14] [cursor=pointer]:
+        - img [ref=e16]
+    - button "サインイン" [ref=e19] [cursor=pointer]:
+      - img [ref=e21]
+  - generic [ref=e23]:
+    - navigation "検索フィルター" [ref=e24]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "すべて" [ref=e27] [cursor=pointer]:
+            - /url: /search?q=%E7%A2%A7%E5%8D%97%20AI%E5%B0%8E%E5%85%A5%20%E6%94%AF%E6%8F%B4&FORM=HDRSC1
+        - link "検索":
+          - img
+          - text: 検索
+        - listitem [ref=e28]:
+          - link "画像" [ref=e29] [cursor=pointer]:
+            - /url: /images/search?q=%E7%A2%A7%E5%8D%97%20AI%E5%B0%8E%E5%85%A5%20%E6%94%AF%E6%8F%B4&FORM=HDRSC3
+        - listitem [ref=e30]:
+          - link "動画" [ref=e31] [cursor=pointer]:
+            - /url: /videos/search?q=%E7%A2%A7%E5%8D%97%20AI%E5%B0%8E%E5%85%A5%20%E6%94%AF%E6%8F%B4&FORM=HDRSC4
+        - listitem [ref=e32]:
+          - link "地図" [ref=e33] [cursor=pointer]:
+            - /url: /maps?q=%E7%A2%A7%E5%8D%97%20AI%E5%B0%8E%E5%85%A5%20%E6%94%AF%E6%8F%B4&FORM=HDRSC6
+      - button "さらに表示" [ref=e35] [cursor=pointer]:
+        - text: さらに表示
+        - img [ref=e37]
+    - complementary "アカウント リワードと設定" [ref=e39]:
+      - button "Microsoft Rewards" [ref=e40] [cursor=pointer]:
+        - generic [ref=e42]:
+          - generic [ref=e43]: Rewards
+          - img [ref=e45]
+      - link "ログイン" [ref=e57] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "ログイン" [ref=e60]
+  - generic [ref=e62]:
+    - list [ref=e64]:
+      - listitem [ref=e65]:
+        - generic "あなたが送信しました。 碧南 AI導入 支援" [ref=e67]: 碧南 AI導入 支援
+    - textbox "フォローアップを依頼" [ref=e73]

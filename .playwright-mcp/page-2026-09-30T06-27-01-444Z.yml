@@ -1,0 +1,324 @@
+- generic [ref=e2]:
+  - navigation "Copilot 検索" [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Bing ホームページに移動する" [ref=e7] [cursor=pointer]:
+          - /url: /?FORM=Z9FD1
+          - img [ref=e8]
+        - separator [ref=e13]
+      - button "新しいチャット" [ref=e14] [cursor=pointer]:
+        - img [ref=e16]
+    - button "サインイン" [ref=e19] [cursor=pointer]:
+      - img [ref=e21]
+  - generic [ref=e23]:
+    - navigation "検索フィルター" [ref=e24]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "すべて" [ref=e27] [cursor=pointer]:
+            - /url: /search?q=Claude%20Code%20%E5%B0%8E%E5%85%A5%20%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%20%E6%84%9B%E7%9F%A5&FORM=HDRSC1
+        - link "検索":
+          - img
+          - text: 検索
+        - listitem [ref=e28]:
+          - link "画像" [ref=e29] [cursor=pointer]:
+            - /url: /images/search?q=Claude%20Code%20%E5%B0%8E%E5%85%A5%20%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%20%E6%84%9B%E7%9F%A5&FORM=HDRSC3
+        - listitem [ref=e30]:
+          - link "動画" [ref=e31] [cursor=pointer]:
+            - /url: /videos/search?q=Claude%20Code%20%E5%B0%8E%E5%85%A5%20%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%20%E6%84%9B%E7%9F%A5&FORM=HDRSC4
+        - listitem [ref=e32]:
+          - link "地図" [ref=e33] [cursor=pointer]:
+            - /url: /maps?q=Claude%20Code%20%E5%B0%8E%E5%85%A5%20%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%20%E6%84%9B%E7%9F%A5&FORM=HDRSC6
+      - button "さらに表示" [ref=e35] [cursor=pointer]:
+        - text: さらに表示
+        - img [ref=e37]
+    - complementary "アカウント リワードと設定" [ref=e39]:
+      - button "Microsoft Rewards" [ref=e40] [cursor=pointer]:
+        - generic [ref=e77]:
+          - generic [ref=e78]: Rewards
+          - img [ref=e80]
+      - link "ログイン" [ref=e57] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "ログイン" [ref=e60]
+  - generic [ref=e62]:
+    - list [ref=e64]:
+      - listitem [ref=e65]:
+        - generic "あなたが送信しました。 Claude Code 導入 サポート 愛知" [ref=e67]: Claude Code 導入 サポート 愛知
+        - iframe [ref=e93]:
+          - main "検索結果" [ref=f12e3]:
+            - generic [ref=f12e4]:
+              - list [ref=f12e5]:
+                - listitem [ref=f12e6]:
+                  - region "Copilot 検索" [ref=f12e10]:
+                    - list
+                    - generic [ref=f12e14]:
+                      - generic [ref=f12e18]:
+                        - heading "愛知県の中小企業がClaude Codeを導入する場合、業務自動化が効きやすい製造・物流・建設分野での活用と、研修費75%が補助される国の助成金が大きなメリットです。" [level=2] [ref=f12e19]:
+                          - generic [ref=f12e20]:
+                            - text: 愛知県の中小企業がClaude Codeを導入する場合、
+                            - strong [ref=f12e21]: 業務自動化が効きやすい製造・物流・建設分野での活用
+                            - text: と、
+                            - strong [ref=f12e22]: 研修費75%が補助される国の助成金
+                            - text: が大きなメリットです。
+                        - generic [ref=f12e23]:
+                          - heading "✅ 愛知県でClaude Codeが特に効果を出しやすい理由" [level=2] [ref=f12e24]
+                          - list [ref=f12e25]:
+                            - listitem [ref=f12e26]:
+                              - generic [ref=f12e27]:
+                                - generic [ref=f12e28]:
+                                  - text: 愛知は自動車産業・窯業など現場業務が多く、
+                                  - strong [ref=f12e29]: 見積・日報・検査記録などの事務作業が積み上がりやすい構造
+                                - link "ソースの表示 ai-kenshu-hojokin.jp" [ref=f12e31] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=d224e9eabfaa481aa7253c47c65e83e9b1a1568ccc95f27b3a826dc7886a4cc6JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9haS1rZW5zaHUtaG9qb2tpbi5qcC9jbGF1ZGUtY29kZS9haWNoaS8&ntb=1
+                                  - button "1 citation" [ref=f12e32]:
+                                    - img [ref=f12e34]
+                                    - strong [ref=f12e37]: "1"
+                            - listitem [ref=f12e38]:
+                              - generic [ref=f12e39]:
+                                - generic [ref=f12e40]:
+                                  - text: 中小部品メーカーはEV化・人手不足の影響で、
+                                  - strong [ref=f12e41]: 事務負担削減・属人化解消のニーズが強い
+                                - link "ソースの表示 ai-kenshu-hojokin.jp" [ref=f12e43] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=d224e9eabfaa481aa7253c47c65e83e9b1a1568ccc95f27b3a826dc7886a4cc6JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9haS1rZW5zaHUtaG9qb2tpbi5qcC9jbGF1ZGUtY29kZS9haWNoaS8&ntb=1
+                                  - button "1 citation" [ref=f12e44]:
+                                    - img [ref=f12e46]
+                                    - strong [ref=f12e49]: "1"
+                            - listitem [ref=f12e50]:
+                              - generic [ref=f12e51]:
+                                - generic [ref=f12e52]:
+                                  - text: Claude Codeはコード理解・編集・自動化ツール作成に強く、
+                                  - strong [ref=f12e53]: 小さなDXテーマから始めやすい
+                                - link "ソースの表示 N2i ジャーナル" [ref=f12e55] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=d2e2b07fe67f47cc59f41da0d4b5c3ce674b361fe4692f5397b39cf1fbde44b1JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ibG9nLm4yaS5qcC9lbnRyeS8yMDI2LzA1LzI3LzEzMTUyNg&ntb=1
+                                  - button "1 citation" [ref=f12e56]:
+                                    - img [ref=f12e58]
+                                    - strong [ref=f12e61]: "1"
+                            - listitem [ref=f12e62]:
+                              - generic [ref=f12e70]:
+                                - img [ref=f12e72]
+                                - link "2 ソース" [ref=f12e74]
+                          - heading "✅ 業種別：愛知での具体的な活用例" [level=2] [ref=f12e75]
+                          - heading "製造業（岡崎・豊田・刈谷など） ソースの表示 ai-kenshu-hojokin.jp" [level=3] [ref=f12e76]:
+                            - generic [ref=f12e77]: 製造業（岡崎・豊田・刈谷など）
+                            - link "ソースの表示 ai-kenshu-hojokin.jp" [ref=f12e79] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=d224e9eabfaa481aa7253c47c65e83e9b1a1568ccc95f27b3a826dc7886a4cc6JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9haS1rZW5zaHUtaG9qb2tpbi5qcC9jbGF1ZGUtY29kZS9haWNoaS8&ntb=1
+                              - button "1 citation" [ref=f12e80]:
+                                - img [ref=f12e82]
+                                - generic [ref=f12e85]: ai-kenshu-hojokin.jp
+                          - list [ref=f12e86]:
+                            - listitem [ref=f12e87]:
+                              - generic [ref=f12e88]: 生産データ・日報の自動集計
+                            - listitem [ref=f12e89]:
+                              - generic [ref=f12e90]: 検査記録・品質データのデジタル化
+                            - listitem [ref=f12e91]:
+                              - generic [ref=f12e92]: 在庫・発注管理ツールの内製
+                          - heading "物流・運輸（安城・豊橋など） ソースの表示 ai-kenshu-hojokin.jp" [level=3] [ref=f12e93]:
+                            - generic [ref=f12e94]: 物流・運輸（安城・豊橋など）
+                            - link "ソースの表示 ai-kenshu-hojokin.jp" [ref=f12e96] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=d224e9eabfaa481aa7253c47c65e83e9b1a1568ccc95f27b3a826dc7886a4cc6JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9haS1rZW5zaHUtaG9qb2tpbi5qcC9jbGF1ZGUtY29kZS9haWNoaS8&ntb=1
+                              - button "1 citation" [ref=f12e97]:
+                                - img [ref=f12e99]
+                                - generic [ref=f12e102]: ai-kenshu-hojokin.jp
+                          - list [ref=f12e103]:
+                            - listitem [ref=f12e104]:
+                              - generic [ref=f12e105]: 配車表・運行データの自動集計
+                            - listitem [ref=f12e106]:
+                              - generic [ref=f12e107]: 請求書処理の自動化
+                            - listitem [ref=f12e108]:
+                              - generic [ref=f12e109]: 改善基準告示チェックツール
+                          - heading "建設業（岡崎・豊田・西三河） ソースの表示 ai-kenshu-hojokin.jp" [level=3] [ref=f12e110]:
+                            - generic [ref=f12e111]: 建設業（岡崎・豊田・西三河）
+                            - link "ソースの表示 ai-kenshu-hojokin.jp" [ref=f12e113] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=d224e9eabfaa481aa7253c47c65e83e9b1a1568ccc95f27b3a826dc7886a4cc6JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9haS1rZW5zaHUtaG9qb2tpbi5qcC9jbGF1ZGUtY29kZS9haWNoaS8&ntb=1
+                              - button "1 citation" [ref=f12e114]:
+                                - img [ref=f12e116]
+                                - generic [ref=f12e119]: ai-kenshu-hojokin.jp
+                          - list [ref=f12e120]:
+                            - listitem [ref=f12e121]:
+                              - generic [ref=f12e122]: 見積書・実行予算のExcel自動化
+                            - listitem [ref=f12e123]:
+                              - generic [ref=f12e124]: 現場写真整理・報告書ドラフト作成
+                            - listitem [ref=f12e125]:
+                              - generic [ref=f12e126]: 安全書類・グリーンファイル作成支援
+                          - heading "✅ Claude Code導入で相談できる内容（愛知の支援会社の傾向）" [level=2] [ref=f12e127]
+                          - generic [ref=f12e128]:
+                            - generic [ref=f12e129]: Web結果ではN2iが愛知向け支援を提供しており、相談内容は次の通り
+                            - link "ソースの表示 N2i ジャーナル" [ref=f12e131] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=d2e2b07fe67f47cc59f41da0d4b5c3ce674b361fe4692f5397b39cf1fbde44b1JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ibG9nLm4yaS5qcC9lbnRyeS8yMDI2LzA1LzI3LzEzMTUyNg&ntb=1
+                              - button "2 citations" [ref=f12e132]:
+                                - img [ref=f12e134]
+                                - generic [ref=f12e136]:
+                                  - generic [ref=f12e137]: N2i ジャーナル
+                                  - strong [ref=f12e138]: "+1"
+                            - text: ：
+                          - list [ref=f12e139]:
+                            - listitem [ref=f12e140]:
+                              - generic [ref=f12e141]: どの業務でClaude Codeを使うべきか整理
+                            - listitem [ref=f12e142]:
+                              - generic [ref=f12e143]: PoC（試作）テーマの選定
+                            - listitem [ref=f12e144]:
+                              - generic [ref=f12e145]: 社内DX・業務改善ツールのプロトタイプ開発
+                            - listitem [ref=f12e146]:
+                              - generic [ref=f12e147]: 開発チーム向けの使い方設計
+                            - listitem [ref=f12e148]:
+                              - generic [ref=f12e149]: 非エンジニア向けの業務整理研修
+                            - listitem [ref=f12e150]:
+                              - generic [ref=f12e151]: セキュリティ・レビュー体制の整備
+                          - generic [ref=f12e152]:
+                            - generic [ref=f12e153]: 特に「まず小さく作って試す」アプローチが推奨されています
+                            - link "ソースの表示 N2i ジャーナル" [ref=f12e155] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=d2e2b07fe67f47cc59f41da0d4b5c3ce674b361fe4692f5397b39cf1fbde44b1JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ibG9nLm4yaS5qcC9lbnRyeS8yMDI2LzA1LzI3LzEzMTUyNg&ntb=1
+                              - button "2 citations" [ref=f12e156]:
+                                - img [ref=f12e158]
+                                - generic [ref=f12e160]:
+                                  - generic [ref=f12e161]: N2i ジャーナル
+                                  - strong [ref=f12e162]: "+1"
+                            - text: 。
+                          - heading "✅ 愛知県で使える補助金（研修費75%補助）" [level=2] [ref=f12e163]
+                          - generic [ref=f12e164]:
+                            - generic [ref=f12e165]: 愛知県独自の補助金は確認されていませんが、**国の人材開発支援助成金（リスキリング支援コース）**が利用可能
+                            - link "ソースの表示 ai-kenshu-hojokin.jp" [ref=f12e167] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=d224e9eabfaa481aa7253c47c65e83e9b1a1568ccc95f27b3a826dc7886a4cc6JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9haS1rZW5zaHUtaG9qb2tpbi5qcC9jbGF1ZGUtY29kZS9haWNoaS8&ntb=1
+                              - button "1 citation" [ref=f12e168]:
+                                - img [ref=f12e170]
+                                - generic [ref=f12e173]: ai-kenshu-hojokin.jp
+                            - text: 。
+                          - list [ref=f12e174]:
+                            - listitem [ref=f12e175]:
+                              - strong [ref=f12e177]: 研修費の75%補助
+                            - listitem [ref=f12e178]:
+                              - strong [ref=f12e180]: 受講中の賃金1,000円/時も支給
+                            - listitem [ref=f12e181]:
+                              - generic [ref=f12e182]: 10時間以上の生成AI研修が対象
+                            - listitem [ref=f12e183]:
+                              - generic [ref=f12e184]:
+                                - generic [ref=f12e185]: 申請先：愛知労働局
+                                - link "ソースの表示 ai-kenshu-hojokin.jp" [ref=f12e187] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=d224e9eabfaa481aa7253c47c65e83e9b1a1568ccc95f27b3a826dc7886a4cc6JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9haS1rZW5zaHUtaG9qb2tpbi5qcC9jbGF1ZGUtY29kZS9haWNoaS8&ntb=1
+                                  - button "1 citation" [ref=f12e188]:
+                                    - img [ref=f12e190]
+                                    - strong [ref=f12e193]: "1"
+                            - listitem [ref=f12e194]:
+                              - generic [ref=f12e200]:
+                                - img [ref=f12e202]
+                                - link "1 ソース" [ref=f12e204]
+                          - generic [ref=f12e205]:
+                            - text: Claude Code導入の最大コストは研修なので、
+                            - strong [ref=f12e206]: 実質負担が1/4になる
+                            - text: のは大きなメリットです。
+                          - heading "✅ 導入時の注意点（愛知企業で特に重要）" [level=2] [ref=f12e207]
+                          - list [ref=f12e208]:
+                            - listitem [ref=f12e209]:
+                              - generic [ref=f12e210]:
+                                - generic [ref=f12e211]: 生成コードをそのまま本番投入しない
+                                - link "ソースの表示 N2i ジャーナル" [ref=f12e213] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=d2e2b07fe67f47cc59f41da0d4b5c3ce674b361fe4692f5397b39cf1fbde44b1JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ibG9nLm4yaS5qcC9lbnRyeS8yMDI2LzA1LzI3LzEzMTUyNg&ntb=1
+                                  - button "1 citation" [ref=f12e214]:
+                                    - img [ref=f12e216]
+                                    - strong [ref=f12e219]: "1"
+                            - listitem [ref=f12e220]:
+                              - generic [ref=f12e221]:
+                                - generic [ref=f12e222]: 機密情報・顧客情報の扱いに注意
+                                - link "ソースの表示 N2i ジャーナル" [ref=f12e224] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=d2e2b07fe67f47cc59f41da0d4b5c3ce674b361fe4692f5397b39cf1fbde44b1JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ibG9nLm4yaS5qcC9lbnRyeS8yMDI2LzA1LzI3LzEzMTUyNg&ntb=1
+                                  - button "1 citation" [ref=f12e225]:
+                                    - img [ref=f12e227]
+                                    - strong [ref=f12e230]: "1"
+                            - listitem [ref=f12e231]:
+                              - generic [ref=f12e232]:
+                                - generic [ref=f12e233]: 権限管理・レビュー体制を整える
+                                - link "ソースの表示 N2i ジャーナル" [ref=f12e235] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=d2e2b07fe67f47cc59f41da0d4b5c3ce674b361fe4692f5397b39cf1fbde44b1JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ibG9nLm4yaS5qcC9lbnRyeS8yMDI2LzA1LzI3LzEzMTUyNg&ntb=1
+                                  - button "1 citation" [ref=f12e236]:
+                                    - img [ref=f12e238]
+                                    - strong [ref=f12e241]: "1"
+                            - listitem [ref=f12e242]:
+                              - generic [ref=f12e243]:
+                                - generic [ref=f12e244]: 非エンジニアだけで本番開発を完結させない
+                                - link "ソースの表示 N2i ジャーナル" [ref=f12e246] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=00bea52c50260abf078c8f29aa53892511ca19fe4a234cf4262104c1ae668461JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ibG9nLm4yaS5qcC9lbnRyeS8yMDI2LzA2LzI0LzEwMjg1OA&ntb=1
+                                  - button "1 citation" [ref=f12e247]:
+                                    - img [ref=f12e249]
+                                    - strong [ref=f12e252]: "1"
+                            - listitem [ref=f12e253]:
+                              - generic [ref=f12e261]:
+                                - img [ref=f12e263]
+                                - link "2 ソース" [ref=f12e265]
+                          - heading "✅ 岡崎市の企業が最初にやるべきこと" [level=2] [ref=f12e266]
+                          - list [ref=f12e267]:
+                            - listitem [ref=f12e268]:
+                              - generic [ref=f12e269]:
+                                - strong [ref=f12e270]: どの業務を自動化したいか整理
+                                - text: （Excel業務・日報・帳票など）
+                            - listitem [ref=f12e271]:
+                              - generic [ref=f12e272]:
+                                - strong [ref=f12e273]: PoCテーマを1つ決める
+                                - text: （小さく試す）
+                            - listitem [ref=f12e274]:
+                              - strong [ref=f12e276]: 助成金を使って研修＋試作
+                            - listitem [ref=f12e277]:
+                              - strong [ref=f12e279]: レビュー体制を整えて社内展開
+                          - heading "✅ まず相談できる支援先（Web結果より）" [level=2] [ref=f12e280]
+                          - list [ref=f12e281]:
+                            - listitem [ref=f12e282]:
+                              - generic [ref=f12e283]:
+                                - generic [ref=f12e284]:
+                                  - strong [ref=f12e285]: N2i（名古屋）
+                                  - text: ：Claude Code導入支援・研修・PoC・業務改善アプリ開発
+                                - link "ソースの表示 N2i ジャーナル" [ref=f12e287] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=d2e2b07fe67f47cc59f41da0d4b5c3ce674b361fe4692f5397b39cf1fbde44b1JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ibG9nLm4yaS5qcC9lbnRyeS8yMDI2LzA1LzI3LzEzMTUyNg&ntb=1
+                                  - button "2 citations" [ref=f12e288]:
+                                    - img [ref=f12e290]
+                                    - strong [ref=f12e293]: "2"
+                              - list [ref=f12e294]:
+                                - listitem [ref=f12e295]:
+                                  - generic [ref=f12e296]:
+                                    - generic [ref=f12e297]: 無料相談（オンライン30分）あり
+                                    - link "ソースの表示 ai-kenshu-hojokin.jp" [ref=f12e299] [cursor=pointer]:
+                                      - /url: https://www.bing.com/ck/a?!&&p=d224e9eabfaa481aa7253c47c65e83e9b1a1568ccc95f27b3a826dc7886a4cc6JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9haS1rZW5zaHUtaG9qb2tpbi5qcC9jbGF1ZGUtY29kZS9haWNoaS8&ntb=1
+                                      - button "1 citation" [ref=f12e300]:
+                                        - img [ref=f12e302]
+                                        - strong [ref=f12e305]: "1"
+                            - listitem [ref=f12e306]:
+                              - generic [ref=f12e314]:
+                                - img [ref=f12e316]
+                                - link "3 ソース" [ref=f12e318]
+                          - generic [ref=f12e319]: 岡崎市からもアクセスしやすく、愛知県の産業構造に合わせた支援が特徴です。
+                          - separator [ref=f12e320]
+                          - generic [ref=f12e321]:
+                            - text: 必要であれば、
+                            - strong [ref=f12e322]: 岡崎市の業種（製造・建設・物流など）に合わせて、具体的なPoCテーマ案
+                            - text: も作成できます。どの業務で効果を出したいですか？
+                      - generic [ref=f12e324]:
+                        - link "ai-kenshu-hojokin.jp 愛知県のClaude Code導入｜活用場面と補助金【2026年 ... 愛知県の中小企業向けにClaude Code導入を解説。 自動車産業・窯業（瀬戸焼・常滑焼）など地域の産業構造に合わせた活用例と、研修費に使える助成金（国75%）、無料相談・セミナー案内まで。" [ref=f12e326] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=d224e9eabfaa481aa7253c47c65e83e9b1a1568ccc95f27b3a826dc7886a4cc6JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9haS1rZW5zaHUtaG9qb2tpbi5qcC9jbGF1ZGUtY29kZS9haWNoaS8&ntb=1
+                          - generic [ref=f12e327]:
+                            - generic [ref=f12e330]: ai-kenshu-hojokin.jp
+                            - generic [ref=f12e332]: 愛知県のClaude Code導入｜活用場面と補助金【2026年 ...
+                            - generic [ref=f12e333]: 愛知県の中小企業向けにClaude Code導入を解説。 自動車産業・窯業（瀬戸焼・常滑焼）など地域の産業構造に合わせた活用例と、研修費に使える助成金（国75%）、無料相談・セミナー案内まで。
+                        - link "N2i ジャーナル Claude Code導入支援を愛知で検討する企業へ｜業務改善・AI ... 本記事では、Claude Code導入支援を愛知で検討している企業向けに、Claude Codeでできること、導入支援で相談できる内容、AI開発・業務改善・プロトタイプ開発への活用方法、導入時の注意点を解説します。" [ref=f12e335] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=d2e2b07fe67f47cc59f41da0d4b5c3ce674b361fe4692f5397b39cf1fbde44b1JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ibG9nLm4yaS5qcC9lbnRyeS8yMDI2LzA1LzI3LzEzMTUyNg&ntb=1
+                          - generic [ref=f12e336]:
+                            - generic [ref=f12e339]: N2i ジャーナル
+                            - generic [ref=f12e341]: Claude Code導入支援を愛知で検討する企業へ｜業務改善・AI ...
+                            - generic [ref=f12e342]: 本記事では、Claude Code導入支援を愛知で検討している企業向けに、Claude Codeでできること、導入支援で相談できる内容、AI開発・業務改善・プロトタイプ開発への活用方法、導入時の注意点を解説します。
+                        - link "N2i ジャーナル 名古屋・愛知でClaude Code・Codex導入支援を探すなら？AI ... 本記事では、名古屋・愛知の企業がClaude Code・Codexを導入する際に考えるべきこと、研修・PoC・社内開発の進め方、N2iで支援できることを解説します。 Claude CodeやCodexは、AIを活用してコーディングや開発タスクを支援するツールです。 Claude Codeは、コードベースを読み取り、ファイル編集、コマンド実行、開発ツール連携を…" [ref=f12e344] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=00bea52c50260abf078c8f29aa53892511ca19fe4a234cf4262104c1ae668461JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ibG9nLm4yaS5qcC9lbnRyeS8yMDI2LzA2LzI0LzEwMjg1OA&ntb=1
+                          - generic [ref=f12e345]:
+                            - generic [ref=f12e348]: N2i ジャーナル
+                            - generic [ref=f12e350]: 名古屋・愛知でClaude Code・Codex導入支援を探すなら？AI ...
+                            - generic [ref=f12e351]: 本記事では、名古屋・愛知の企業がClaude Code・Codexを導入する際に考えるべきこと、研修・PoC・社内開発の進め方、N2iで支援できることを解説します。 Claude CodeやCodexは、AIを活用してコーディングや開発タスクを支援するツールです。 Claude Codeは、コードベースを読み取り、ファイル編集、コマンド実行、開発ツール連携を…
+              - list
+              - complementary "追加の検索結果" [ref=f12e352]:
+                - list
+        - generic [ref=e94]:
+          - generic [ref=e96]:
+            - button "いいね!" [ref=e97]:
+              - img [ref=e98]
+            - button "興味なし" [ref=e100]:
+              - img [ref=e101]
+          - button "AI 免責事項" [ref=e104] [cursor=pointer]:
+            - img [ref=e105]
+    - generic [ref=e70]:
+      - generic:
+        - status [ref=e71]
+        - textbox "フォローアップを依頼" [ref=e75]

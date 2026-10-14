@@ -1,0 +1,241 @@
+- generic [ref=e2]:
+  - navigation "Copilot 検索" [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Bing ホームページに移動する" [ref=e7] [cursor=pointer]:
+          - /url: /?FORM=Z9FD1
+          - img [ref=e8]
+        - separator [ref=e13]
+      - button "新しいチャット" [ref=e14] [cursor=pointer]:
+        - img [ref=e16]
+    - button "サインイン" [ref=e19] [cursor=pointer]:
+      - img [ref=e21]
+  - generic [ref=e23]:
+    - navigation "検索フィルター" [ref=e24]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "すべて" [ref=e27] [cursor=pointer]:
+            - /url: /search?q=%E7%A2%A7%E5%8D%97%20AI%E5%B0%8E%E5%85%A5%20%E6%94%AF%E6%8F%B4&FORM=HDRSC1
+        - link "検索":
+          - img
+          - text: 検索
+        - listitem [ref=e28]:
+          - link "画像" [ref=e29] [cursor=pointer]:
+            - /url: /images/search?q=%E7%A2%A7%E5%8D%97%20AI%E5%B0%8E%E5%85%A5%20%E6%94%AF%E6%8F%B4&FORM=HDRSC3
+        - listitem [ref=e30]:
+          - link "動画" [ref=e31] [cursor=pointer]:
+            - /url: /videos/search?q=%E7%A2%A7%E5%8D%97%20AI%E5%B0%8E%E5%85%A5%20%E6%94%AF%E6%8F%B4&FORM=HDRSC4
+        - listitem [ref=e32]:
+          - link "地図" [ref=e33] [cursor=pointer]:
+            - /url: /maps?q=%E7%A2%A7%E5%8D%97%20AI%E5%B0%8E%E5%85%A5%20%E6%94%AF%E6%8F%B4&FORM=HDRSC6
+      - button "さらに表示" [ref=e35] [cursor=pointer]:
+        - text: さらに表示
+        - img [ref=e37]
+    - complementary "アカウント リワードと設定" [ref=e39]:
+      - button "Microsoft Rewards" [ref=e40] [cursor=pointer]:
+        - generic [ref=e75]:
+          - generic [ref=e76]: Rewards
+          - img [ref=e78]
+      - link "ログイン" [ref=e57] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "ログイン" [ref=e60]
+  - generic [ref=e62]:
+    - list [ref=e64]:
+      - listitem [ref=e65]:
+        - generic "あなたが送信しました。 碧南 AI導入 支援" [ref=e67]: 碧南 AI導入 支援
+        - iframe [ref=e91]:
+          - main "検索結果" [ref=f20e3]:
+            - generic [ref=f20e4]:
+              - list [ref=f20e5]:
+                - listitem [ref=f20e6]:
+                  - region "Copilot 検索" [ref=f20e10]:
+                    - list
+                    - generic [ref=f20e14]:
+                      - generic [ref=f20e18]:
+                        - heading "碧南市でAI導入を検討する事業者には、**「デジタル化・AI導入補助金2026」**が最も直接的な支援制度です。" [level=2] [ref=f20e19]:
+                          - generic [ref=f20e20]: 碧南市でAI導入を検討する事業者には、**「デジタル化・AI導入補助金2026」**が最も直接的な支援制度です。
+                        - generic [ref=f20e21]:
+                          - heading "✅ AI導入に直接使える補助金（最重要）" [level=2] [ref=f20e22]
+                          - heading "デジタル化・AI導入補助金2026" [level=3] [ref=f20e23]:
+                            - strong [ref=f20e24]: デジタル化・AI導入補助金2026
+                          - generic [ref=f20e25]:
+                            - generic [ref=f20e26]: 碧南市の中小企業・小規模事業者が、AIやITツール導入にかかる費用の一部を補助する制度です
+                            - link "ソースの表示 www.hekinan-companysupport.jp" [ref=f20e28] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=325e0a6c69507f814ef441290a5d6bd046f7d8fb0eb4906feba881a86d2e5e0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbi1jb21wYW55c3VwcG9ydC5qcC9zdWJzaWR5L2VudHJ5LTI2MjYuaHRtbA&ntb=1
+                              - button "2 citations" [ref=f20e29]:
+                                - img [ref=f20e31]
+                                - generic [ref=f20e33]:
+                                  - generic [ref=f20e34]: www.hekinan-companysupport.jp
+                                  - strong [ref=f20e35]: "+1"
+                            - text: 。
+                          - list [ref=f20e36]:
+                            - listitem [ref=f20e37]:
+                              - generic [ref=f20e38]:
+                                - strong [ref=f20e39]: 対象
+                                - text: ：中小企業・小規模事業者
+                            - listitem [ref=f20e40]:
+                              - generic [ref=f20e41]:
+                                - generic [ref=f20e42]:
+                                  - strong [ref=f20e43]: 目的
+                                  - text: ：業務効率化・売上アップにつながるIT・AIツール導入支援
+                                - link "ソースの表示 碧南商工会議所" [ref=f20e45] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=4718cdd44b94deadd3ed554848d2e9869797705e570aa8610e9431cc863035f8JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbmNjaS5vci5qcC8_cGFnZV9pZD01NTM2&ntb=1
+                                  - button "1 citation" [ref=f20e46]:
+                                    - img [ref=f20e48]
+                                    - strong [ref=f20e51]: "1"
+                            - listitem [ref=f20e52]:
+                              - generic [ref=f20e53]:
+                                - strong [ref=f20e54]: 申請締切
+                                - text: ：
+                              - list [ref=f20e55]:
+                                - listitem [ref=f20e56]:
+                                  - generic [ref=f20e57]:
+                                    - generic [ref=f20e58]:
+                                      - text: 第4次締切：
+                                      - strong [ref=f20e59]: 令和8年8月25日（火）17時まで
+                                    - link "ソースの表示 www.hekinan-companysupport.jp" [ref=f20e61] [cursor=pointer]:
+                                      - /url: https://www.bing.com/ck/a?!&&p=325e0a6c69507f814ef441290a5d6bd046f7d8fb0eb4906feba881a86d2e5e0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbi1jb21wYW55c3VwcG9ydC5qcC9zdWJzaWR5L2VudHJ5LTI2MjYuaHRtbA&ntb=1
+                                      - button "1 citation" [ref=f20e62]:
+                                        - img [ref=f20e64]
+                                        - strong [ref=f20e67]: "1"
+                                - listitem [ref=f20e68]:
+                                  - generic [ref=f20e69]:
+                                    - generic [ref=f20e70]:
+                                      - text: 通常枠 5次締切：
+                                      - strong [ref=f20e71]: 令和8年9月29日（火）
+                                    - link "ソースの表示 碧南商工会議所" [ref=f20e73] [cursor=pointer]:
+                                      - /url: https://www.bing.com/ck/a?!&&p=4718cdd44b94deadd3ed554848d2e9869797705e570aa8610e9431cc863035f8JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbmNjaS5vci5qcC8_cGFnZV9pZD01NTM2&ntb=1
+                                      - button "1 citation" [ref=f20e74]:
+                                        - img [ref=f20e76]
+                                        - strong [ref=f20e79]: "1"
+                            - listitem [ref=f20e80]:
+                              - generic [ref=f20e81]:
+                                - generic [ref=f20e82]:
+                                  - strong [ref=f20e83]: 枠の種類
+                                  - text: ：通常枠、インボイス枠、セキュリティ対策推進枠など
+                                - link "ソースの表示 碧南商工会議所" [ref=f20e85] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=4718cdd44b94deadd3ed554848d2e9869797705e570aa8610e9431cc863035f8JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbmNjaS5vci5qcC8_cGFnZV9pZD01NTM2&ntb=1
+                                  - button "1 citation" [ref=f20e86]:
+                                    - img [ref=f20e88]
+                                    - strong [ref=f20e91]: "1"
+                            - listitem [ref=f20e92]:
+                              - generic [ref=f20e100]:
+                                - img [ref=f20e102]
+                                - link "2 ソース" [ref=f20e104]
+                          - generic [ref=f20e105]:
+                            - generic [ref=f20e106]: 碧南市の公式支援ページから詳細確認が可能です
+                            - link "ソースの表示 www.hekinan-companysupport.jp" [ref=f20e108] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=325e0a6c69507f814ef441290a5d6bd046f7d8fb0eb4906feba881a86d2e5e0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbi1jb21wYW55c3VwcG9ydC5qcC9zdWJzaWR5L2VudHJ5LTI2MjYuaHRtbA&ntb=1
+                              - button "1 citation" [ref=f20e109]:
+                                - img [ref=f20e111]
+                                - generic [ref=f20e114]: www.hekinan-companysupport.jp
+                            - text: 。
+                          - heading "✅ 併用可能なその他の支援（AI導入と合わせて検討）" [level=2] [ref=f20e115]
+                          - generic [ref=f20e116]:
+                            - generic [ref=f20e117]: AI導入そのものではないが、事業強化に役立つ碧南市の支援制度もあります
+                            - link "ソースの表示 www.hekinan-companysupport.jp" [ref=f20e119] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=4031d102861af6d9fda6ef493af7dc2fd8b87c1364a3f025ccf9c6c633aae21cJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbi1jb21wYW55c3VwcG9ydC5qcC9zdXBwb3J0Lw&ntb=1
+                              - button "1 citation" [ref=f20e120]:
+                                - img [ref=f20e122]
+                                - generic [ref=f20e125]: www.hekinan-companysupport.jp
+                            - text: 。
+                          - list [ref=f20e126]:
+                            - listitem [ref=f20e127]:
+                              - generic [ref=f20e128]:
+                                - strong [ref=f20e129]: 信用保証料補助金
+                                - text: ：保証料の一部を補助
+                            - listitem [ref=f20e130]:
+                              - generic [ref=f20e131]:
+                                - strong [ref=f20e132]: 利子補給金
+                                - text: ：融資の利子の一部を補助
+                            - listitem [ref=f20e133]:
+                              - generic [ref=f20e134]:
+                                - strong [ref=f20e135]: 出展料補助金
+                                - text: ：展示会出展費用を補助
+                            - listitem [ref=f20e136]:
+                              - generic [ref=f20e137]:
+                                - strong [ref=f20e138]: 創業チャレンジ補助金
+                                - text: ：創業時の費用を補助
+                            - listitem [ref=f20e139]:
+                              - generic [ref=f20e140]:
+                                - strong [ref=f20e141]: 健康診断補助金
+                                - text: ：従業員の定期健診費用を補助
+                          - generic [ref=f20e142]: AI導入と同時に資金繰りや事業拡大を考える場合に有効です。
+                          - heading "✅ 相談先（碧南市でAI導入支援を受ける窓口）" [level=2] [ref=f20e143]
+                          - generic [ref=f20e144]: AI導入補助金の相談は以下が最適です：
+                          - list [ref=f20e145]:
+                            - listitem [ref=f20e146]:
+                              - generic [ref=f20e147]:
+                                - generic [ref=f20e148]:
+                                  - strong [ref=f20e149]: 碧南市 経済環境部 商工課 企業応援係
+                                  - text: （補助金ページ運営元）
+                                - link "ソースの表示 www.hekinan-companysupport.jp" [ref=f20e151] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=325e0a6c69507f814ef441290a5d6bd046f7d8fb0eb4906feba881a86d2e5e0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbi1jb21wYW55c3VwcG9ydC5qcC9zdWJzaWR5L2VudHJ5LTI2MjYuaHRtbA&ntb=1
+                                  - button "1 citation" [ref=f20e152]:
+                                    - img [ref=f20e154]
+                                    - strong [ref=f20e157]: "1"
+                            - listitem [ref=f20e158]:
+                              - generic [ref=f20e159]:
+                                - generic [ref=f20e160]:
+                                  - strong [ref=f20e161]: 碧南商工会議所
+                                  - text: （補助金案内・申請サポート）
+                                - link "ソースの表示 碧南商工会議所" [ref=f20e163] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=4718cdd44b94deadd3ed554848d2e9869797705e570aa8610e9431cc863035f8JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbmNjaS5vci5qcC8_cGFnZV9pZD01NTM2&ntb=1
+                                  - button "1 citation" [ref=f20e164]:
+                                    - img [ref=f20e166]
+                                    - strong [ref=f20e169]: "1"
+                            - listitem [ref=f20e170]:
+                              - generic [ref=f20e178]:
+                                - img [ref=f20e180]
+                                - link "2 ソース" [ref=f20e182]
+                          - generic [ref=f20e183]: どちらも事業者向け支援に詳しく、申請方法や要件の確認に役立ちます。
+                          - heading "✅ 次のステップ（おすすめ）" [level=2] [ref=f20e184]
+                          - generic [ref=f20e185]: AI導入の目的に応じて、以下を整理すると補助金申請がスムーズです：
+                          - list [ref=f20e186]:
+                            - listitem [ref=f20e187]:
+                              - generic [ref=f20e188]:
+                                - strong [ref=f20e189]: 導入したいAIツールの種類
+                                - text: （例：需要予測、在庫管理、チャットボット、画像検査など）
+                            - listitem [ref=f20e190]:
+                              - strong [ref=f20e192]: 解決したい業務課題
+                            - listitem [ref=f20e193]:
+                              - generic [ref=f20e194]:
+                                - strong [ref=f20e195]: 見積書の取得
+                                - text: （補助金申請に必須）
+                            - listitem [ref=f20e196]:
+                              - strong [ref=f20e198]: 商工会議所で事前相談
+                          - generic [ref=f20e199]: 必要であれば、導入したいAIの種類や業種を教えていただければ、最適な支援制度や進め方をさらに詳しく案内できます。
+                      - generic [ref=f20e201]:
+                        - link "www.hekinan-companysupport.jp デジタル化・AI導入補助金2026 | 国・県の支援策 | へきなん企業 ... 国・県の支援策 HOME 国・県の支援策 デジタル化・AI導入補助金2026 【第4次申請締切】令和8年8月25日 (火)17時まで デジタル化・AI導入補助金2026 デジタル化・AI導入補助金2026のサイトへ" [ref=f20e203] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=325e0a6c69507f814ef441290a5d6bd046f7d8fb0eb4906feba881a86d2e5e0fJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbi1jb21wYW55c3VwcG9ydC5qcC9zdWJzaWR5L2VudHJ5LTI2MjYuaHRtbA&ntb=1
+                          - generic [ref=f20e204]:
+                            - generic [ref=f20e207]: www.hekinan-companysupport.jp
+                            - generic [ref=f20e209]: デジタル化・AI導入補助金2026 | 国・県の支援策 | へきなん企業 ...
+                            - generic [ref=f20e210]: 国・県の支援策 HOME 国・県の支援策 デジタル化・AI導入補助金2026 【第4次申請締切】令和8年8月25日 (火)17時まで デジタル化・AI導入補助金2026 デジタル化・AI導入補助金2026のサイトへ
+                        - link "碧南商工会議所 補助金・助成金 | 碧南商工会議所 デジタル化・AI導入補助金2026 デジタル化・AI導入補助金は、中小企業・小規模事業者等のみなさまが自社の課題やニーズに合ったITツールを導入する経費の一部を補助することで、みなさまの業務効率化・売上アップをサポートするものです。" [ref=f20e212] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=4718cdd44b94deadd3ed554848d2e9869797705e570aa8610e9431cc863035f8JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbmNjaS5vci5qcC8_cGFnZV9pZD01NTM2&ntb=1
+                          - generic [ref=f20e213]:
+                            - generic [ref=f20e216]: 碧南商工会議所
+                            - generic [ref=f20e218]: 補助金・助成金 | 碧南商工会議所
+                            - generic [ref=f20e219]: デジタル化・AI導入補助金2026 デジタル化・AI導入補助金は、中小企業・小規模事業者等のみなさまが自社の課題やニーズに合ったITツールを導入する経費の一部を補助することで、みなさまの業務効率化・売上アップをサポートするものです。
+                        - link "www.hekinan-companysupport.jp 碧南市の支援策 - へきなん企業応援NAVI 碧南市役所の商工課以外の各部署が行う、中小企業も対象となる補助制度です。" [ref=f20e221] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=4031d102861af6d9fda6ef493af7dc2fd8b87c1364a3f025ccf9c6c633aae21cJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly93d3cuaGVraW5hbi1jb21wYW55c3VwcG9ydC5qcC9zdXBwb3J0Lw&ntb=1
+                          - generic [ref=f20e222]:
+                            - generic [ref=f20e225]: www.hekinan-companysupport.jp
+                            - generic [ref=f20e227]: 碧南市の支援策 - へきなん企業応援NAVI
+                            - generic [ref=f20e228]: 碧南市役所の商工課以外の各部署が行う、中小企業も対象となる補助制度です。
+              - list
+              - complementary "追加の検索結果" [ref=f20e229]:
+                - list
+        - generic [ref=e92]:
+          - generic [ref=e94]:
+            - button "いいね!" [ref=e95]:
+              - img [ref=e96]
+            - button "興味なし" [ref=e98]:
+              - img [ref=e99]
+          - button "AI 免責事項" [ref=e102] [cursor=pointer]:
+            - img [ref=e103]
+    - generic [ref=e69]:
+      - generic:
+        - status [ref=e107]
+        - textbox "フォローアップを依頼" [ref=e73]

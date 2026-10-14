@@ -77,16 +77,16 @@ CAT_RULES = {
     "finance": [
         "cashflow", "gross-margin", "fixed-cost", "loan-repayment", "receivables", "invoice-amount",
         "invoice-registration", "denshi-chobo", "price-revision", "quote-comparison", "subsidy",
-        "new-client-credit", "ai-accounting-automation", "ai-cost-roi", "discount-records", "purchase-price", "consumables", "vehicle-cost", "utility-usage", "business-trip", "entertainment-expense", "shipping-cost", "payment-fee", "insurance-coverage",
+        "new-client-credit", "ai-accounting-automation", "ai-cost-roi", "discount-records", "purchase-price", "consumables", "vehicle-cost", "utility-usage", "business-trip", "entertainment-expense", "revenue-stamp", "shipping-cost", "payment-fee", "insurance-coverage", "membership-sponsorship", "reimbursement",
     ],
     "sales-customer": [
-        "lost-deal", "dormant-customer", "complaint-first", "customer-list", "survey-freetext",
+        "lost-deal", "dormant-customer", "complaint-first", "complaint-records", "customer-list", "survey-freetext",
         "contract-renewal", "ai-sales-email", "ai-customer-support", "ai-sns-marketing", "ai-sales-growth",
-        "ai-competitor", "promotion-campaign", "acquisition-channels",
+        "ai-competitor", "promotion-campaign", "acquisition-channels", "sample-records", "customer-deposit", "prepaid-ticket",
     ],
     "operations": [
         "near-miss", "returns-defect", "equipment-inspection", "spec-change", "subcontractor", "license-expiry", "waste-loss",
-        "delivery-delay", "paper-document", "bcp-", "ai-inventory", "lending-checkout", "job-hours", "paid-leave", "device-inventory", "ai-meeting-minutes", "ai-knowledge",
+        "delivery-delay", "paper-document", "bcp-", "ai-inventory", "lending-checkout", "job-hours", "paid-leave", "overtime-records", "device-inventory", "training-seminar", "ai-meeting-minutes", "ai-knowledge",
         "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment",
     ],
     "ai-basics": ["ai-adoption-mistakes", "ai-automation-one-person", "ai-prompt-techniques", "ai-tools-for-business"],
@@ -103,6 +103,15 @@ def categorize(slug: str) -> str:
 # ---------------------------------------------------------------- 短縮タイトル
 TITLE_OVERRIDES = {
     # 自動短縮で意味が落ちるものは手で指定
+    "claude-code-prepaid-ticket-records": "Claude Codeで回数券と前払いの記録を整える｜中小企業向け",
+    "claude-code-customer-deposit-items-records": "Claude Codeでお客様の預かり品の記録を整える｜中小企業向け",
+    "claude-code-revenue-stamp-records": "Claude Codeで収入印紙の記録を整える｜中小企業向け",
+    "claude-code-sample-records": "Claude Codeで見本と試供品の記録を整える｜中小企業向け",
+    "claude-code-complaint-records": "Claude Codeで苦情・クレームの記録を整える｜中小企業向け",
+    "claude-code-reimbursement-records": "Claude Codeで立替経費の記録を整える｜中小企業向け",
+    "claude-code-overtime-records": "Claude Codeで残業の記録を整える｜中小企業向け",
+    "claude-code-training-seminar-records": "Claude Codeで社員研修とセミナーの記録を整える｜中小企業向け",
+    "claude-code-membership-sponsorship-records": "Claude Codeで会費と協賛金の記録を整える｜中小企業向け",
     "claude-code-device-inventory-records": "Claude Codeでパソコンとスマホの台帳を整える｜中小企業向け",
     "claude-code-insurance-coverage-records": "Claude Codeで保険の加入状況を整える｜中小企業向け",
     "claude-code-payment-fee-records": "Claude Codeで支払手数料の記録を整える｜中小企業向け",
@@ -579,11 +588,72 @@ def swap_images(html: str, prefix: str, first_eager=True) -> str:
         return f"<img{attrs}>"
     return IMG_RE.sub(repl, html)
 
+def link_toc(body: str) -> str:
+    """目次の項目がリンクになっていない記事で、見出し H2 に id を振って目次から飛べるようにする（Clarity でデッドクリックになっていた）。"""
+    m = re.search(r'<h2[^>]*>目次</h2>\s*<(ol|ul)>(.*?)</\1>', body, re.S)
+    if not m or "<a " in m.group(2):
+        return body
+    norm = lambda s: re.sub(r"^\s*\d+\s*[.．、]\s*", "", strip_tags(s)).strip()
+    heads = list(re.finditer(r"<h2(\s[^>]*)?>(.*?)</h2>", body[m.end():], re.S))
+    used, ids, pos = set(re.findall(r'\sid="([^"]+)"', body)), {}, 0
+    items = re.findall(r"<li>(.*?)</li>", m.group(2), re.S)
+    for n, item in enumerate(items, 1):
+        for k in range(pos, len(heads)):
+            h, t = norm(heads[k].group(2)), norm(item)
+            if h == t or (min(len(h), len(t)) >= 6 and (h.startswith(t) or t.startswith(h))):
+                idm = re.search(r'\sid="([^"]+)"', heads[k].group(1) or "")
+                hid = idm.group(1) if idm else next(f"toc-{i}" for i in range(n, n + 999) if f"toc-{i}" not in used)
+                used.add(hid); ids[n] = (k, hid); pos = k + 1
+                break
+    # 見出しのない「導入サポートのご案内」は末尾の相談枠へ
+    cta = re.search(r'<div class="cta"( id="([^"]+)")?>', body[m.end():])
+    for n, item in enumerate(items, 1):
+        if n not in ids and cta and "導入サポート" in item:
+            ids[n] = (None, cta.group(2) or "cta")
+    if not ids:
+        return body
+    rest, out, last = body[m.end():], [], 0
+    if cta and not cta.group(1) and any(v == (None, "cta") for v in ids.values()):
+        rest = rest.replace('<div class="cta">', '<div class="cta" id="cta">', 1)
+        heads = list(re.finditer(r"<h2(\s[^>]*)?>(.*?)</h2>", rest, re.S))
+    for k, hid in sorted(v for v in ids.values() if v[0] is not None):
+        h = heads[k]
+        out.append(rest[last:h.start()])
+        out.append(h.group(0) if 'id="' in (h.group(1) or "") else f'<h2{h.group(1) or ""} id="{hid}">{h.group(2)}</h2>')
+        last = h.end()
+    out.append(rest[last:])
+    n_iter = iter(range(1, len(items) + 1))
+    def li(mm):
+        n = next(n_iter)
+        if n in ids:
+            return f'<li><a href="#{ids[n][1]}">{mm.group(1)}</a></li>'
+        # 本文に節がもうない「まとめ」は目次から外す（押しても飛べない項目を残さない）
+        return "" if strip_tags(mm.group(1)).startswith("まとめ") else mm.group(0)
+    toc = re.sub(r"<li>(.*?)</li>", li, m.group(0), flags=re.S)
+    return body[:m.start()] + toc + "".join(out)
+
+def float_cta_block(body: str) -> str:
+    """スマホだけ画面下に常時出す相談ボタン。遷移先と文言は記事末尾の相談枠に合わせる（ココナラ記事はココナラへ）。
+    表示・非表示は css/blog-accessibility.css。末尾の相談枠が見えている間は重ならないよう隠す。"""
+    cta = re.search(r'<(div|section) class="cta[^"]*"[^>]*>(.*?)</\1>', body, re.S)
+    if cta and "coconala.com" in cta.group(2):
+        href, label = "https://coconala.com/users/2208051", "ココナラで相談する"
+    else:
+        href, label = "../#contact", "導入サポートを相談する"
+    return (
+        "<!-- seo:floatcta -->\n"
+        f'<div class="float-cta" data-float-cta><a href="{href}">{label}</a></div>\n'
+        "<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta');"
+        "if(!f||!c||!('IntersectionObserver' in window))return;"
+        "new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>\n"
+        "<!-- /seo:floatcta -->\n"
+    )
+
 def process_article(a: Article, arts: list[Article]) -> str:
     rel = related(a, arts)
     s = normalize_head(a, rel)
     head, body = s.split("</head>", 1)
-    for pat in (r"<!-- seo:meta -->.*?<!-- /seo:meta -->\n?", r"<!-- seo:points -->.*?<!-- /seo:points -->\n?", r"<!-- seo:related -->.*?<!-- /seo:related -->\n?"):
+    for pat in (r"<!-- seo:meta -->.*?<!-- /seo:meta -->\n?", r"<!-- seo:points -->.*?<!-- /seo:points -->\n?", r"<!-- seo:related -->.*?<!-- /seo:related -->\n?", r"<!-- seo:floatcta -->.*?<!-- /seo:floatcta -->\n?"):
         body = re.sub(pat, "", body, flags=re.S)
     # メタ（h1 直後）
     body = re.sub(r"(</h1>)", r"\1\n" + meta_block(a).replace("\\", "\\\\"), body, count=1)
@@ -612,6 +682,8 @@ def process_article(a: Article, arts: list[Article]) -> str:
             body = body.replace('<div class="wrap">', '<div class="wrap" role="main">', 1)
         elif '<article class="article-body">' in body:
             body = body.replace('<article class="article-body">', '<article class="article-body" role="main">', 1)
+    body = link_toc(body)
+    body = body.replace("</body>", float_cta_block(body) + "</body>", 1)
     # 画像
     body = swap_images(body, "../images/", first_eager=True)
     return head + "</head>" + body

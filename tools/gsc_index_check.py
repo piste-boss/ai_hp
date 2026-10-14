@@ -8,12 +8,15 @@
 前提: ~/.claude/credentials/google_searchconsole_token.json（tools/google_oauth_gsc.py で作成）。
       1 URL ずつ問い合わせるため 180 URL で 10〜15 分かかる。1日 2,000 URL が上限。
 """
-import collections, datetime, json, re, sys, time, urllib.request
+import collections, datetime, json, re, socket, sys, time, urllib.request
+socket.setdefaulttimeout(60)  # 応答のないリクエストで全体が止まらないように
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ai_referral_report import access_token, api
 
 SITE = "https://www.piste-ai.com/"
+# 9/25 の再認可はドメインプロパティの所有者アカウント。URL プレフィックス側は 403 になる
+PROPERTY = "sc-domain:piste-ai.com"
 
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent / "audit/reports" / f"index_check_{datetime.date.today():%Y%m%d}.json"
@@ -21,7 +24,7 @@ def main():
     urls = re.findall(r"<loc>([^<]+)</loc>", urllib.request.urlopen(SITE + "sitemap.xml").read().decode())
     res = {}
     for i, u in enumerate(urls, 1):
-        r = api(at, "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {"inspectionUrl": u, "siteUrl": SITE, "languageCode": "ja"})
+        r = api(at, "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", {"inspectionUrl": u, "siteUrl": PROPERTY, "languageCode": "ja"})
         if "error" in r:
             res[u] = {"error": r}
             if r["error"] == 429: time.sleep(10)

@@ -1,0 +1,405 @@
+{
+ "start": "2026-09-10",
+ "end": "2026-09-29",
+ "ga4": {
+  "error": null,
+  "ai_sessions": [
+   {
+    "ai": "ChatGPT",
+    "source": "chatgpt.com",
+    "medium": "ai-assistant",
+    "sessions": 2,
+    "engaged": 2,
+    "key_events": 0
+   }
+  ],
+  "ai_pages": [],
+  "total_sessions": 346,
+  "sources": [
+   {
+    "source": "google",
+    "medium": "organic",
+    "sessions": 176
+   },
+   {
+    "source": "(direct)",
+    "medium": "(none)",
+    "sessions": 81
+   },
+   {
+    "source": "bing",
+    "medium": "organic",
+    "sessions": 70
+   },
+   {
+    "source": "yahoo",
+    "medium": "organic",
+    "sessions": 11
+   },
+   {
+    "source": "l.instagram.com",
+    "medium": "referral",
+    "sessions": 5
+   },
+   {
+    "source": "chatgpt.com",
+    "medium": "ai-assistant",
+    "sessions": 2
+   },
+   {
+    "source": "facebook.com",
+    "medium": "referral",
+    "sessions": 1
+   }
+  ]
+ },
+ "gsc": {
+  "https://www.piste-ai.com/": {
+   "error": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'https://www.piste-ai.com/'. See also: https://support.google.com/webmasters/answer/2451999.\",\n    \"errors\": [\n      {\n        \"message\": \"User does not have sufficient permission for site 'https://www."
+   }
+  },
+  "sc-domain:piste-ai.com": {
+   "total": {
+    "clicks": 121,
+    "impressions": 1502,
+    "ctr": 0.08055925432756325,
+    "position": 8.248335552596538
+   },
+   "searchAppearance": [],
+   "top_pages": [
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-instagram-integration"
+     ],
+     "clicks": 29,
+     "impressions": 475,
+     "ctr": 0.061052631578947365,
+     "position": 8.010526315789473
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-peraichi-integration"
+     ],
+     "clicks": 7,
+     "impressions": 12,
+     "ctr": 0.5833333333333334,
+     "position": 1.8333333333333335
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-paypay-integration"
+     ],
+     "clicks": 6,
+     "impressions": 158,
+     "ctr": 0.0379746835443038,
+     "position": 4.2784810126582276
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-rakuraku-seisan-integration"
+     ],
+     "clicks": 5,
+     "impressions": 23,
+     "ctr": 0.21739130434782608,
+     "position": 11.173913043478262
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-threads-integration"
+     ],
+     "clicks": 5,
+     "impressions": 53,
+     "ctr": 0.09433962264150944,
+     "position": 5.69811320754717
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-googleform-integration"
+     ],
+     "clicks": 4,
+     "impressions": 29,
+     "ctr": 0.13793103448275862,
+     "position": 6.482758620689655
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-line-official-integration"
+     ],
+     "clicks": 4,
+     "impressions": 47,
+     "ctr": 0.0851063829787234,
+     "position": 8.638297872340425
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/about"
+     ],
+     "clicks": 3,
+     "impressions": 55,
+     "ctr": 0.05454545454545454,
+     "position": 6.454545454545454
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-yayoi-integration"
+     ],
+     "clicks": 3,
+     "impressions": 43,
+     "ctr": 0.06976744186046512,
+     "position": 13.093023255813954
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/"
+     ],
+     "clicks": 2,
+     "impressions": 24,
+     "ctr": 0.08333333333333333,
+     "position": 5.666666666666667
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-amazon-seller-integration"
+     ],
+     "clicks": 2,
+     "impressions": 21,
+     "ctr": 0.09523809523809523,
+     "position": 8.571428571428571
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-base-integration"
+     ],
+     "clicks": 2,
+     "impressions": 5,
+     "ctr": 0.4,
+     "position": 2.8
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-cashflow-forecast"
+     ],
+     "clicks": 2,
+     "impressions": 6,
+     "ctr": 0.3333333333333333,
+     "position": 7.833333333333333
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-ga4-analytics-integration"
+     ],
+     "clicks": 2,
+     "impressions": 12,
+     "ctr": 0.16666666666666666,
+     "position": 9.666666666666666
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-google-business-profile-integration"
+     ],
+     "clicks": 2,
+     "impressions": 3,
+     "ctr": 0.6666666666666666,
+     "position": 2.666666666666667
+    }
+   ],
+   "top_queries": [
+    {
+     "keys": [
+      "claude instagram 連携"
+     ],
+     "clicks": 5,
+     "impressions": 31,
+     "ctr": 0.16129032258064516,
+     "position": 8.064516129032258
+    },
+    {
+     "keys": [
+      "claude code threads 自動化"
+     ],
+     "clicks": 1,
+     "impressions": 7,
+     "ctr": 0.14285714285714285,
+     "position": 4.428571428571429
+    },
+    {
+     "keys": [
+      "claude インスタ 分析"
+     ],
+     "clicks": 1,
+     "impressions": 9,
+     "ctr": 0.1111111111111111,
+     "position": 11.88888888888889
+    },
+    {
+     "keys": [
+      "claude 支払い方法 paypay"
+     ],
+     "clicks": 1,
+     "impressions": 66,
+     "ctr": 0.015151515151515152,
+     "position": 5.333333333333333
+    },
+    {
+     "keys": [
+      "ai"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 1
+    },
+    {
+     "keys": [
+      "ai 売上向上 方法"
+     ],
+     "clicks": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 18.8
+    },
+    {
+     "keys": [
+      "claude code freee"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 16
+    },
+    {
+     "keys": [
+      "claude code freee会計"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 9
+    },
+    {
+     "keys": [
+      "claude code instagram"
+     ],
+     "clicks": 0,
+     "impressions": 11,
+     "ctr": 0,
+     "position": 8.363636363636363
+    },
+    {
+     "keys": [
+      "claude code instagram 自動投稿"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 14
+    },
+    {
+     "keys": [
+      "claude code remote"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 56
+    },
+    {
+     "keys": [
+      "claude code sns運用"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 9
+    },
+    {
+     "keys": [
+      "claude code インスタ 自動化"
+     ],
+     "clicks": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 12.5
+    },
+    {
+     "keys": [
+      "claude code インスタ運用"
+     ],
+     "clicks": 0,
+     "impressions": 5,
+     "ctr": 0,
+     "position": 11
+    },
+    {
+     "keys": [
+      "claude code ショート動画"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 9
+    },
+    {
+     "keys": [
+      "claude code スマホから操作"
+     ],
+     "clicks": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 25
+    },
+    {
+     "keys": [
+      "claude code スレッズ 自動化"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 5
+    },
+    {
+     "keys": [
+      "claude code 経理"
+     ],
+     "clicks": 0,
+     "impressions": 6,
+     "ctr": 0,
+     "position": 68.33333333333333
+    },
+    {
+     "keys": [
+      "claude instagram"
+     ],
+     "clicks": 0,
+     "impressions": 4,
+     "ctr": 0,
+     "position": 9.5
+    },
+    {
+     "keys": [
+      "claude paypay"
+     ],
+     "clicks": 0,
+     "impressions": 23,
+     "ctr": 0,
+     "position": 3.652173913043478
+    }
+   ],
+   "sitemaps": [
+    {
+     "path": "https://www.piste-ai.com/sitemap.xml",
+     "lastDownloaded": "2026-09-29",
+     "errors": "0",
+     "submitted": [
+      "189"
+     ],
+     "indexed": [
+      "0"
+     ]
+    }
+   ]
+  }
+ }
+}

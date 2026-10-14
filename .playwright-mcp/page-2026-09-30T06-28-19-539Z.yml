@@ -1,0 +1,376 @@
+- generic [ref=e2]:
+  - navigation "Copilot 検索" [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Bing ホームページに移動する" [ref=e7] [cursor=pointer]:
+          - /url: /?FORM=Z9FD1
+          - img [ref=e8]
+        - separator [ref=e13]
+      - button "新しいチャット" [ref=e14] [cursor=pointer]:
+        - img [ref=e16]
+    - button "サインイン" [ref=e19] [cursor=pointer]:
+      - img [ref=e21]
+  - generic [ref=e23]:
+    - navigation "検索フィルター" [ref=e24]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "すべて" [ref=e27] [cursor=pointer]:
+            - /url: /search?q=Claude%20Instagram%20%E9%80%A3%E6%90%BA%20%E5%88%86%E6%9E%90&FORM=HDRSC1
+        - link "検索":
+          - img
+          - text: 検索
+        - listitem [ref=e28]:
+          - link "画像" [ref=e29] [cursor=pointer]:
+            - /url: /images/search?q=Claude%20Instagram%20%E9%80%A3%E6%90%BA%20%E5%88%86%E6%9E%90&FORM=HDRSC3
+        - listitem [ref=e30]:
+          - link "動画" [ref=e31] [cursor=pointer]:
+            - /url: /videos/search?q=Claude%20Instagram%20%E9%80%A3%E6%90%BA%20%E5%88%86%E6%9E%90&FORM=HDRSC4
+        - listitem [ref=e32]:
+          - link "地図" [ref=e33] [cursor=pointer]:
+            - /url: /maps?q=Claude%20Instagram%20%E9%80%A3%E6%90%BA%20%E5%88%86%E6%9E%90&FORM=HDRSC6
+      - button "さらに表示" [ref=e35] [cursor=pointer]:
+        - text: さらに表示
+        - img [ref=e37]
+    - complementary "アカウント リワードと設定" [ref=e39]:
+      - button "Microsoft Rewards" [ref=e58] [cursor=pointer]:
+        - generic [ref=e60]:
+          - generic [ref=e61]: Rewards
+          - img [ref=e63]
+      - link "ログイン" [ref=e40] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "ログイン" [ref=e43]
+  - generic [ref=e45]:
+    - list [ref=e47]:
+      - listitem [ref=e48]:
+        - generic "あなたが送信しました。 Claude Instagram 連携 分析" [ref=e50]: Claude Instagram 連携 分析
+        - iframe [ref=e76]:
+          - main "検索結果" [ref=f24e3]:
+            - generic [ref=f24e4]:
+              - list [ref=f24e5]:
+                - listitem [ref=f24e6]:
+                  - region "Copilot 検索" [ref=f24e10]:
+                    - list
+                    - generic [ref=f24e14]:
+                      - generic [ref=f24e18]:
+                        - heading "Instagram分析をClaudeで行う最も簡単な方法は Windsor.ai をコネクタとして連携し、インサイトをClaudeに直接読ませる方法 で、より高度なデータ分析をしたい場合は CData Connect AI のMCP接続 が適しています。" [level=2] [ref=f24e19]:
+                          - generic [ref=f24e20]:
+                            - text: Instagram分析をClaudeで行う最も簡単な方法は
+                            - strong [ref=f24e21]: Windsor.ai をコネクタとして連携し、インサイトをClaudeに直接読ませる方法
+                            - text: で、より高度なデータ分析をしたい場合は
+                            - strong [ref=f24e22]: CData Connect AI のMCP接続
+                            - text: が適しています。
+                        - generic [ref=f24e23]:
+                          - heading "✅ まず結論：Claude × Instagram 分析の2つの方法" [level=2] [ref=f24e24]
+                          - generic [ref=f24e25]:
+                            - generic [ref=f24e26]:
+                              - strong [ref=f24e27]: 1. Windsor.ai を使う方法（最も簡単）
+                              - text: → InstagramインサイトをClaudeに直接読み込ませ、分析レポートを生成できる
+                            - link "ソースの表示 Note" [ref=f24e29] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                              - button "1 citation" [ref=f24e30]:
+                                - img [ref=f24e32]
+                                - generic [ref=f24e35]: Note
+                            - text: 。
+                          - generic [ref=f24e36]:
+                            - generic [ref=f24e37]:
+                              - strong [ref=f24e38]: 2. CData Connect AI（MCP）を使う方法（高度な分析向け）
+                              - text: → Instagramのデータをテーブルとして扱い、検索・集計・レポート生成が可能
+                            - link "ソースの表示 CData Software" [ref=f24e40] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                              - button "1 citation" [ref=f24e41]:
+                                - img [ref=f24e43]
+                                - generic [ref=f24e46]: CData Software
+                            - text: 。
+                          - separator [ref=f24e47]
+                          - heading "✅ 方法①：Windsor.ai × Claude（最も手軽）" [level=2] [ref=f24e48]
+                          - generic [ref=f24e49]:
+                            - generic [ref=f24e50]: Windsor.ai はInstagramインサイトを取得でき、Claudeの「コネクタ」から直接接続できます
+                            - link "ソースの表示 Note" [ref=f24e52] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                              - button "1 citation" [ref=f24e53]:
+                                - img [ref=f24e55]
+                                - generic [ref=f24e58]: Note
+                            - text: 。
+                          - heading "● 必要なもの" [level=3] [ref=f24e59]
+                          - list [ref=f24e60]:
+                            - listitem [ref=f24e61]:
+                              - generic [ref=f24e62]:
+                                - generic [ref=f24e63]: Claudeアカウント（無料でOK）
+                                - link "ソースの表示 Note" [ref=f24e65] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                                  - button "1 citation" [ref=f24e66]:
+                                    - img [ref=f24e68]
+                                    - strong [ref=f24e71]: "1"
+                            - listitem [ref=f24e72]:
+                              - generic [ref=f24e73]:
+                                - generic [ref=f24e74]: Instagramプロアカウント（ビジネス or クリエイター）
+                                - link "ソースの表示 Note" [ref=f24e76] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                                  - button "1 citation" [ref=f24e77]:
+                                    - img [ref=f24e79]
+                                    - strong [ref=f24e82]: "1"
+                            - listitem [ref=f24e83]:
+                              - generic [ref=f24e89]:
+                                - img [ref=f24e91]
+                                - link "1 ソース" [ref=f24e93]
+                          - heading "● 連携手順" [level=3] [ref=f24e94]
+                          - list [ref=f24e95]:
+                            - listitem [ref=f24e96]:
+                              - generic [ref=f24e97]:
+                                - generic [ref=f24e98]: Claudeを開き「＋ → コネクタ」を選択
+                                - link "ソースの表示 Note" [ref=f24e100] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                                  - button "1 citation" [ref=f24e101]:
+                                    - img [ref=f24e103]
+                                    - strong [ref=f24e106]: "1"
+                            - listitem [ref=f24e107]:
+                              - generic [ref=f24e108]: Windsor.ai を選びログイン
+                            - listitem [ref=f24e109]:
+                              - generic [ref=f24e110]:
+                                - generic [ref=f24e111]: InstagramアカウントをFacebook経由で認証
+                                - link "ソースの表示 Note" [ref=f24e113] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                                  - button "1 citation" [ref=f24e114]:
+                                    - img [ref=f24e116]
+                                    - strong [ref=f24e119]: "1"
+                            - listitem [ref=f24e120]:
+                              - generic [ref=f24e121]:
+                                - generic [ref=f24e122]: Claudeのコネクタ一覧にWindsor.ai が表示されれば完了
+                                - link "ソースの表示 Note" [ref=f24e124] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                                  - button "1 citation" [ref=f24e125]:
+                                    - img [ref=f24e127]
+                                    - strong [ref=f24e130]: "1"
+                            - listitem [ref=f24e131]:
+                              - generic [ref=f24e137]:
+                                - img [ref=f24e139]
+                                - link "1 ソース" [ref=f24e141]
+                          - heading "● 分析のやり方" [level=3] [ref=f24e142]
+                          - generic [ref=f24e143]: Claudeに以下のようなプロンプトを送るだけ：
+                          - blockquote [ref=f24e144]:
+                            - generic [ref=f24e145]:
+                              - generic [ref=f24e146]: 「このInstagramアカウントの伸びている投稿と伸びていない投稿の共通点を分析して、改善点をまとめてください」
+                              - link "ソースの表示 Note" [ref=f24e148] [cursor=pointer]:
+                                - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                                - button "1 citation" [ref=f24e149]:
+                                  - generic [ref=f24e152]:
+                                    - generic [ref=f24e153]: Note の詳細を読む
+                                    - img [ref=f24e154]
+                          - generic [ref=f24e156]:
+                            - generic [ref=f24e157]:
+                              - text: Windsor.ai の無料プランでも
+                              - strong [ref=f24e158]: 直近30日分のデータ分析が可能
+                            - link "ソースの表示 Note" [ref=f24e160] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                              - button "1 citation" [ref=f24e161]:
+                                - img [ref=f24e163]
+                                - generic [ref=f24e166]: Note
+                            - text: 。
+                          - separator [ref=f24e167]
+                          - heading "✅ 方法②：CData Connect AI（MCP）× Claude（高度な分析）" [level=2] [ref=f24e168]
+                          - generic [ref=f24e169]:
+                            - generic [ref=f24e170]:
+                              - text: CData Connect AI を使うと、Instagramのデータを
+                              - strong [ref=f24e171]: テーブル形式でリアルタイム取得
+                              - text: できる
+                            - link "ソースの表示 CData Software" [ref=f24e173] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                              - button "1 citation" [ref=f24e174]:
+                                - img [ref=f24e176]
+                                - generic [ref=f24e179]: CData Software
+                            - text: 。
+                          - heading "● できること" [level=3] [ref=f24e180]
+                          - list [ref=f24e181]:
+                            - listitem [ref=f24e182]:
+                              - generic [ref=f24e183]:
+                                - generic [ref=f24e184]: 投稿データの一覧取得
+                                - link "ソースの表示 CData Software" [ref=f24e186] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                                  - button "1 citation" [ref=f24e187]:
+                                    - img [ref=f24e189]
+                                    - strong [ref=f24e192]: "1"
+                            - listitem [ref=f24e193]:
+                              - generic [ref=f24e194]:
+                                - generic [ref=f24e195]: 条件検索（例：保存数が多い投稿）
+                                - link "ソースの表示 CData Software" [ref=f24e197] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                                  - button "1 citation" [ref=f24e198]:
+                                    - img [ref=f24e200]
+                                    - strong [ref=f24e203]: "1"
+                            - listitem [ref=f24e204]:
+                              - generic [ref=f24e205]:
+                                - generic [ref=f24e206]: 期間別の集計レポート生成
+                                - link "ソースの表示 CData Software" [ref=f24e208] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                                  - button "1 citation" [ref=f24e209]:
+                                    - img [ref=f24e211]
+                                    - strong [ref=f24e214]: "1"
+                            - listitem [ref=f24e215]:
+                              - generic [ref=f24e221]:
+                                - img [ref=f24e223]
+                                - link "1 ソース" [ref=f24e225]
+                          - heading "● 連携手順（3ステップ）" [level=3] [ref=f24e226]
+                          - list [ref=f24e227]:
+                            - listitem [ref=f24e228]:
+                              - generic [ref=f24e229]:
+                                - generic [ref=f24e230]:
+                                  - strong [ref=f24e231]: Connect AI で Instagram 接続を設定
+                                  - text: OAuth情報を登録して接続を作成
+                                - link "ソースの表示 CData Software" [ref=f24e233] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                                  - button "1 citation" [ref=f24e234]:
+                                    - img [ref=f24e236]
+                                    - strong [ref=f24e239]: "1"
+                            - listitem [ref=f24e240]:
+                              - generic [ref=f24e241]:
+                                - generic [ref=f24e242]:
+                                  - strong [ref=f24e243]: Claude に CData Connect AI コネクタを追加
+                                  - text: 「設定 → コネクタ → カスタムコネクタ追加」からMCP URLを登録
+                                - link "ソースの表示 CData Software" [ref=f24e245] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                                  - button "1 citation" [ref=f24e246]:
+                                    - img [ref=f24e248]
+                                    - strong [ref=f24e251]: "1"
+                            - listitem [ref=f24e252]:
+                              - generic [ref=f24e253]:
+                                - strong [ref=f24e254]: Claudeで自然言語プロンプトを送る
+                                - text: 例：
+                              - blockquote [ref=f24e255]:
+                                - generic [ref=f24e256]:
+                                  - generic [ref=f24e257]: 「Instagramの最新10件のレコードを取得して」
+                                  - link "ソースの表示 CData Software" [ref=f24e259] [cursor=pointer]:
+                                    - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                                    - button "1 citation" [ref=f24e260]:
+                                      - generic [ref=f24e263]:
+                                        - generic [ref=f24e264]: CData Software の詳細を読む
+                                        - img [ref=f24e265]
+                            - listitem [ref=f24e267]:
+                              - generic [ref=f24e273]:
+                                - img [ref=f24e275]
+                                - link "1 ソース" [ref=f24e277]
+                          - generic [ref=f24e278]:
+                            - generic [ref=f24e279]: ブラウザ版Claudeだけで完結し、ローカルインストール不要
+                            - link "ソースの表示 CData Software" [ref=f24e281] [cursor=pointer]:
+                              - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                              - button "1 citation" [ref=f24e282]:
+                                - img [ref=f24e284]
+                                - generic [ref=f24e287]: CData Software
+                            - text: 。
+                          - separator [ref=f24e288]
+                          - heading "✅ どちらを選ぶべき？" [level=2] [ref=f24e289]
+                          - table [ref=f24e290]:
+                            - rowgroup [ref=f24e291]:
+                              - row "目的 おすすめの方法" [ref=f24e292]:
+                                - columnheader "目的" [ref=f24e293]:
+                                  - generic [ref=f24e294]: 目的
+                                - columnheader "おすすめの方法" [ref=f24e295]:
+                                  - generic [ref=f24e296]: おすすめの方法
+                            - rowgroup [ref=f24e297]:
+                              - row "とにかく簡単に分析したい Windsor.aiソースの表示 Note" [ref=f24e298]:
+                                - cell "とにかく簡単に分析したい" [ref=f24e299]:
+                                  - generic [ref=f24e300]: とにかく簡単に分析したい
+                                - cell "Windsor.aiソースの表示 Note" [ref=f24e301]:
+                                  - generic [ref=f24e302]:
+                                    - strong [ref=f24e304]: Windsor.ai
+                                    - link "ソースの表示 Note" [ref=f24e306] [cursor=pointer]:
+                                      - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                                      - button "1 citation" [ref=f24e307]:
+                                        - img [ref=f24e309]
+                                        - strong [ref=f24e312]: "1"
+                              - row "データを細かく検索・集計したい CData Connect AIソースの表示 CData Software" [ref=f24e313]:
+                                - cell "データを細かく検索・集計したい" [ref=f24e314]:
+                                  - generic [ref=f24e315]: データを細かく検索・集計したい
+                                - cell "CData Connect AIソースの表示 CData Software" [ref=f24e316]:
+                                  - generic [ref=f24e317]:
+                                    - strong [ref=f24e319]: CData Connect AI
+                                    - link "ソースの表示 CData Software" [ref=f24e321] [cursor=pointer]:
+                                      - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                                      - button "1 citation" [ref=f24e322]:
+                                        - img [ref=f24e324]
+                                        - strong [ref=f24e327]: "1"
+                              - row "投稿自動化までやりたい Claude Code × Meta Graph API ソースの表示 shiftb.dev" [ref=f24e328]:
+                                - cell "投稿自動化までやりたい" [ref=f24e329]:
+                                  - generic [ref=f24e330]: 投稿自動化までやりたい
+                                - cell "Claude Code × Meta Graph API ソースの表示 shiftb.dev" [ref=f24e331]:
+                                  - generic [ref=f24e332]:
+                                    - generic [ref=f24e333]: Claude Code × Meta Graph API
+                                    - link "ソースの表示 shiftb.dev" [ref=f24e335] [cursor=pointer]:
+                                      - /url: https://www.bing.com/ck/a?!&&p=15c67f421f01705a0fb5607eaac9e041fce789b15c9e0fa74fe63417e477170bJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9zaGlmdGIuZGV2L2FydGljbGVzL2luc3RhZ3JhbS1hdXRvbWF0aW9uLWNsYXVkZS1jb2Rl&ntb=1
+                                      - button "1 citation" [ref=f24e336]:
+                                        - img [ref=f24e338]
+                                        - strong [ref=f24e341]: "1"
+                              - row "3 ソース" [ref=f24e342]:
+                                - cell "3 ソース" [ref=f24e343]:
+                                  - generic [ref=f24e351]:
+                                    - img [ref=f24e353]
+                                    - link "3 ソース" [ref=f24e355]
+                          - separator [ref=f24e356]
+                          - heading "✅ Claudeで使える分析プロンプト例" [level=2] [ref=f24e357]
+                          - generic [ref=f24e358]: （Windsor.ai / CData どちらでも使える）
+                          - list [ref=f24e359]:
+                            - listitem [ref=f24e360]:
+                              - generic [ref=f24e361]: 「直近30日で最も保存された投稿TOP5を教えて」
+                            - listitem [ref=f24e362]:
+                              - generic [ref=f24e363]: 「伸びていない投稿の共通点を分析して改善案を出して」
+                            - listitem [ref=f24e364]:
+                              - generic [ref=f24e365]: 「リーチ・保存・シェアの相関を分析して」
+                            - listitem [ref=f24e366]:
+                              - generic [ref=f24e367]: 「次に伸びる可能性が高い投稿テーマを提案して」
+                          - separator [ref=f24e368]
+                          - heading "✅ まとめ" [level=2] [ref=f24e369]
+                          - list [ref=f24e370]:
+                            - listitem [ref=f24e371]:
+                              - strong [ref=f24e373]: 最速で分析したい → Windsor.ai
+                            - listitem [ref=f24e374]:
+                              - strong [ref=f24e376]: 本格的にデータ分析したい → CData Connect AI（MCP）
+                            - listitem [ref=f24e377]:
+                              - generic [ref=f24e378]:
+                                - strong [ref=f24e380]: 投稿自動化まで含めたい → Claude Code × Meta Graph API
+                                - link "ソースの表示 shiftb.dev" [ref=f24e382] [cursor=pointer]:
+                                  - /url: https://www.bing.com/ck/a?!&&p=15c67f421f01705a0fb5607eaac9e041fce789b15c9e0fa74fe63417e477170bJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9zaGlmdGIuZGV2L2FydGljbGVzL2luc3RhZ3JhbS1hdXRvbWF0aW9uLWNsYXVkZS1jb2Rl&ntb=1
+                                  - button "1 citation" [ref=f24e383]:
+                                    - img [ref=f24e385]
+                                    - strong [ref=f24e388]: "1"
+                            - listitem [ref=f24e389]:
+                              - generic [ref=f24e395]:
+                                - img [ref=f24e397]
+                                - link "1 ソース" [ref=f24e399]
+                          - generic [ref=f24e400]: どの方法もClaudeの強力な要約・分析能力と相性が良く、Instagram運用の改善に大きく役立ちます。
+                          - generic [ref=f24e401]:
+                            - text: 必要であれば、
+                            - text: 「あなたのアカウントに最適な分析プロンプト」
+                            - text: も作成できますが、どんな分析をしたいですか？
+                      - generic [ref=f24e403]:
+                        - link "shiftb.dev Claude CodeでInstagram投稿を完全自動化する方法【Pencil ... Claude CodeとPencil MCP、Meta Graph APIを組み合わせて、Instagramカルーセル投稿の企画からデザイン・投稿までをエージェントに任せる自動化フローを、実装コード付きで解説します。" [ref=f24e405] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=15c67f421f01705a0fb5607eaac9e041fce789b15c9e0fa74fe63417e477170bJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9zaGlmdGIuZGV2L2FydGljbGVzL2luc3RhZ3JhbS1hdXRvbWF0aW9uLWNsYXVkZS1jb2Rl&ntb=1
+                          - generic [ref=f24e406]:
+                            - generic [ref=f24e409]: shiftb.dev
+                            - generic [ref=f24e411]: Claude CodeでInstagram投稿を完全自動化する方法【Pencil ...
+                            - generic [ref=f24e412]: Claude CodeとPencil MCP、Meta Graph APIを組み合わせて、Instagramカルーセル投稿の企画からデザイン・投稿までをエージェントに任せる自動化フローを、実装コード付きで解説します。
+                        - link "Note Claudeとインスタの連携方法＋解析プロンプト ｜キモト SNS×AI ... ④Windsor.aiの画面に戻るので、連携するInstagramアカウントを選択 連携できたか確認 Claudeのチャット画面に戻って、「＋」をクリック→「コネクタ」のメニューにWindsor.aiが表示されていれば連携完了です。 アカウント分析のやり方" [ref=f24e414] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=5147049a4b00a9f11f9aefc947246e6d52f03f3979a6eede6e6818eb758b6794JmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9raW1vdG9haS9uL242MDhkNjI4YWY0MzQ&ntb=1
+                          - generic [ref=f24e415]:
+                            - generic [ref=f24e418]: Note
+                            - generic [ref=f24e420]: Claudeとインスタの連携方法＋解析プロンプト ｜キモト SNS×AI ...
+                            - generic [ref=f24e421]: ④Windsor.aiの画面に戻るので、連携するInstagramアカウントを選択 連携できたか確認 Claudeのチャット画面に戻って、「＋」をクリック→「コネクタ」のメニューにWindsor.aiが表示されていれば連携完了です。 アカウント分析のやり方
+                        - link "CData Software InstagramのデータをClaudeで活用｜MCP接続を3ステップで解説 InstagramとClaudeをMCP経由で接続すると、自然言語のプロンプトだけでInstagramの業務データを検索・分析・操作できるようになります。 以下に代表的な活用シナリオを3つ紹介します。 「条件に合うInstagramのデータを一覧にまとめて」と入力するだけで、ClaudeがInstagramのデータをリアルタイムで取得し、指定した軸で整理した…" [ref=f24e423] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=7c4fd6376206665219ee451c1c4cf6672f3678f2590706fb0152648b236b43abJmltdHM9MTc5MDY0MDAwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9qcC5jZGF0YS5jb20va2IvdGVjaC9pbnN0YWdyYW0tY2xvdWQtY2xhdWRlLnJzdA&ntb=1
+                          - generic [ref=f24e424]:
+                            - generic [ref=f24e427]: CData Software
+                            - generic [ref=f24e429]: InstagramのデータをClaudeで活用｜MCP接続を3ステップで解説
+                            - generic [ref=f24e430]: InstagramとClaudeをMCP経由で接続すると、自然言語のプロンプトだけでInstagramの業務データを検索・分析・操作できるようになります。 以下に代表的な活用シナリオを3つ紹介します。 「条件に合うInstagramのデータを一覧にまとめて」と入力するだけで、ClaudeがInstagramのデータをリアルタイムで取得し、指定した軸で整理した…
+              - list
+              - complementary "追加の検索結果" [ref=f24e431]:
+                - list
+        - generic [ref=e77]:
+          - generic [ref=e79]:
+            - button "いいね!" [ref=e80]:
+              - img [ref=e81]
+            - button "興味なし" [ref=e83]:
+              - img [ref=e84]
+          - button "AI 免責事項" [ref=e87] [cursor=pointer]:
+            - img [ref=e88]
+    - generic [ref=e52]:
+      - generic:
+        - status [ref=e92]
+        - textbox "フォローアップを依頼" [ref=e56]

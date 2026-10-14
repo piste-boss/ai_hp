@@ -1,0 +1,285 @@
+[
+  {
+    "metricName": "DeadClickCount",
+    "information": [
+      {
+        "sessionsCount": 18,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ExcessiveScroll",
+    "information": [
+      {
+        "sessionsCount": 16,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "RageClickCount",
+    "information": [
+      {
+        "sessionsCount": 18,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "QuickbackClick",
+    "information": [
+      {
+        "sessionsCount": 16,
+        "sessionsWithMetricPercentage": 12.5,
+        "sessionsWithoutMetricPercentage": 87.5,
+        "pagesViews": 2,
+        "subTotal": 2
+      }
+    ]
+  },
+  {
+    "metricName": "ScriptErrorCount",
+    "information": [
+      {
+        "sessionsCount": 18,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ErrorClickCount",
+    "information": [
+      {
+        "sessionsCount": 18,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ScrollDepth",
+    "information": [
+      {
+        "averageScrollDepth": 35.05
+      }
+    ]
+  },
+  {
+    "metricName": "Traffic",
+    "information": [
+      {
+        "totalSessionCount": 16,
+        "totalBotSessionCount": 2,
+        "distinctUserCount": 14,
+        "pagesPerSessionPercentage": 3.375
+      }
+    ]
+  },
+  {
+    "metricName": "EngagementTime",
+    "information": [
+      {
+        "totalTime": 57,
+        "activeTime": 24
+      }
+    ]
+  },
+  {
+    "metricName": "Browser",
+    "information": [
+      {
+        "name": "Chrome",
+        "sessionsCount": 8
+      },
+      {
+        "name": "MobileSafari",
+        "sessionsCount": 2
+      },
+      {
+        "name": "GoogleApp",
+        "sessionsCount": 2
+      },
+      {
+        "name": "ChromeMobile",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Opera",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Firefox",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "Device",
+    "information": [
+      {
+        "name": "PC",
+        "sessionsCount": 12
+      },
+      {
+        "name": "Mobile",
+        "sessionsCount": 6
+      }
+    ]
+  },
+  {
+    "metricName": "OS",
+    "information": [
+      {
+        "name": "Windows",
+        "sessionsCount": 7
+      },
+      {
+        "name": "IOS",
+        "sessionsCount": 5
+      },
+      {
+        "name": "MacOSX",
+        "sessionsCount": 5
+      },
+      {
+        "name": "Android",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "Country",
+    "information": [
+      {
+        "name": "Japan",
+        "sessionsCount": 15
+      },
+      {
+        "name": "Netherlands",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "PageTitle",
+    "information": [
+      {
+        "name": "AI導入コンサルティング | Piste AI EVANGELISTS",
+        "sessionsCount": 4
+      },
+      {
+        "name": "Claude Code × freee連携で経理業務をAI自動化",
+        "sessionsCount": 3
+      },
+      {
+        "name": "ページが見つかりません | Piste AI EVANGELISTS",
+        "sessionsCount": 3
+      },
+      {
+        "name": "特定商取引法に基づく表記 | Piste AI EVANGELISTS",
+        "sessionsCount": 3
+      },
+      {
+        "name": "Claude Code × Googleフォーム連携でアンケート・問い合わせをAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × Google広告連携で広告運用・レポート作成をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × Instagram連携で投稿・コメント・分析をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "代表プロフィール・会社概要 石川 卓 | Piste AI EVANGELISTS",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × BASE連携でネットショップ運営をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × Facebookページ連携で投稿・コメント・広告文をAI自動化",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "ReferrerUrl",
+    "information": [
+      {
+        "name": "www.google.com",
+        "sessionsCount": 9
+      },
+      {
+        "name": "www.piste-ai.com",
+        "sessionsCount": 2
+      },
+      {
+        "name": "search.yahoo.co.jp",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "PopularPages",
+    "information": [
+      {
+        "url": "https://www.piste-ai.com/",
+        "visitsCount": 4
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-freee-integration",
+        "visitsCount": 3
+      },
+      {
+        "url": "https://www.piste-ai.com/tokushoho",
+        "visitsCount": 3
+      },
+      {
+        "url": "https://www.piste-ai.com/about",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-google-ads-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-googleform-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-instagram-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/about/aichi",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/about/blog/",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/about/media/chubu-keizai-20260526-piste.pdf/",
+        "visitsCount": 1
+      }
+    ]
+  }
+]

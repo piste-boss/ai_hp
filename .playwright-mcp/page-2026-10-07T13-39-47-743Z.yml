@@ -1,0 +1,142 @@
+- generic [ref=e2]:
+  - navigation "Copilot 検索" [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Bing ホームページに移動する" [ref=e7] [cursor=pointer]:
+          - /url: /?FORM=Z9FD1
+          - img [ref=e8]
+        - separator [ref=e13]
+      - button "新しいチャット" [ref=e14] [cursor=pointer]:
+        - img [ref=e16]
+    - button "サインイン" [ref=e19] [cursor=pointer]:
+      - img [ref=e21]
+  - generic [ref=e23]:
+    - navigation "検索フィルター" [ref=e24]:
+      - list [ref=e25]:
+        - listitem [ref=e26]:
+          - link "すべて" [ref=e27] [cursor=pointer]:
+            - /url: /search?q=Claude%20Code%20%E3%83%9A%E3%83%A9%E3%82%A4%E3%83%81%20%E9%80%A3%E6%90%BA&FORM=HDRSC1
+        - listitem [ref=e28]:
+          - link "Web" [ref=e29] [cursor=pointer]:
+            - /url: /search?q=Claude%20Code%20%E3%83%9A%E3%83%A9%E3%82%A4%E3%83%81%20%E9%80%A3%E6%90%BA&webscp=1&FORM=HDRWSC
+        - link "検索":
+          - img
+          - text: 検索
+        - listitem [ref=e30]:
+          - link "画像" [ref=e31] [cursor=pointer]:
+            - /url: /images/search?q=Claude%20Code%20%E3%83%9A%E3%83%A9%E3%82%A4%E3%83%81%20%E9%80%A3%E6%90%BA&FORM=HDRSC3
+        - listitem [ref=e32]:
+          - link "動画" [ref=e33] [cursor=pointer]:
+            - /url: /videos/search?q=Claude%20Code%20%E3%83%9A%E3%83%A9%E3%82%A4%E3%83%81%20%E9%80%A3%E6%90%BA&FORM=HDRSC4
+      - button "さらに表示" [ref=e35] [cursor=pointer]:
+        - text: さらに表示
+        - img [ref=e37]
+    - complementary "アカウント リワードと設定" [ref=e39]:
+      - button "Microsoft Rewards" [ref=e40] [cursor=pointer]:
+        - generic [ref=e75]:
+          - generic [ref=e76]: Rewards
+          - img [ref=e78]
+      - link "ログイン" [ref=e57] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "ログイン" [ref=e60]
+  - generic [ref=e62]:
+    - list [ref=e64]:
+      - listitem [ref=e65]:
+        - generic "あなたが送信しました。 Claude Code ペライチ 連携" [ref=e67]: Claude Code ペライチ 連携
+        - iframe [ref=e91]:
+          - main "検索結果" [ref=f28e3]:
+            - generic [ref=f28e4]:
+              - list [ref=f28e5]:
+                - listitem [ref=f28e6]:
+                  - region "Copilot 検索" [ref=f28e10]:
+                    - list
+                    - generic [ref=f28e14]:
+                      - generic [ref=f28e19]:
+                        - generic [ref=f28e20]: Claude Code は Anthropic が提供する AI コーディングツールであり、ペライチはノーコードで LP（ランディングページ）やホームページが作れるサービスです。これらを組み合わせることで、Web ページ作成、更新、改善などの作業を自動化できます。以下に連携の概要とポイントを整理します。
+                        - heading "1. 基本連携の仕組み" [level=2] [ref=f28e21]
+                        - generic [ref=f28e22]: Claude Code には複数の外部サービス連携手段があり、ペライチ連携もその一つとして扱えます：
+                        - list [ref=f28e23]:
+                          - listitem [ref=f28e24]:
+                            - generic [ref=f28e25]:
+                              - strong [ref=f28e26]: 標準コネクター
+                              - text: ": ワンクリックで接続可能。主要なクラウドサービスやノーコードツールに対応。"
+                          - listitem [ref=f28e27]:
+                            - generic [ref=f28e28]:
+                              - strong [ref=f28e29]: カスタム MCP（Model Context Protocol）
+                              - text: ": 標準コネクターに対応していないサービスを接続可能にする規格。ペライチが MCP 対応であれば、高精度な操作が可能。"
+                          - listitem [ref=f28e30]:
+                            - generic [ref=f28e31]:
+                              - strong [ref=f28e32]: API
+                              - text: ": プログラム経由での操作。ペライチの API があれば、Claude Code からページ作成・更新を実行可能。"
+                          - listitem [ref=f28e33]:
+                            - generic [ref=f28e34]:
+                              - strong [ref=f28e35]: CLI / ブラウザ操作
+                              - text: ": API がない場合は、コマンドラインや Chrome 拡張を通して自動操作。"
+                        - heading "2. 連携の活用例" [level=2] [ref=f28e36]
+                        - list [ref=f28e37]:
+                          - listitem [ref=f28e38]:
+                            - generic [ref=f28e39]: "ペライチでページを作成: Claude Code が HTML/CSS/JavaScript を生成。"
+                          - listitem [ref=f28e40]:
+                            - generic [ref=f28e41]: "ページ内容の自動更新: 新しいセクションや要素を追加したいとき、プロンプトを入力するだけで修正。"
+                          - listitem [ref=f28e42]:
+                            - generic [ref=f28e43]: "デザインの再現性向上: Figma や画像素材と組み合わせ、MCP 経由で高精度なレイアウトを反映。"
+                          - listitem [ref=f28e44]:
+                            - generic [ref=f28e45]: "テスト・公開: 生成したページをペライチ上で自動チェックし、公開まで自動化。"
+                        - heading "3. 実務運用のステップ" [level=2] [ref=f28e46]
+                        - list [ref=f28e47]:
+                          - listitem [ref=f28e48]:
+                            - generic [ref=f28e49]: Claude Code インストール & ログイン
+                          - listitem [ref=f28e50]:
+                            - generic [ref=f28e51]: ペライチ連携用の MCP または API 設定
+                          - listitem [ref=f28e52]:
+                            - generic [ref=f28e53]: Plan モードでページ構成・更新方針を設計
+                          - listitem [ref=f28e54]:
+                            - generic [ref=f28e55]: 自動モードで生成／更新
+                          - listitem [ref=f28e56]:
+                            - generic [ref=f28e57]: Hook や Agent Skill を使った定型作業の自動化（例：毎日の更新や定期チェック）
+                          - listitem [ref=f28e58]:
+                            - generic [ref=f28e59]: 必要に応じて Subagent で独立したタスク処理
+                        - heading "4. 注意点" [level=2] [ref=f28e60]
+                        - list [ref=f28e61]:
+                          - listitem [ref=f28e62]:
+                            - generic [ref=f28e63]: "権限設定: 読み取り・書き込み・削除の操作権限を適切に管理する。"
+                          - listitem [ref=f28e64]:
+                            - generic [ref=f28e65]: "デザイン情報: 画像だけでは細部を正確再現できない場合があるので、MCP や Figma デザインを活用。"
+                          - listitem [ref=f28e66]:
+                            - generic [ref=f28e67]: "自動化範囲の確認: 初回は小規模で動作確認してから全体に適用するのが安全。"
+                        - heading "まとめ" [level=3] [ref=f28e68]
+                        - generic [ref=f28e69]: Claude Code とペライチを組み合わせると、ノーコードでのホームページ作成を AI に任せつつ、デザインの正確な再現や更新作業も自動化できます。標準コネクターや MCP、API などを活用することで、非エンジニアでも効率よく Web ページ運用が可能です。
+                      - generic [ref=f28e71]:
+                        - link "ココナラ Claude Code × ペライチ連携でLP・ホームページ作成をAI自動化 ... この記事では、Anthropic公式のAIコーディングツール Claude Code と、ノーコードでLP・ホームページが作れるペライチを組み合わせ、ページの作成から更新・改善までをAIに任せる方法を、非エンジニアの方にも分かるように解説します。" [ref=f28e73] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=117ef1706865d7f4ab8b4dbd7975f5e1c6f6102e09da38c88f5bb92c0d72e233JmltdHM9MTc5MTMzMTIwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9jb2NvbmFsYS5jb20vYmxvZ3MvMjIwODA1MS83Njg3Njc&ntb=1
+                          - generic [ref=f28e74]:
+                            - generic [ref=f28e77]: ココナラ
+                            - generic [ref=f28e79]: Claude Code × ペライチ連携でLP・ホームページ作成をAI自動化 ...
+                            - generic [ref=f28e80]: この記事では、Anthropic公式のAIコーディングツール Claude Code と、ノーコードでLP・ホームページが作れるペライチを組み合わせ、ページの作成から更新・改善までをAIに任せる方法を、非エンジニアの方にも分かるように解説します。
+                        - link "Note Claude Code の本当の力は外部連携にある ── 5 方式の ... Claude Code をローカルファイル操作だけで使っているなら、それは性能の一部しか活かせていません。 本稿では Claude Code が外部サービスと連携する 5 つの方式（コネクター・MCP・API・CLI・ブラウザ操作）の使い分けと、組み合わせ実例を整理します。" [ref=f28e82] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=b4852c9ce81633cfccb7a787e0424b9453f7ed0910a64f2b22823a3faacd6d47JmltdHM9MTc5MTMzMTIwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9ub3RlLmNvbS9vcHRpZW5zL24vbjExZGMxY2E2N2YwZA&ntb=1
+                          - generic [ref=f28e83]:
+                            - generic [ref=f28e86]: Note
+                            - generic [ref=f28e88]: Claude Code の本当の力は外部連携にある ── 5 方式の ...
+                            - generic [ref=f28e89]: Claude Code をローカルファイル操作だけで使っているなら、それは性能の一部しか活かせていません。 本稿では Claude Code が外部サービスと連携する 5 つの方式（コネクター・MCP・API・CLI・ブラウザ操作）の使い分けと、組み合わせ実例を整理します。
+                        - link "Qiita 【2026完全版】Claude Code を2時間でゼロから実務レベル ... この記事では、これまでXで分けて整理していた Claude Code の基礎編 と 中級編 をまとめて、インストールや基本操作から、Figma MCP 連携、コンテキスト管理、CLAUDE.md、Hook、Skill、Subagent、Plugin といった応用機能・高度拡張までを一気に整理します。" [ref=f28e91] [cursor=pointer]:
+                          - /url: https://www.bing.com/ck/a?!&&p=4224dd2e20b2d28d95df192d81f7e0687076fe1533689ac4589707f71e97fbfaJmltdHM9MTc5MTMzMTIwMA&ptn=3&ver=2&hsh=4&fclid=2719bd31-998b-67f0-09d2-aaee981b66da&u=a1aHR0cHM6Ly9xaWl0YS5jb20vdXRhbmVzdWtlL2l0ZW1zLzA3Y2ZkYzE3M2VmYTY3ZTI1Zjdm&ntb=1
+                          - generic [ref=f28e92]:
+                            - generic [ref=f28e95]: Qiita
+                            - generic [ref=f28e97]: 【2026完全版】Claude Code を2時間でゼロから実務レベル ...
+                            - generic [ref=f28e98]: この記事では、これまでXで分けて整理していた Claude Code の基礎編 と 中級編 をまとめて、インストールや基本操作から、Figma MCP 連携、コンテキスト管理、CLAUDE.md、Hook、Skill、Subagent、Plugin といった応用機能・高度拡張までを一気に整理します。
+              - list
+              - complementary "追加の検索結果" [ref=f28e99]:
+                - list
+        - generic [ref=e92]:
+          - generic [ref=e94]:
+            - button "いいね!" [ref=e95]:
+              - img [ref=e96]
+            - button "興味なし" [ref=e98]:
+              - img [ref=e99]
+          - button "AI 免責事項" [ref=e102] [cursor=pointer]:
+            - img [ref=e103]
+    - generic [ref=e69]:
+      - generic:
+        - status [ref=e107]
+        - textbox "フォローアップを依頼" [ref=e73]

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで取引先の振込先の記録を整える</title>
+<meta name="description" content="取引先の振込先の記録を請求書の欄・振込先の案内・ネットバンキングの一覧・経理の手帳から一つの一覧にそろえ、振込先の番号は入れずに取引先の向きと変更の向きで並べて確かめてから払う変更とそのまま払える支払いを分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。">
+<meta name="keywords" content="Claude Code,振込先,取引先管理,経理,中小企業,業務自動化,AI">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-vendor-bank-account-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで取引先の振込先の記録を整える">
+  <meta property="og:description" content="取引先の振込先の記録を請求書の欄・振込先の案内・ネットバンキングの一覧・経理の手帳から一つの一覧にそろえ、振込先の番号は入れずに取引先の向きと変更の向きで並べて確かめてから払う変更とそのまま払える支払いを分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-vendor-bank-account-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-vendor-bank-account-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-10-14T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="AI導入の基礎">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで取引先の振込先の記録を整える">
+  <meta name="twitter:description" content="取引先の振込先の記録を請求書の欄・振込先の案内・ネットバンキングの一覧・経理の手帳から一つの一覧にそろえ、振込先の番号は入れずに取引先の向きと変更の向きで並べて確かめてから払う変更とそのまま払える支払いを分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-vendor-bank-account-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-vendor-bank-account-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-vendor-bank-account-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-vendor-bank-account-records.html","headline":"Claude Codeで取引先の振込先の記録を整える！中小企業のための取引先ごとの振込先一覧づくりと確かめてから払う変更・そのまま払える支払いを分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで取引先の振込先の記録を整える","description":"取引先の振込先の記録を請求書の欄・振込先の案内・ネットバンキングの一覧・経理の手帳から一つの一覧にそろえ、振込先の番号は入れずに取引先の向きと変更の向きで並べて確かめてから払う変更とそのまま払える支払いを分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-vendor-bank-account-records-og.jpg","width":1200,"height":800},"datePublished":"2026-10-14T09:00:00+09:00","dateModified":"2026-10-14T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"AI導入の基礎","keywords":["Claude Code","振込先","取引先管理","経理","中小企業","業務自動化","AI"],"wordCount":8560,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"AI導入の基礎","item":"https://www.piste-ai.com/blog/category-ai-basics.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで取引先の振込先の記録を整える","item":"https://www.piste-ai.com/blog/claude-code-vendor-bank-account-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-vendor-bank-account-records.html#faq","mainEntity":[{"@type":"Question","name":"取引先は十社ほどで、振込先が変わることはめったにありません","acceptedAnswer":{"@type":"Answer","text":"取引先が少なく変更がめったになくても、取引先の向きで並べると、取引の始まりに登録した振込先の根拠が残っていない相手や、担当者の案内だけで変えた振込先が一つ二つは見つかります。最初の一覧は半日で終わり、その半日で、根拠を確かめ直す相手の順番が見えてきます。"}},{"@type":"Question","name":"振込先の番号を一覧に入れずに、振込のときに困りませんか","acceptedAnswer":{"@type":"Answer","text":"振込そのものはネットバンキングに登録した振込先で行うので、一覧に番号がなくても支払いは進みます。一覧の役目は、登録した振込先が何を根拠に、いつ、どう変わってきたかを並べることです。番号は根拠の書類とネットバンキングの側に残し、一覧は見比べるための台帳として使います。"}},{"@type":"Question","name":"税理士や会計事務所に任せているので、自社で持たなくてもよいのでは","acceptedAnswer":{"@type":"Answer","text":"専門家は、支払いの記帳や仕訳を正しく進めることは得意です。一方で、請求書の振込先が前回と違っていたことや、担当者が口頭で振込先の変更を伝えてきたことは、会社の側で気づかなければ専門家には届きません。この記事の手順は、専門家に頼む範囲を減らすものではなく、会社の側に一覧を持つことで、何をいつ専門家に相談するかを会社が決められるようにするものです。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"請求書の振込先の欄とネットバンキングの一覧を取り込んで最初の一覧が出るまでは、取引先の数にもよりますが一時間ほどです。根拠の分からない振込先を取引先に確かめるのに一週間から二週間ほど、そのあとは振込先が増えたり変わったりするたびに一行足し、月に一度、根拠のない振込先と直近で変わった振込先と名義の合わない振込先を出させて確かめるだけです。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" width="240" height="240" loading="eager" fetchpriority="high"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで取引先の振込先の記録を整える！中小企業のための取引先ごとの振込先一覧づくりと確かめてから払う変更・そのまま払える支払いを分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-ai-basics.html">AI導入の基礎</a></nav>
+<p class="seo-postmeta"><time datetime="2026-10-14">公開日：2026年10月14日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+<img src="../images/blog-claude-code-vendor-bank-account-records.webp" alt="Claude Codeで取引先の振込先の記録を整える！中小企業のための取引先ごとの振込先一覧づくりと確かめてから払う変更・そのまま払える支払いを分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" width="1200" height="800" loading="lazy">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>請求書に書かれた振込先が前回と違っても誰も確かめておらず、取引先の振込先がネットバンキングの一覧や経理の手帳に登録されたきりで、いつ誰が何を根拠に登録したか分からない中小企業の経営者・経理担当</li><li><strong>できるようになること：</strong>請求書の欄・振込先の案内・ネットバンキングの一覧・経理の手帳に散らばった振込先の記録を取引先ごとの一覧にそろえ、振込先の番号は入れずに取引先の向きと変更の向きで並べて、確かめてから払う変更とそのまま払える支払いを分けて支払いの前に確かめる運用に乗せられる</li><li><strong>必要なもの：</strong>Claude Code と、届いた請求書の振込先の欄の写し（番号は伏せる）、取引の始まりに受け取った振込先の案内、ネットバンキングの振込先一覧の画面の控え、経理の手帳や付箋の写真、振込先の変更をどう確かめるかの社内の決まりと取引先への確認の窓口</li></ul></div>
+<!-- /seo:points -->
+<p class="meta">2026年10月14日 ・ 読了目安 約9分</p>
+<p>「請求書に書かれた振込先が前回と違うが、本当に変わったのか誰も確かめていない」「取引先の振込先は経理の担当がネットバンキングの振込先一覧に登録したきりで、いつ誰が何を根拠に登録したか分からない」「社名が変わった取引先の古い振込先と新しい振込先が両方残っていて、どちらに払えばよいか毎回迷う」。中小企業では、取引先の振込先の記録が、届いた請求書の下の欄、取引の始まりに受け取った振込先の案内の紙、ネットバンキングの振込先一覧、経理の担当の手帳、会計ソフトの取引先の登録、社長の記憶に分かれて残ります。どの取引先に、どの振込先へ、いつから、何を根拠に払っているかを一枚に並べて見たことがある会社は、ほとんどありません。</p>
+<p>その結果、何が起きるか。請求書の振込先が変わっていることに気づかずに前の振込先へ払い、取引先から「まだ届いていない」と言われて初めて振込先が解約されていたと分かる。反対に、本物そっくりの書き方で「振込先が変わりました」と知らされ、確かめないまま新しい振込先へ払い、あとで取引先の名をかたった第三者の振込先だったと分かる。年度の終わりに支払いの明細を見直すと、同じ取引先に二つの振込先へ払った月があり、どちらが正しいかを調べ直すのに半日が消える。<strong>振込先の本当の問題は、経理の担当の注意深さや取引先の几帳面さではなく、取引先ごとに登録した振込先と登録の根拠と変わった経緯を並べたことがないため、確かめてから払う変更と、そのまま払える支払いを分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、請求書の下の欄、振込先の案内の紙、ネットバンキングの一覧、経理の手帳、会計ソフトの登録に散らばった振込先の記録を一つの一覧にそろえ、取引先の向きと変更の向きで並べ、確かめてから払う変更とそのまま払える支払いを見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>一覧に入れるのは銀行名と支店名と預金の種類と名義と登録した日と根拠の書類と変わった経緯までで、振込先の番号そのものは一覧に入れず、ネットバンキングの登録と根拠の書類の側に残す</strong>ということです。新しい振込先へ払ってよいか、変更の知らせをどこまで疑うか、確かめる相手を誰にするかは人の判断です。振込先の変更を確かめる手順や、振込の誤りが起きたときの扱いは、取引のある銀行や顧問の税理士などの専門家と確かめます。機械に任せるのは、<strong>散らばった記録を集めて、取引先ごとにそろえて、登録した振込先と根拠と変更の経緯を並べる作業</strong>です。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">振込先の記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">頼み方3原則</a></li><li><a href="#s5">つまずきやすい5つの型</a></li><li><a href="#s6">業種別の効きどころ</a></li><li><a href="#s7">よくあるご質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">振込先の記録が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 12px; overflow: hidden;">
+<img src="../images/blog-claude-code-vendor-bank-account-records-01.webp" alt="振込先の記録が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" width="1200" height="800" loading="lazy">
+</div>
+<p>見えないのは、経理の担当の注意深さや取引先の律儀さの問題ではありません。見えない構造が、仕事の側にあります。</p>
+<h3>1. 登録した根拠が、登録した瞬間に手元から離れる</h3>
+<p>取引の始まりに受け取った振込先の案内は、ネットバンキングに振込先を登録した時点で役目を終えたように見え、紙はファイルの奥へ、添付は受け取ったときのまま埋もれます。<strong>登録された振込先はネットバンキングの一覧にあっても、それを何の書類を根拠に、誰が、いつ登録したかは、どこにも書かれません</strong>。半年後に「この振込先で合っているか」と聞かれたとき、登録した本人しか答えられず、本人が辞めていれば誰も答えられなくなります。</p>
+<h3>2. 変更の知らせが、請求書の隅と口頭に混ざって届く</h3>
+<p>振込先の変更は、改まった書面で届くこともあれば、請求書の下の欄が前回と違っているだけのこともあり、担当者が打ち合わせの中で口にするだけのこともあります。<strong>変更の知らせが毎回違う形で、違う人に届くため、変わった事実が会社の側の一覧に書かれる機会がありません</strong>。請求書の振込先を見比べる習慣がなければ、変更は払った後に気づき、見比べる習慣があっても、口頭で聞いた変更は見比べる相手の請求書に反映されるまで誰も知りません。</p>
+<h3>3. 疑うべき変更と当たり前の変更の区別が、一人の勘に委ねられる</h3>
+<p>社名の変更にともなう振込先の変更、合併による銀行の変更、担当者の交代にともなう案内、取引先を名乗る第三者による振込先の差し替えは、届いた書面だけを見ると区別がつきません。<strong>どの変更を疑い、どの変更をそのまま受け入れるかは、経理の担当の勘と経験に委ねられ、その勘は一覧に残りません</strong>。担当が代わった途端、前の担当なら疑ったはずの変更がそのまま通り、前の担当なら通したはずの変更が止まって支払いが遅れます。</p>
+<blockquote>振込先の記録が見えないのは、登録した根拠が登録した瞬間に手元から離れ、変更の知らせが請求書の隅と口頭に混ざって届き、疑うべき変更と当たり前の変更の区別が一人の勘に委ねられるからです。この三つは、いずれも機械に任せて軽くできる種類の問題です。</blockquote>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<p>大前提として、<strong>新しい振込先へ払ってよいか、変更の知らせをどこまで疑うか、誰に確かめるか、確かめが取れるまで支払いを止めるかは会社の運営の判断</strong>であり、人が決めることです。振込先の変更を確かめる手順、振込の誤りが起きたときの扱い、取引先ごとの支払いの条件は、取引のある銀行や顧問の税理士などの専門家と確かめます。機械に任せるのは、散らばった記録を集めて取引先ごとにそろえ、登録した振込先と根拠と登録した日と変更の経緯を横に並べ、比べられる形にするところまでです。<strong>振込先の番号そのものは一覧に入れず、ネットバンキングの登録と根拠の書類の側に残します</strong>。</p>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>機械</td><td>届いた請求書の振込先の欄・取引の始まりに受け取った振込先の案内・ネットバンキングの振込先一覧・経理の手帳・会計ソフトの取引先の登録から、取引先名・銀行名・支店名・預金の種類・名義・登録した日・根拠の書類を拾い出す</td></tr><tr><td>一件ごとのまとめ直し</td><td>機械</td><td>同じ取引先の振込先の記録を、取引先名と名義と銀行名を手がかりに一件の下にまとめる</td></tr><tr><td>一覧化</td><td>機械</td><td>取引先名・銀行名・支店名・預金の種類・名義・登録した日・根拠の書類の有無・最後に払った日・変更の回数と最後に変わった日を一行にそろえる</td></tr><tr><td>種類づけ</td><td>機械</td><td>取引の始まりに登録した振込先・社名や合併で変わった振込先・担当者の案内で変わった振込先・請求書の欄だけが変わった振込先・根拠の書類が見つからない振込先に分ける</td></tr><tr><td>名義との突き合わせ</td><td>機械</td><td>一覧の名義と、請求書の発行元の名前と、会計ソフトの取引先名を突き合わせ、名義が取引先名と合わない行に印をつける</td></tr><tr><td>変更の経緯の並べ直し</td><td>機械</td><td>取引先ごとに、振込先が変わった日と変わった理由と誰からどの形で知らされたかを古い順に並べる</td></tr><tr><td>取引先ごとの集計</td><td>機械</td><td>取引先ごとに年間の支払いの回数と金額の目安を並べ、変更が起きたときの影響の大きさを見える形にする</td></tr><tr><td>気になる点の検出</td><td>機械</td><td>根拠の書類がない振込先・名義が取引先名と合わない振込先・直近で変わったばかりの振込先・同じ取引先に二つ残っている振込先・長く払っていないのに登録が残っている振込先に印をつける</td></tr><tr><td>払ってよいか・確かめる相手・止めるかの判断</td><td>人</td><td>新しい振込先へ払うか、誰に確かめるか、確かめが取れるまで支払いを止めるかを決める</td></tr></tbody></table>
+<p>境界線は「並べる」と「決める」の間にあります。機械が出すのは、取引先ごとの振込先と根拠と変更の経緯の並びと、気になる点の印までです。その先の、この変更は以前から知っている担当者に声をかけて確かめる、この取引先の変更は金額が大きいので確かめが取れるまで止める、という線は人が引きます。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 12px; overflow: hidden;">
+<img src="../images/blog-claude-code-vendor-bank-account-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" width="1200" height="800" loading="lazy">
+</div>
+<h3>ステップ1：振込先の記録を全部洗い出す</h3>
+<p>直近二年分の請求書の振込先の欄を集め、取引の始まりに受け取った振込先の案内の紙と添付をそろえ、ネットバンキングの振込先一覧を書き出し、経理の手帳と会計ソフトの取引先の登録を写し、Claude Codeに「取引先ごとに、銀行名と支店名と預金の種類と名義と登録した日と根拠の書類を一覧にしてほしい」と頼みます。<strong>振込先の番号は渡さず、銀行名と支店名と名義までを渡すようにします</strong>。登録した日や根拠の書類の分からない振込先は、<strong>その欄を空欄のまま残させます</strong>。その空欄が、根拠を確かめ直す必要のある振込先を教えてくれます。</p>
+<h3>ステップ2：一件ごとにまとめ、種類と根拠をつける</h3>
+<p>同じ取引先の振込先が、ネットバンキングでは略した取引先名、請求書では正式な社名、手帳では担当者の名前で残っています。<strong>取引先名と名義と銀行名を手がかりに三つを結びつけ、一件の振込先の記録を一つの並びにまとめます</strong>。あわせて、取引の始まりに登録した振込先・社名や合併で変わった振込先・担当者の案内で変わった振込先・請求書の欄だけが変わった振込先・根拠の書類が見つからない振込先のように種類をつけ、根拠の書類の名前と受け取った日を書き添えます。根拠は書類にある言葉から拾わせ、分からないものは空欄にさせます。</p>
+<h3>ステップ3：取引先の向きと、変更の向きで並べる</h3>
+<p>一覧ができたら、二つの向きで並べます。<strong>取引先の向きでは、一社ずつ今の振込先と過去の振込先と根拠の有無と最後に払った日を並べ、根拠のない振込先、二つ残っている振込先、長く払っていない振込先を分けます</strong>。変更の向きでは、振込先が変わった出来事を日付の順に並べ、変わった理由と知らされた形を横に置き、請求書の欄だけで変わった変更や、担当者の交代と同時に起きた変更が、どの取引先でいつ起きたかを見ます。取引先の向きで見えるのが登録を直す順番、変更の向きで見えるのが確かめる順番です。</p>
+<h3>ステップ4：気になる点に印をつけ、動き方の候補を分ける</h3>
+<p>根拠の書類がない振込先、名義が取引先名と合わない振込先、直近で変わったばかりで一度も払っていない振込先、同じ取引先に二つ残っている振込先、長く払っていないのに登録が残っている振込先に印をつけさせます。<strong>印がついたものは、その取引先との年間の支払いの回数と金額の目安と並べ、どんな動き方が合うかを見ます</strong>。根拠のない振込先は取引先に案内の再発行を頼む候補、名義が合わない振込先は以前から知っている担当者に声をかけて確かめる候補、変わったばかりの振込先は最初の一回を少額にして届いたことを確かめる候補、二つ残っている振込先は古い方の登録を外す候補、長く払っていない振込先は登録を外すか残すかを決める候補として、理由を書き添えます。</p>
+<h3>ステップ5：決まりをつくり、月に一度確かめる</h3>
+<p>ステップ1から4は最初に一度行えば終わりです。その後は、振込先が増えたり変わったりするたびに、その一回を一行ずつ足していきます。<strong>決まりは三つで十分です</strong>。新しい振込先を登録するその日に根拠の書類の名前と受け取った日を一覧に一行足すこと、請求書の振込先が前回と違ったらその日に一覧と見比べて変更の欄に書くこと、振込先の変更は書面の中の言葉だけで決めず、以前から知っている相手に別の経路で確かめてから登録を変えること。月に一度、Claude Codeに「根拠のない振込先と、直近で変わった振込先と、名義が合わない振込先を出してほしい」と頼めば、一覧は自然に育っていきます。</p>
+<h2 id="s4">頼み方3原則</h2>
+<h3>原則1：一覧に入れる項目を、こちらから指定する</h3>
+<p>「振込先の一覧をつくって」だけでは、機械は請求書や案内にある振込先の番号まで拾って一覧に入れてしまうことがあります。取引先名・銀行名・支店名・預金の種類・名義・登録した日・根拠の書類・変更の経緯だけにするのか、年間の支払いの回数と金額の目安も入れるのかを、最初に言葉で伝えます。<strong>振込先の番号を一覧に入れないことは、必ず最初に伝えます</strong>。何を入れて何を入れないかを決めるのは人の仕事です。</p>
+<h3>原則2：名義と変更の経緯は、書類にある言葉で書かせ、推測させない</h3>
+<p>名義は請求書や振込先の案内に書かれた文字のとおりに出させます。機械は略した取引先名から「この社名のはず」と推測して正式な名義をつくりがちですが、名義が書類と一文字でも違えば、合わない行を見つける手がかりが消えます。<strong>変更の経緯も、書面や請求書にある言葉だけで書かせ、理由が書かれていなければ空欄にさせます</strong>。推測で埋めると、確かめるべき変更が当たり前の変更に見えてしまい、一覧を信じて払ったときにいちばん困ります。空欄の数と場所そのものが、取引先に確かめる項目の一覧になります。</p>
+<h3>原則3：一覧の振込先の数を、ネットバンキングの登録と支払いの明細と突き合わせる</h3>
+<p>一覧に載った振込先の数を、ネットバンキングの振込先一覧の数と、直近一年の支払いの明細に出てくる振込先の数と突き合わせさせます。<strong>ネットバンキングにあるのに一覧にない振込先は、根拠が残っていません。明細にあるのに一覧にもネットバンキングにもない振込先は、誰かが毎回手で打って払っています</strong>。差の出どころを探すことが、根拠のない振込先と、確かめずに払っている振込先を見つける近道になります。取引先ごとの振込先と根拠と変更の経緯の並びは、振込先の変更を確かめる手順を取引のある銀行や税理士などの専門家と話すときの材料にもなります。</p>
+<h2 id="s5">つまずきやすい5つの型</h2>
+<h3>型1：振込先の番号まで一覧に入れてしまう</h3>
+<p>一覧をつくろうとして、振込先の番号まで一つの表に入れたくなります。けれども、振込先の番号が並んだ一覧は、持ち出されたときの重さが他の一覧とは違います。<strong>一覧に入れるのは銀行名と支店名と預金の種類と名義までにし、番号はネットバンキングの登録と根拠の書類の側に残します</strong>。どこまでを誰が見てよいかは、取引のある銀行や専門家と確かめます。</p>
+<h3>型2：根拠の書類を全部そろえてから始めようとする</h3>
+<p>記録を整えようとして、すべての取引先から振込先の案内を集め直そうとすると、出てこない一枚のせいで何週間も止まります。<strong>案内がなくても、請求書の振込先の欄とネットバンキングの登録から一行は書けます</strong>。まずは分かる取引先を全部一覧に載せ、根拠のない行には印をつけたまま進めます。</p>
+<h3>型3：請求書の振込先を、毎回そのまま信じる</h3>
+<p>一覧ができると、請求書に書かれた振込先を見るだけで安心したくなります。けれども、請求書の欄は、書き手が変われば変わり、取引先を名乗る第三者がつくった書面にも同じ欄があります。<strong>請求書の振込先は毎回一覧と見比べ、違っていれば書面の中の言葉だけで決めず、以前から知っている相手に別の経路で確かめます</strong>。見比べる一覧があることが、確かめる習慣の土台になります。</p>
+<h3>型4：変更を全部疑って、支払いを止めすぎる</h3>
+<p>反対に、変更を全部疑って毎回確かめていると、支払いが遅れ、取引先との関係が重くなります。<strong>変更の種類と、取引先との年間の支払いの金額の目安を一覧に置き、どこまでを確かめ、どこからをそのまま払うかの線を人が引きます</strong>。線を引く材料があれば、担当が代わっても同じ線で判断できます。</p>
+<h3>型5：一覧をつくって、決まりを一つも変えない</h3>
+<p>一覧を眺めて「けっこう根拠がなかったな」と納得して終わると、次の年度も同じ迷い方になります。月に一度、印のついた振込先を一つ選び、案内の再発行を頼む、古い登録を外す、以前から知っている相手に確かめる、最初の一回を少額にして届いたことを確かめるなど、一つ動いて、動いたことと結果を一覧に書き足します。書き足した結果が、次の見直しの根拠になります。</p>
+<h2 id="s6">業種別の効きどころ</h2>
+<table><thead><tr><th>業種</th><th>効きどころ</th></tr></thead><tbody><tr><td>建設・工務店</td><td>協力会社と材料の仕入先が多く、現場ごとに新しい相手が増えるため、取引の始まりに登録した振込先の根拠を一覧で残し、担当者の交代で変わった振込先を先に見つける</td></tr><tr><td>製造・加工</td><td>長く続く仕入先の社名変更や合併による振込先の変更を変更の向きで並べ、古い振込先と新しい振込先が両方残っている相手を整理する</td></tr><tr><td>卸・商社</td><td>取引先の数が多く支払いの回数も多いため、年間の支払いの金額の目安を一覧に置き、金額の大きい相手の変更から確かめる順番を決める</td></tr><tr><td>飲食・小売</td><td>食材や商品の仕入先が入れ替わりやすく、一度きりの相手の振込先が登録に残りやすいため、長く払っていない登録を外す候補を一覧で見つける</td></tr><tr><td>事務・士業・サービス</td><td>外注先や業務委託の相手が個人のことも多く、名義が屋号と本名で分かれやすいため、名義と取引先名の突き合わせで合わない行を先に見つける</td></tr></tbody></table>
+<p>どの業種でも共通するのは、<strong>請求書の欄や振込先の案内やネットバンキングの一覧や手帳や会計ソフトに散らばっていた振込先の記録を、取引先の向きと変更の向きという二つの物差しで並べ直すこと</strong>です。並べ直すと、確かめてから払う変更と、そのまま払える支払いと、人が確かめる相手と手順を決める変更が分かれて見えてきます。</p>
+<h2 id="s7">よくあるご質問</h2>
+<h3>取引先は十社ほどで、振込先が変わることはめったにありません</h3>
+<p>取引先が少なく変更がめったになくても、取引先の向きで並べると、取引の始まりに登録した振込先の根拠が残っていない相手や、担当者の案内だけで変えた振込先が一つ二つは見つかります。最初の一覧は半日で終わり、その半日で、根拠を確かめ直す相手の順番が見えてきます。</p>
+<h3>振込先の番号を一覧に入れずに、振込のときに困りませんか</h3>
+<p>振込そのものはネットバンキングに登録した振込先で行うので、一覧に番号がなくても支払いは進みます。一覧の役目は、登録した振込先が何を根拠に、いつ、どう変わってきたかを並べることです。番号は根拠の書類とネットバンキングの側に残し、一覧は見比べるための台帳として使います。</p>
+<h3>税理士や会計事務所に任せているので、自社で持たなくてもよいのでは</h3>
+<p>専門家は、支払いの記帳や仕訳を正しく進めることは得意です。一方で、請求書の振込先が前回と違っていたことや、担当者が口頭で振込先の変更を伝えてきたことは、会社の側で気づかなければ専門家には届きません。この記事の手順は、専門家に頼む範囲を減らすものではなく、会社の側に一覧を持つことで、何をいつ専門家に相談するかを会社が決められるようにするものです。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>請求書の振込先の欄とネットバンキングの一覧を取り込んで最初の一覧が出るまでは、取引先の数にもよりますが一時間ほどです。根拠の分からない振込先を取引先に確かめるのに一週間から二週間ほど、そのあとは振込先が増えたり変わったりするたびに一行足し、月に一度、根拠のない振込先と直近で変わった振込先と名義の合わない振込先を出させて確かめるだけです。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>振込先の記録が見えないのは、登録した根拠が登録した瞬間に手元から離れ、変更の知らせが請求書の隅と口頭に混ざって届き、疑うべき変更と当たり前の変更の区別が一人の勘に委ねられるという構造の問題</li>
+<li>新しい振込先へ払うか、誰に確かめるか、確かめが取れるまで止めるかは人の判断。集めて、取引先ごとにそろえて、振込先と根拠と変更の経緯を並べるのは機械の仕事。振込先の番号は一覧に入れない</li>
+<li>実務は、振込先の記録の洗い出し、一件ごとのまとめ直しと種類と根拠づけ、取引先の向きと変更の向きで並べる、気になる点に印をつけて動き方の候補を分ける、決まりをつくって月に一度確かめる、の五つ</li>
+<li>一覧に入れる項目をこちらから指定し、名義と変更の経緯は書類にある言葉で書かせ、一覧の振込先の数をネットバンキングの登録と支払いの明細と突き合わせる</li>
+<li>番号は分けて残す。案内がなくても一行は書く。請求書の欄は毎回一覧と見比べる。変更を疑う線は人が引く。月に一度、一つ動く</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-uniform-records.html"><img src="../images/blog-claude-code-uniform-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで制服・作業着の支給記録を整える</span></a><a class="seo-related-card" href="claude-code-seal-stamping-records.html"><img src="../images/blog-claude-code-seal-stamping-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで社印と代表印の押印記録を整える</span></a><a class="seo-related-card" href="claude-code-health-checkup-records.html"><img src="../images/blog-claude-code-health-checkup-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで健康診断の受診記録を整える</span></a></div>
+<p class="seo-related-more"><a href="category-ai-basics.html">「AI導入の基礎」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の請求書の振込先の欄とネットバンキングの一覧を、この記事の手順で一覧にしてみたい」「どの記録を渡してよくて、どの記録を渡してはいけないか分からない」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 税込3,000円</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の取引先ごと・変更ごとの一覧づくりまでを一緒に進めます</li>
+<li>自社の取引先の数や支払いの回数に合わせた分け方と、振込先の番号を一覧に入れないための頼み方の言葉をその場で整理します</li>
+<li>月に一度、根拠のない振込先と直近で変わった振込先を確かめる運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+</div>
+<p>これまで多くの中小企業や一人社長の方の業務自動化をお手伝いしてきた経験をもとに、振込先の記録に限らず、日々の事務の中で「並べていないから見えない」「見えないから決められない」仕事を減らすお手伝いをしています。</p>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

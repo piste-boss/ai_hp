@@ -139,6 +139,144 @@
   
   
 
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Claude Codeで貸出・持ち出しの記録を整える</title>
 <meta name="description" content="Claude Codeで持ち出し簿・ホワイトボードの写真・運行記録・購入履歴に散らばった貸出の記録を物ごとにそろえ、管理番号をつけ、今どこにあるかを出し、一年の持ち出し回数と重なりを数えて足りない物と余っている物を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。">
@@ -197,7 +335,7 @@ footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-siz
   <meta name="twitter:title" content="Claude Codeで貸出・持ち出しの記録を整える">
   <meta name="twitter:description" content="Claude Codeで持ち出し簿・ホワイトボードの写真・運行記録・購入履歴に散らばった貸出の記録を物ごとにそろえ、管理番号をつけ、今どこにあるかを出し、一年の持ち出し回数と重なりを数えて足りない物と余っている物を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。">
   <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-lending-checkout-records-og.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html","headline":"Claude Codeで貸出・持ち出しの記録を整える！中小企業のための貸出一覧づくりと足りない物・余っている物を見つける判断材料整理ガイド","alternativeHeadline":"Claude Codeで貸出・持ち出しの記録を整える","description":"Claude Codeで持ち出し簿・ホワイトボードの写真・運行記録・購入履歴に散らばった貸出の記録を物ごとにそろえ、管理番号をつけ、今どこにあるかを出し、一年の持ち出し回数と重なりを数えて足りない物と余っている物を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-lending-checkout-records-og.jpg","width":1200,"height":800},"datePublished":"2026-09-16T09:00:00+09:00","dateModified":"2026-09-16T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","貸出管理","持ち出し記録","備品管理","社用車","業務効率化","中小企業"],"wordCount":6045,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで貸出・持ち出しの記録を整える","item":"https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html#faq","mainEntity":[{"@type":"Question","name":"社員が五人でも必要ですか","acceptedAnswer":{"@type":"Answer","text":"人数が少ないほど、一人が休むと物の場所が分からなくなります。五人であれば物の数も限られるので、最初の一覧づくりは半日で終わります。少ないうちに形をつくっておく方が、あとで増えたときに楽です。"}},{"@type":"Question","name":"社員を疑っているように受け取られませんか","acceptedAnswer":{"@type":"Answer","text":"一覧の目的は、誰が持ち出したかを問うことではなく、足りない物と余っている物を数えて、探す時間と無駄な購入を減らすことです。「取り合いになっている物を増やすための材料にしたい」と先に伝えると、記録は集まりやすくなります。"}},{"@type":"Question","name":"昔の持ち出しの記録がない場合はどうしますか","acceptedAnswer":{"@type":"Answer","text":"残っている期間だけで始めて構いません。記録がなければ、今ある物の一覧と定位置を決めるところから始め、今日の持ち出しから一行ずつ足していきます。三か月分がたまれば、重なりと眠っている物は見え始めます。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"持ち出し簿と購入履歴を渡して最初の一覧が出るまでは、物の数にもよりますが一時間ほどです。名前のそろえ直しと管理番号づけに数日、そのあとは月に一度、戻していない物と動いていない物を出させて確かめるだけです。"}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html","headline":"Claude Codeで貸出・持ち出しの記録を整える！中小企業のための貸出一覧づくりと足りない物・余っている物を見つける判断材料整理ガイド","alternativeHeadline":"Claude Codeで貸出・持ち出しの記録を整える","description":"Claude Codeで持ち出し簿・ホワイトボードの写真・運行記録・購入履歴に散らばった貸出の記録を物ごとにそろえ、管理番号をつけ、今どこにあるかを出し、一年の持ち出し回数と重なりを数えて足りない物と余っている物を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-lending-checkout-records-og.jpg","width":1200,"height":800},"datePublished":"2026-09-16T09:00:00+09:00","dateModified":"2026-09-16T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","貸出管理","持ち出し記録","備品管理","社用車","業務効率化","中小企業"],"wordCount":6056,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで貸出・持ち出しの記録を整える","item":"https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html#faq","mainEntity":[{"@type":"Question","name":"社員が五人でも必要ですか","acceptedAnswer":{"@type":"Answer","text":"人数が少ないほど、一人が休むと物の場所が分からなくなります。五人であれば物の数も限られるので、最初の一覧づくりは半日で終わります。少ないうちに形をつくっておく方が、あとで増えたときに楽です。"}},{"@type":"Question","name":"社員を疑っているように受け取られませんか","acceptedAnswer":{"@type":"Answer","text":"一覧の目的は、誰が持ち出したかを問うことではなく、足りない物と余っている物を数えて、探す時間と無駄な購入を減らすことです。「取り合いになっている物を増やすための材料にしたい」と先に伝えると、記録は集まりやすくなります。"}},{"@type":"Question","name":"昔の持ち出しの記録がない場合はどうしますか","acceptedAnswer":{"@type":"Answer","text":"残っている期間だけで始めて構いません。記録がなければ、今ある物の一覧と定位置を決めるところから始め、今日の持ち出しから一行ずつ足していきます。三か月分がたまれば、重なりと眠っている物は見え始めます。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"持ち出し簿と購入履歴を渡して最初の一覧が出るまでは、物の数にもよりますが一時間ほどです。名前のそろえ直しと管理番号づけに数日、そのあとは月に一度、戻していない物と動いていない物を出させて確かめるだけです。"}}]}]}</script>
   <style id="seo-style">
 .seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
 .seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
@@ -348,5 +486,9 @@ body > footer{color:#a9a9a9}
 </div>
 
 <footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
 </body>
 </html>

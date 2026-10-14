@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで見本と試供品の記録を整える｜中小企業向け</title>
+<meta name="description" content="Claude Codeで出荷の伝票・送り状の控え・営業の手帳・展示会の名簿に散らばった見本と試供品の記録をお客様ごと商品ごとにそろえ、お渡しの回数とそのあとの注文と費用を並べて注文につながる見本とつながらない見本を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。">
+<meta name="keywords" content="Claude Code,見本,試供品,サンプル管理,営業管理,業務効率化,中小企業">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-sample-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで見本と試供品の記録を整える｜中小企業向け">
+  <meta property="og:description" content="Claude Codeで出荷の伝票・送り状の控え・営業の手帳・展示会の名簿に散らばった見本と試供品の記録をお客様ごと商品ごとにそろえ、お渡しの回数とそのあとの注文と費用を並べて注文につながる見本とつながらない見本を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-sample-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-sample-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-10-04T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="営業・顧客対応">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで見本と試供品の記録を整える｜中小企業向け">
+  <meta name="twitter:description" content="Claude Codeで出荷の伝票・送り状の控え・営業の手帳・展示会の名簿に散らばった見本と試供品の記録をお客様ごと商品ごとにそろえ、お渡しの回数とそのあとの注文と費用を並べて注文につながる見本とつながらない見本を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-sample-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-sample-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-sample-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-sample-records.html","headline":"Claude Codeで見本と試供品の記録を整える！中小企業のためのお客様別の提供一覧づくりと注文につながる見本・つながらない見本を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで見本と試供品の記録を整える｜中小企業向け","description":"Claude Codeで出荷の伝票・送り状の控え・営業の手帳・展示会の名簿に散らばった見本と試供品の記録をお客様ごと商品ごとにそろえ、お渡しの回数とそのあとの注文と費用を並べて注文につながる見本とつながらない見本を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-sample-records-og.jpg","width":1200,"height":800},"datePublished":"2026-10-04T09:00:00+09:00","dateModified":"2026-10-04T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"営業・顧客対応","keywords":["Claude Code","見本","試供品","サンプル管理","営業管理","業務効率化","中小企業"],"wordCount":7749,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"営業・顧客対応","item":"https://www.piste-ai.com/blog/category-sales-customer.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで見本と試供品の記録を整える｜中小企業向け","item":"https://www.piste-ai.com/blog/claude-code-sample-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-sample-records.html#faq","mainEntity":[{"@type":"Question","name":"見本を出すのは年に数十件ほどですが、必要ですか","acceptedAnswer":{"@type":"Answer","text":"件数が少なくても、お客様の向きと商品の向きで並べると、数十件のうち半分が同じお客様への重複だったと分かることがあります。年に数十件というのは記録に残った数で、送り状の控えから拾うと倍以上になる会社も珍しくありません。最初の一覧は半日で終わります。"}},{"@type":"Question","name":"顧客管理のアプリに記録していますが、それでは足りませんか","acceptedAnswer":{"@type":"Answer","text":"顧客管理のアプリは、お客様ごとのやりとりを時系列で残すことは得意です。一方で、見本を出した回数とそのあとの注文の割合を商品ごとに並べたり、見本の費用を帳簿と突き合わせたりするのは、アプリから出した記録を別に並べ直す必要があります。この記事の手順は、アプリの記録を出発点にして、その並べ直しを機械に任せるものです。"}},{"@type":"Question","name":"見本を出すかどうかの判断まで機械に任せてよいですか","acceptedAnswer":{"@type":"Answer","text":"機械に任せるのは、並べることと、偏りの印をつけることまでです。どのお客様に見本を出すか、どの商品の見本をやめるか、見本代をいただくかは、お客様との付き合いや会社の方針で答えが変わるため、人が決めます。税務上の扱いは、税理士などの専門家と確かめます。一覧があると、話し合いが短く、具体的になります。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"送り状の控えと受注の台帳を渡して最初の一覧が出るまでは、件数にもよりますが一時間ほどです。反応の空欄を担当者に確かめるのに数日、そのあとは見本をお渡しするたびに一行足し、月に一度、三か月前の見本のその後を出させて確かめるだけです。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで見本と試供品の記録を整える！中小企業のためのお客様別の提供一覧づくりと注文につながる見本・つながらない見本を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-sales-customer.html">営業・顧客対応</a></nav>
+<p class="seo-postmeta"><time datetime="2026-10-04">公開日：2026年10月4日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-sample-records.webp" alt="Claude Codeで見本と試供品の記録を整える！中小企業のためのお客様別の提供一覧づくりと注文につながる見本・つながらない見本を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>見本や試供品をお渡しした記録が、出荷の伝票・送り状の控え・営業担当の手帳・展示会の来場者名簿・倉庫の持ち出しメモに分かれ、帳簿では見本品費・広告宣伝費・荷造運賃・材料費に散らばり、誰にいつ何をいくつお渡ししてそのあと注文があったかを一枚に並べたことがない製造加工・建設改修・飲食小売・卸商社・印刷制作などの中小企業</li><li><strong>できるようになること：</strong>散らばった見本と試供品の記録をお客様と日付で一件ごとにまとめ、ご依頼の見本・持参・展示会の試供品・新商品の見本に種類づけし、受注台帳と三か月・半年で突き合わせてお客様の向きと商品の向きで並べ、続けて出す見本・条件をつけて出す見本・見本代をいただく見本・やめてよい見本の候補を分ける判断材料と、お渡しのたびに一行足す月に一度の確認運用をつくれる</li><li><strong>必要なもの：</strong>Claude Code と、直近一年分の出荷の伝票、送り状の控え、営業担当の手帳や日報、展示会の来場者名簿、倉庫の持ち出しメモ、受注の台帳、商品とお客様の一覧</li></ul></div>
+<!-- /seo:points -->
+<p class="meta">2026年10月4日 ・ 読了目安 約9分</p>
+<p class="lead">「あの会社に見本を送ったのはいつだったか、誰が送ったのか分からない」「展示会で配った試供品が、そのあと注文につながったのかどうか、誰にも答えられない」「同じお客様に、担当が変わるたびに同じ見本を出している気がする」。中小企業では、見本や試供品をお渡しした記録が、出荷の伝票、営業担当の手帳、展示会の来場者の名簿、倉庫の持ち出しのメモ、送り状の控え、見本を作った工場の作業の記録に分かれて残ります。帳簿では、見本品費、広告宣伝費、荷造運賃、材料費のどこかに混ざって消えます。誰に、いつ、何を、いくつお渡しし、そのあと注文があったかどうかを一枚に並べて見たことがある会社は、ほとんどありません。</p>
+<p>その結果、何が起きるか。見本を三回も出したのに一度も注文のないお客様がいる一方で、一回の見本で毎月の取引が始まったお客様もいるのに、その違いを誰も比べていない。見本づくりに手間のかかる商品ほど、出すかどうかを担当者の勘で決めている。展示会のたびに試供品を用意する量が、前回の余り具合だけで決まっていく。<strong>見本と試供品の本当の問題は、配る量が多いか少ないかではなく、お客様ごと、商品ごとに、お渡しした記録とそのあとの注文を並べたことがないため、注文につながる見本と、つながらない見本を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、出荷の伝票、営業の手帳、展示会の名簿、倉庫のメモ、送り状の控えに散らばった見本と試供品の記録を一つの一覧にそろえ、お客様ごと、商品ごとに並べ、注文につながる見本と、つながらない見本を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。どのお客様に見本を出すか、どの商品の見本をやめるか、試供品をいくつ用意するか、見本代をいただくかどうかを決めるのは人の判断です。機械に任せるのは、<strong>散らばった記録を集めて、お客様ごと商品ごとにそろえて、お渡しした回数とそのあとの注文と費用を並べる作業</strong>です。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">見本と試供品の行方が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">頼み方3原則</a></li><li><a href="#s5">つまずきやすい5つの型</a></li><li><a href="#s6">業種別の効きどころ</a></li><li><a href="#s7">よくあるご質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">見本と試供品の行方が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-sample-records-01.webp" alt="見本と試供品の行方が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<p>見えないのは、担当者の記録の手間や熱心さの問題ではありません。見えない構造が、仕事の側にあります。</p>
+<h3>1. お渡しした記録と、注文の記録が別々の場所に残る</h3>
+<p>見本を出した記録は出荷の伝票や送り状の控えに、展示会で配った試供品は来場者の名簿に、営業担当が持参したものはその人の手帳に残ります。一方、そのあとの注文は受注の台帳や請求の記録に残ります。<strong>お渡しした記録と注文の記録が、別々の書類に、別々の書き方で残っています</strong>。二つを結びつけて読み返す場面がないので、見本が注文につながったかどうかは、担当者の印象でしか語られません。</p>
+<h3>2. 見本の費用が、いくつもの科目に散らばる</h3>
+<p>見本そのものの材料、見本をつくる手間、送るための送料、展示会で配る試供品の仕入れは、帳簿では見本品費、材料費、荷造運賃、広告宣伝費に分かれて入ります。<strong>一回の見本にいくらかかったのかは、帳簿を見ても出てきません</strong>。費用が見えないので、高くつく見本も手軽な見本も、同じ感覚で出されていきます。</p>
+<h3>3. 出すかどうかを決める物差しがない</h3>
+<p>「見本をください」と言われれば、出すのが当たり前になっています。断る理由も、出す条件も、決めたことがありません。<strong>どのお客様に、どの商品の見本なら出す価値があるのかを決める材料が、どこにも並んでいない</strong>ため、見本を出すかどうかは、その日の担当者の判断に任されます。</p>
+<blockquote>見本と試供品の行方が見えないのは、お渡しした記録と注文の記録が別々に残り、費用がいくつもの科目に散らばり、出すかどうかを決める物差しがないからです。この三つは、いずれも機械に任せて軽くできる種類の問題です。</blockquote>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<p>大前提として、<strong>どのお客様に見本を出すか、どの商品の見本をやめるか、試供品をいくつ用意するか、見本代をいただくかどうか、お客様との付き合いをどう続けるかは会社の運営の判断</strong>であり、人が決めることです。税務上の扱いなど専門的な確認は、税理士などの専門家と一緒に行います。機械に任せるのは、散らばった記録を集めてお客様ごと商品ごとにそろえ、お渡しした回数とそのあとの注文と費用を横に並べ、比べられる形にするところまでです。</p>
+<table>
+<tr><th>工程</th><th>担当</th><th>内容</th></tr>
+<tr><td>記録の収集</td><td>機械</td><td>出荷の伝票・送り状の控え・営業の手帳・展示会の名簿・倉庫の持ち出しのメモから、お渡しした日・お客様・商品・数・担当を拾い出す</td></tr>
+<tr><td>一件ごとのまとめ直し</td><td>機械</td><td>同じ見本の伝票と送り状と手帳の記載を、お客様と日付を手がかりに一件の下にまとめる</td></tr>
+<tr><td>一覧化</td><td>機械</td><td>お渡しした日・お客様・商品・数・お渡しの仕方・担当・かかった費用・そのあとの注文の有無を一行にそろえる</td></tr>
+<tr><td>種類づけ</td><td>機械</td><td>ご依頼で送った見本・営業で持参した見本・展示会や催しで配った試供品・既存のお客様への新商品の見本・その他に分ける</td></tr>
+<tr><td>注文との突き合わせ</td><td>機械</td><td>受注の台帳と並べ、お渡しから三か月以内と半年以内に同じお客様から注文があったか、注文の金額はいくらかを書き足す</td></tr>
+<tr><td>お客様ごとの集計</td><td>機械</td><td>お客様ごとに、お渡しの回数とかかった費用の合計、そのあとの注文の回数と金額を並べる</td></tr>
+<tr><td>偏りの検出</td><td>機械</td><td>三回以上お渡しして注文のないお客様、一回で注文が始まったお客様、同じ見本を担当違いで重ねて出しているものに印をつける</td></tr>
+<tr><td>見直し案の下書き</td><td>機械</td><td>印のついたお客様と商品について、続ける・条件をつけて出す・見本代をいただく・やめるの候補と理由を並べる</td></tr>
+<tr><td>出し方の判断</td><td>人</td><td>どのお客様に出すか、どの商品の見本をやめるか、試供品をいくつ用意するか、見本代をいただくかを決める</td></tr>
+</table>
+<p>境界線は「並べる」と「決める」の間にあります。機械が出すのは、お客様ごと商品ごとの見本の並びと、偏りの印までです。その先の、このお客様には見本を出し続けるべきか、この商品の見本は有料にするべきか、という線は人が引きます。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-sample-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：一年分の見本と試供品の記録を全部洗い出す</h3>
+<p>直近一年分の出荷の伝票、送り状の控え、営業担当の手帳や日報、展示会の来場者の名簿、倉庫の持ち出しのメモを集め、Claude Codeに「見本と試供品をお渡しした記録を一件ずつ一覧にし、お渡しした日とお客様と商品を並べてほしい」と頼みます。<strong>送り状の控えから先に拾うのが近道です</strong>。手帳に書き忘れた見本も、送った以上は送り状に跡が残っています。誰に渡したか分からない試供品は、<strong>空欄のまま残させます</strong>。その空欄が、記録の習慣に穴がある場所を教えてくれます。</p>
+<h3>ステップ2：一件ごとにまとめ、種類をつける</h3>
+<p>同じ見本が、伝票では品番と数、送り状では宛先と送料、手帳ではお客様の反応と、三つの書き方で残っています。<strong>お客様と日付を手がかりに三つを結びつけ、一回のお渡しを一行にまとめます</strong>。あわせて、ご依頼で送った見本、営業で持参した見本、展示会で配った試供品、既存のお客様への新商品の見本のように種類をつけます。見本をつくるのに手間がかかった商品は、材料と手間の目安も書き添えさせます。</p>
+<h3>ステップ3：お客様の向きと、商品の向きで並べる</h3>
+<p>一覧ができたら、受注の台帳と突き合わせ、二つの向きで並べます。<strong>お客様の向きでは、お客様ごとのお渡しの回数とかかった費用、そのあとの注文の回数と金額を並べ、見本が注文につながっているお客様と、つながっていないお客様を分けます</strong>。商品の向きでは、商品ごとのお渡しの数と、注文につながった割合を並べ、見本を出すと注文が来やすい商品と、見本を出しても動かない商品を分けます。お客様の向きで見えるのが出す相手の選び方、商品の向きで見えるのが見本の出し方そのものの見直しどころです。</p>
+<h3>ステップ4：偏りに印をつけ、出し方の候補を分ける</h3>
+<p>三回以上お渡しして注文のないお客様、一回で注文が始まったお客様、担当違いで同じ見本を重ねて出しているもの、費用が一回あたりの平均の倍を超える見本に印をつけさせます。<strong>印がついたものについては、お渡しの仕方や時期、そのとき添えた説明と並べ、注文につながった見本に共通する条件がないかを見ます</strong>。ご依頼で送った見本ばかりが注文につながっていれば、持参や配布は数を絞る候補、手間のかかる見本で注文がなければ見本代をいただく候補、特定のお客様に偏っていれば個別に出し方を決める候補として、理由を書き添えます。</p>
+<h3>ステップ5：決まりをつくり、月に一度確かめる</h3>
+<p>ステップ1から4は最初に一度行えば終わりです。その後は、見本や試供品をお渡しするたびに、その一件を一行ずつ足していきます。<strong>決まりは三つで十分です</strong>。お渡しした日・お客様・商品・数をその日のうちに短く書き残すこと、三か月たったら注文の有無を書き足すこと、同じお客様に三回出して注文がなければ出し方を見直すことです。月に一度、Claude Codeに「今月お渡しした見本と、三か月前にお渡しした見本のその後を出してほしい」と頼めば、一覧は自然に育っていきます。</p>
+<h2 id="s4">頼み方3原則</h2>
+<h3>原則1：見本と試供品に何を含めるかを、こちらから指定する</h3>
+<p>「見本を一覧にして」だけでは、機械は貸し出した機材や、お詫びでお渡しした品物、取引先への手土産まで混ぜてしまうことがあります。お返しいただく前提の貸し出しを外すのか、展示会の試供品を含めるのか、既存のお客様への新商品の見本をどう扱うかを、最初に言葉で伝えます。含めるものと含めないものを決めるのは人の仕事です。</p>
+<h3>原則2：お客様の反応は記録にある言葉で書かせ、推測させない</h3>
+<p>手帳に「好感触」としか書かれていない見本について、機械はそのあとの取引の様子から「気に入っていただけた」と推測しがちです。<strong>お客様の反応は手帳と日報に書かれている言葉だけを使わせ、書かれていなければ空欄にさせます</strong>。空欄の数と場所そのものが、どのお渡しの仕方のときに反応が書き残されないかを示す材料になります。</p>
+<h3>原則3：見本にかかった費用の合計を、帳簿と突き合わせる</h3>
+<p>一覧に並んだ見本と試供品の費用の合計が、帳簿の見本品費や広告宣伝費、荷造運賃のうち見本に関わる分と月ごとに合っているかを突き合わせさせます。<strong>一覧の合計が帳簿より小さい場合、記録に残らなかった見本があります</strong>。大きい場合は、見本とは別の費用が混ざっています。差の出どころを探すことが、記録の抜けを見つける近道になります。</p>
+<h2 id="s5">つまずきやすい5つの型</h2>
+<h3>型1：注文につながった見本だけを覚えている</h3>
+<p>一回の見本から大きな取引が始まった話は語り継がれますが、注文につながらなかった見本は誰の記憶にも残りません。<strong>見本は、成功した一件ではなく、お渡しした全件と、そのあとの注文の割合で見ます</strong>。つながらなかった見本の積み重ねは、一覧に並べて初めて見えてきます。</p>
+<h3>型2：注文がないことを担当者の力不足にする</h3>
+<p>見本を出しても注文がないお客様が同じ担当に多いと、その人の売り方の問題という話になりがちです。けれども、その担当が受け持つ地域や業種や商品に、見本では動きにくいお客様が集まっている、というだけのことがほとんどです。<strong>見本は、担当ではなく、お客様の種類と商品とお渡しの仕方の向きで見ます</strong>。</p>
+<h3>型3：お渡しの直後だけを見て、あとから来た注文を外す</h3>
+<p>見本を送った翌月に注文がなければ、つながらなかったと判断したくなります。けれども、半年たってから注文が来ることも、見本を見た別の部署から声がかかることも珍しくありません。<strong>注文の有無は、三か月と半年の二つの区切りで確かめます</strong>。早く見切ると、時間のかかる良いお客様を外してしまいます。</p>
+<h3>型4：全部の見本をやめようとする</h3>
+<p>費用を抑えようとして見本をすべてやめると、見本があれば決まっていた取引まで失います。<strong>見直すのは、三回以上出して注文のないお客様と、費用が重くて注文につながりにくい商品からです</strong>。注文につながる見本は、むしろ出し方を整えて続ける方が、会社全体の売上は守られることが多くあります。</p>
+<h3>型5：一覧をつくって、出し方を一つも変えない</h3>
+<p>一覧を眺めて「けっこう配っているな」と納得して終わると、次の月も同じように見本を出します。月に一度、印のついたお客様か商品を一つ選び、出し方を一つ変えて、変えたことと結果を一覧に書き足します。書き足した結果が、次の見直しの根拠になります。</p>
+<h2 id="s6">業種別の効きどころ</h2>
+<table>
+<tr><th>業種</th><th>効きどころ</th></tr>
+<tr><td>製造・加工</td><td>試作品や材料の見本をお客様ごと品番ごとに並べ、試作の手間が重い品番で注文につながらないものと、見本一回で量産の注文が来る品番を分ける</td></tr>
+<tr><td>建設・改修</td><td>床材や壁紙や塗装の色見本、仕上げの見本板をお客様と現場ごとに並べ、見本を見て決まった工事と、見本を何度出しても決まらない相談を分ける</td></tr>
+<tr><td>飲食・小売</td><td>試食や試供品を店舗ごと催しごとに並べ、配った数とそのあとの購入の動きを比べて、用意する量と配る場所を見直す材料にする</td></tr>
+<tr><td>卸・商社</td><td>取引先への新商品の見本を取引先ごと商品ごとに並べ、見本を出すと仕入れが決まる取引先と、見本を受け取るだけの取引先を分ける</td></tr>
+<tr><td>印刷・制作</td><td>紙や仕上げの見本、試し刷りをお客様ごとに並べ、見本代をいただいてよい手間の重い見本と、手軽に出してよい見本を分ける</td></tr>
+</table>
+<p>どの業種でも共通するのは、<strong>担当者の手帳や送り状に散らばっていた見本の記録を、お客様の向きと商品の向きという二つの物差しで並べ直すこと</strong>です。並べ直すと、続けて出す見本と、条件をつけて出す見本と、やめてよい見本が分かれて見えてきます。</p>
+<h2 id="s7">よくあるご質問</h2>
+<h3>見本を出すのは年に数十件ほどですが、必要ですか</h3>
+<p>件数が少なくても、お客様の向きと商品の向きで並べると、数十件のうち半分が同じお客様への重複だったと分かることがあります。年に数十件というのは記録に残った数で、送り状の控えから拾うと倍以上になる会社も珍しくありません。最初の一覧は半日で終わります。</p>
+<h3>顧客管理のアプリに記録していますが、それでは足りませんか</h3>
+<p>顧客管理のアプリは、お客様ごとのやりとりを時系列で残すことは得意です。一方で、見本を出した回数とそのあとの注文の割合を商品ごとに並べたり、見本の費用を帳簿と突き合わせたりするのは、アプリから出した記録を別に並べ直す必要があります。この記事の手順は、アプリの記録を出発点にして、その並べ直しを機械に任せるものです。</p>
+<h3>見本を出すかどうかの判断まで機械に任せてよいですか</h3>
+<p>機械に任せるのは、並べることと、偏りの印をつけることまでです。どのお客様に見本を出すか、どの商品の見本をやめるか、見本代をいただくかは、お客様との付き合いや会社の方針で答えが変わるため、人が決めます。税務上の扱いは、税理士などの専門家と確かめます。一覧があると、話し合いが短く、具体的になります。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>送り状の控えと受注の台帳を渡して最初の一覧が出るまでは、件数にもよりますが一時間ほどです。反応の空欄を担当者に確かめるのに数日、そのあとは見本をお渡しするたびに一行足し、月に一度、三か月前の見本のその後を出させて確かめるだけです。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>見本と試供品の行方が見えないのは、お渡しした記録と注文の記録が別々に残り、費用がいくつもの科目に散らばり、出すかどうかを決める物差しがないという構造の問題</li>
+<li>どのお客様に見本を出すか、どの商品の見本をやめるか、見本代をいただくかは人の判断。集めて、お客様ごと商品ごとにそろえて、お渡しの回数と注文と費用を並べるのは機械の仕事</li>
+<li>実務は、一年分の洗い出し、一件ごとのまとめ直しと種類づけ、お客様の向きと商品の向きで並べる、偏りに印をつけて出し方の候補を分ける、決まりをつくって月に一度確かめる、の五つ</li>
+<li>何を含めるかをこちらから指定し、反応は記録にある言葉で書かせ、見本の費用の合計を帳簿と突き合わせる</li>
+<li>成功した一件でなく全件の割合で見る。担当でなくお客様と商品で見る。注文の有無は三か月と半年で確かめる。見直すのは重なる見本から。月に一度、出し方を一つ変える</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-dormant-customer-reactivation.html"><img src="../images/blog-claude-code-dormant-customer-reactivation-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">営業・顧客対応</span><span class="seo-related-title">Claude Codeで休眠顧客の掘り起こしリストをつくる</span></a><a class="seo-related-card" href="claude-code-contract-renewal-deadline.html"><img src="../images/blog-claude-code-contract-renewal-deadline-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">営業・顧客対応</span><span class="seo-related-title">Claude Codeで契約・サブスクの更新期限を見落とさない</span></a><a class="seo-related-card" href="claude-code-survey-freetext-analysis.html"><img src="../images/blog-claude-code-survey-freetext-analysis-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">営業・顧客対応</span><span class="seo-related-title">Claude Codeでお客様アンケートの自由記述をまとめる</span></a></div>
+<p class="seo-related-more"><a href="category-sales-customer.html">「営業・顧客対応」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の送り状の控えと受注の台帳を、この記事の手順で一覧にしてみたい」「どの記録を渡せばよいか分からない」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 税込3,000円</p>
+<ul>
+<li>Claude Codeのセットアップから、最初のお客様ごと・商品ごとの見本一覧づくりまでを一緒に進めます</li>
+<li>自社の商品やお客様に合わせた見本の種類の分け方と、頼み方の言葉をその場で整理します</li>
+<li>月に一度、三か月前にお渡しした見本のその後を出す運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+</div>
+<p>これまで多くの中小企業や一人社長の方の業務自動化をお手伝いしてきた経験をもとに、見本と試供品の記録に限らず、日々の事務の中で「並べていないから見えない」「見えないから決められない」仕事を減らすお手伝いをしています。</p>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>
