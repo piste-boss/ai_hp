@@ -198,3 +198,5 @@
 | 2026-10-12 | Claude Codeで小口現金と現金払いの記録を整える！中小企業のための日別の出し入れ一覧づくりと現金で残す支払い・振込やカードへ移す支払いを分ける判断材料整理ガイド | claude-code-petty-cash-record.md |
 | 2026-10-13 | Claude Codeで健康診断の受診記録を整える！中小企業のための従業員別の受診一覧づくりと受診を急ぐ人・済んでいる人を分ける判断材料整理ガイド | claude-code-health-checkup-records.md |
 | 2026-10-14 | Claude Codeで取引先の振込先の記録を整える！中小企業のための取引先ごとの振込先一覧づくりと確かめてから払う変更・そのまま払える支払いを分ける判断材料整理ガイド | claude-code-vendor-bank-account-records.md |
+| 2026-10-15 | Claude Codeで通勤手当と通勤経路の記録を整える！中小企業のための従業員別の経路と定期代の一覧づくりと見直しが要る通勤・そのままでよい通勤を分ける判断材料整理ガイド | claude-code-commuting-allowance-records.md |
+| 2026-10-16 | Claude Codeで取引先の担当者交代の記録を整える！中小企業のための取引先ごとの窓口担当の一覧づくりと引き継ぎを確かめる交代・そのままでよい交代を分ける判断材料整理ガイド | claude-code-vendor-contact-change-records.md |

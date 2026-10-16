@@ -224,7 +224,7 @@ GA4/Clarity・canonical・OGP・Article(BlogPosting)・BreadcrumbList（4階層�
 - Bing Webmaster Tools は 2026-09-10 に石川さんが登録済み（Search Console からインポート）。同日時点で Bing の索引は0件。IndexNow で170 URL 送信済み。数日後に `site:piste-ai.com` を Bing で検索して索引数を確認する
 - `sameAs` に YouTube → チャンネルを持っていないため不要（2026-09-10 石川さん確認）
 - http→https→www の2段リダイレクトを1段に（Netlify 側の仕様）
-- ~~API トークン~~ → 2026-09-10 18:27 に `google_searchconsole_token.json` 保存済み（analytics.readonly + webmasters）。Search Console の `https://www.piste-ai.com/` は所有者権限で取得可。**GA4 プロパティ 531067300 は 403**（認可アカウントが閲覧者に入っていない。GA4 管理画面で閲覧者追加、または所有アカウントで再認可が必要）
+- ~~API トークン~~ → 2026-09-10 18:27 に `google_searchconsole_token.json` 保存済み（analytics.readonly + webmasters）。Search Console の `https://www.piste-ai.com/` は所有者権限で取得可。**GA4 プロパティ 531067300 は 403**（認可アカウントが閲覧者に入っていない。GA4 管理画面で閲覧者追加、または所有アカウントで再認可が必要）。**アカウントは2つある**: 9/25 の再認可アカウント＝ドメインプロパティ所有者で GA4 も可、10/15 の再認可アカウント＝URL プレフィックス版の所有者のみ（ドメインプロパティ・GA4 は 403）。GA4 が要る月次記録は前者で認可する。トークンは 7 日で失効（OAuth 同意画面がテスト状態のため）
 - 月次記録: `python3 tools/ai_referral_report.py`（直近28日。引数で期間指定可）→ `audit/reports/ai_referral_*.md`。GA4 の AI 参照元（chatgpt / perplexity / copilot / gemini / claude）と GSC の上位ページ・クエリ・サイトマップ状況を出す。毎月1日に実行し、手動項目（3つの AI への質問テスト、生成AI機能フィルタ、Bing の site: 件数）を追記する
 
 ---
@@ -248,5 +248,6 @@ GA4/Clarity・canonical・OGP・Article(BlogPosting)・BreadcrumbList（4階層�
 6. IndexNow で Bing に URL を通知する（キーは `audit/20260910/indexnow_key.txt`、キーファイル `site/<key>.txt` は release_build の PUBLIC_FILES に登録済み）。sitemap.xml の全 URL を `https://api.indexnow.org/indexnow` に POST（host / key / keyLocation / urlList）。202 が返れば受付済み。2026-09-10 に初回170 URL 送信済み
 
 `site/` を直接デプロイしてはいけない。2026-09-10 14:56 の直デプロイで、ブログ155記事の GA4 二重発火と canonical 不整合が発生した（同日夕方に手順どおり再デプロイして解消）。
+**2026-10-08〜10-10（JST 朝）にも再発**: `/sync-blog`（`~/.claude/commands/ai-hp-blog.md`）の Step 7 が `netlify deploy --prod --dir=.` のままだったため。10/8 にクロールされた3記事（insurance-coverage / membership-sponsorship / reimbursement）は Google が `.html` を正規 URL に取った（`20261015_aio_check.md` 3-3 章）。10/15 にスキルの Step 7 を release_build → verify_release → release/public デプロイに修正。
 
 AIO の要点・米国調査・構造化データ・残タスクは `20260910_aio_guide.html`（アーティファクト <https://claude.ai/code/artifact/f168e2ce-2df1-435e-9d07-d66956fd9308>）。

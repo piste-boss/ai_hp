@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで取引先の担当者交代の記録を整える</title>
+<meta name="description" content="取引先の担当者交代の記録を名刺・挨拶の文書・見積書や請求書の担当欄・営業の手帳・販売管理ソフトの取引先の欄から一つの一覧にそろえ、個人の携帯の番号や宛先は入れずに取引先の向きと交代の向きで並べて引き継ぎを確かめる交代とそのままでよい交代を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。">
+<meta name="keywords" content="Claude Code,取引先,担当者交代,窓口,引き継ぎ,中小企業,業務自動化,AI">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-vendor-contact-change-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで取引先の担当者交代の記録を整える">
+  <meta property="og:description" content="取引先の担当者交代の記録を名刺・挨拶の文書・見積書や請求書の担当欄・営業の手帳・販売管理ソフトの取引先の欄から一つの一覧にそろえ、個人の携帯の番号や宛先は入れずに取引先の向きと交代の向きで並べて引き継ぎを確かめる交代とそのままでよい交代を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-vendor-contact-change-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-vendor-contact-change-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-10-16T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="AI導入の基礎">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで取引先の担当者交代の記録を整える">
+  <meta name="twitter:description" content="取引先の担当者交代の記録を名刺・挨拶の文書・見積書や請求書の担当欄・営業の手帳・販売管理ソフトの取引先の欄から一つの一覧にそろえ、個人の携帯の番号や宛先は入れずに取引先の向きと交代の向きで並べて引き継ぎを確かめる交代とそのままでよい交代を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-vendor-contact-change-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-vendor-contact-change-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-vendor-contact-change-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-vendor-contact-change-records.html","headline":"Claude Codeで取引先の担当者交代の記録を整える！中小企業のための取引先ごとの窓口担当の一覧づくりと引き継ぎを確かめる交代・そのままでよい交代を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで取引先の担当者交代の記録を整える","description":"取引先の担当者交代の記録を名刺・挨拶の文書・見積書や請求書の担当欄・営業の手帳・販売管理ソフトの取引先の欄から一つの一覧にそろえ、個人の携帯の番号や宛先は入れずに取引先の向きと交代の向きで並べて引き継ぎを確かめる交代とそのままでよい交代を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-vendor-contact-change-records-og.jpg","width":1200,"height":800},"datePublished":"2026-10-16T09:00:00+09:00","dateModified":"2026-10-16T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"AI導入の基礎","keywords":["Claude Code","取引先","担当者交代","窓口","引き継ぎ","中小企業","業務自動化","AI"],"wordCount":9053,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"AI導入の基礎","item":"https://www.piste-ai.com/blog/category-ai-basics.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで取引先の担当者交代の記録を整える","item":"https://www.piste-ai.com/blog/claude-code-vendor-contact-change-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-vendor-contact-change-records.html#faq","mainEntity":[{"@type":"Question","name":"取引先は十社ほどで、全ての担当は頭に入っています","acceptedAnswer":{"@type":"Answer","text":"取引先が少なく全ての担当を覚えていても、取引先の向きで並べると、前の担当と決めた決まりごとを新しい担当と確かめていない取引先や、こちらの担当の交代を伝えた記録がない取引先が一社二社は見つかります。最初の一覧は半日で終わり、その半日で、確かめに行く順番が見えてきます。"}},{"@type":"Question","name":"携帯の番号や個人の宛先を一覧に入れずに、取り次ぎに困りませんか","acceptedAnswer":{"@type":"Answer","text":"取り次ぎは、名刺と取り次ぎ帳を見てその場で行い、一覧には担当者の氏名と役職と交代の経緯だけを書けば足ります。一覧の役目は、誰が窓口で、いつ誰から替わり、決まりごとが引き継がれたかを並べることです。番号や宛先は名刺と取り次ぎ帳の側に残し、一覧は見比べるための台帳として使います。"}},{"@type":"Question","name":"販売管理ソフトに担当者の欄があるので、それで十分ではないですか","acceptedAnswer":{"@type":"Answer","text":"販売管理ソフトの担当者の欄は、今の担当の名前を一人分だけ持つことは得意です。一方で、前の担当が誰で、いつ替わり、どの形で知らされ、決まりごとが引き継がれたかは、欄を上書きした時点で消えます。この記事の手順は、販売管理ソフトを置き換えるものではなく、交代の経緯と決まりごとの引き継ぎを並べた一覧を会社の側に持つことで、何をいつ確かめに行くかを会社が決められるようにするものです。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"名刺のファイルと挨拶の文書と請求書の担当欄を取り込んで最初の一覧が出るまでは、取引先の数にもよりますが一時間ほどです。根拠の分からない交代を先方に確かめるのに二週間から一か月ほど、そのあとは交代を知るたびに一行足し、四半期に一度、引き継ぎを確かめていない交代と決まりごとが残っている取引先とこちらの交代を伝えていない取引先を出させて確かめるだけです。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" width="240" height="240" loading="eager" fetchpriority="high"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで取引先の担当者交代の記録を整える！中小企業のための取引先ごとの窓口担当の一覧づくりと引き継ぎを確かめる交代・そのままでよい交代を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-ai-basics.html">AI導入の基礎</a></nav>
+<p class="seo-postmeta"><time datetime="2026-10-16">公開日：2026年10月16日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+<img src="../images/blog-claude-code-vendor-contact-change-records.webp" alt="Claude Codeで取引先の担当者交代の記録を整える！中小企業のための取引先ごとの窓口担当の一覧づくりと引き継ぎを確かめる交代・そのままでよい交代を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" width="1200" height="800" loading="lazy">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>取引先の窓口担当が替わった事実が名刺・挨拶の文書・見積書や請求書の担当欄・営業の手帳・販売管理ソフトの取引先の欄に分かれて残り、誰から誰にいつ引き継がれたか分からない中小企業の経営者・営業事務担当</li><li><strong>できるようになること：</strong>散らばった取引先の担当者交代の記録を取引先ごとの一覧にそろえ、個人の携帯の番号や宛先は入れずに取引先の向きと交代の向きで並べて、引き継ぎを確かめる交代とそのままでよい交代を分けて次のやり取りの前に確かめる運用に乗せられる</li><li><strong>必要なもの：</strong>Claude Code と、取引先ごとの名刺の束の写真、挨拶の文書の写し、見積書・請求書の担当欄の控え、営業の手帳や付箋の写真、販売管理ソフトの取引先の欄の書き出し、担当交代をどう受け止めるかの社内の決まりと確認の窓口</li></ul></div>
+<!-- /seo:points -->
+<p class="meta">2026年10月16日 ・ 読了目安 約9分</p>
+<p>「仕入先の担当が替わったと聞いたのは半年前だが、今の担当の名前を社内で言えるのが社長だけになっている」「以前の担当と口頭で決めた値引きの約束が、新しい担当に伝わっているかどうか誰も確かめていない」「請求書の宛名の担当欄がいつの間にか別の名前になっていて、挨拶の文書を受け取った覚えがない」。中小企業では、取引先の担当者が替わった記録が、名刺のファイル、先方から届いた挨拶の文書、見積書や請求書の担当欄、営業の担当の手帳、販売管理ソフトの取引先の欄、社長の記憶に分かれて残ります。どの取引先の窓口が、誰から誰に、いつ、どの形で替わり、それまでの決まりごとが新しい担当に引き継がれたかを一枚に並べて見たことがある会社は、ほとんどありません。</p>
+<p>その結果、何が起きるか。前の担当と決めた納期の融通が、新しい担当には通じず、納品のたびに同じ説明を繰り返す。先方の担当が替わったことに気づかず、辞めた人の名前で見積書を送り続けて恥をかく。反対に、こちらの担当が替わったことを先方に伝えておらず、先方は前の担当の携帯にかけ続けて、話が一週間止まる。<strong>取引先の担当者交代の本当の問題は、営業の担当の記憶力や先方の几帳面さではなく、取引先ごとに窓口の担当と替わった日と知らされた形と引き継がれた決まりごとを並べたことがないため、引き継ぎを確かめる交代と、そのままでよい交代を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、名刺のファイル、挨拶の文書、見積書や請求書の担当欄、営業の手帳、販売管理ソフトの取引先の欄に散らばった取引先の担当者交代の記録を一つの一覧にそろえ、取引先の向きと交代の向きで並べ、引き継ぎを確かめる交代とそのままでよい交代を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>一覧に入れるのは取引先名と部署と担当者の氏名と役職と窓口になった日と前の担当者と替わったことを知らされた日と知らされた形と引き継ぎを確かめた日と引き継がれた決まりごとまでで、担当者個人の携帯の番号や個人の宛先は一覧に入れず、名刺と取り次ぎ帳の側に残す</strong>ということです。どの取引先に改めて挨拶に行くか、どの決まりごとを新しい担当と確かめ直すか、取引の条件そのものを見直すかは人の判断です。契約書の当事者や通知の義務にかかわることは、顧問の弁護士や税理士などの専門家と確かめます。機械に任せるのは、<strong>散らばった記録を集めて、取引先ごとにそろえて、窓口の担当と替わった経緯と引き継がれた決まりごとを並べる作業</strong>です。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">取引先の担当者交代の記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">頼み方3原則</a></li><li><a href="#s5">つまずきやすい5つの型</a></li><li><a href="#s6">業種別の効きどころ</a></li><li><a href="#s7">よくあるご質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">取引先の担当者交代の記録が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 12px; overflow: hidden;">
+<img src="../images/blog-claude-code-vendor-contact-change-records-01.webp" alt="取引先の担当者交代の記録が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" width="1200" height="800" loading="lazy">
+</div>
+<p>見えないのは、営業の担当の記憶力や先方の礼儀の問題ではありません。見えない構造が、仕事の側にあります。</p>
+<h3>1. 交代の知らせが、受け取った人の手元で止まる</h3>
+<p>先方の担当が替わると、挨拶の文書が届いたり、訪問の際に新しい担当を紹介されたり、請求書の担当欄が黙って変わったりします。<strong>その知らせは、受け取った人の手元で役目を終えたように見え、名刺はその人の名刺入れに、挨拶の文書はその人の受け取りの箱に、口頭の紹介はその人の記憶に残ります</strong>。社内の誰かが半年後に「今の担当は誰か」と聞いたとき、受け取った本人しか答えられず、本人が外出していれば誰も答えられません。替わった事実は会社に届いていますが、会社の記録には届いていないのです。</p>
+<h3>2. 決まりごとが、人と人の間にだけ残っている</h3>
+<p>納期を少し待ってもらう融通、まとめて注文したときの値引き、月末の締めを翌月に回す取り決め、納品の置き場所の指定といった決まりごとは、前の担当とこちらの担当の間で、口頭や短いやり取りの中で決まっていることが多くあります。<strong>契約書や注文書に書かれていない決まりごとは、前の担当が去ったときに、先方の社内では引き継がれていないことがあります</strong>。こちらは「いつも通り」のつもりで頼み、新しい担当は「そんな話は聞いていない」と戸惑い、どちらにも悪意はないのに話がこじれます。決まりごとが人に紐づいたまま、取引先に紐づいていないことが原因です。</p>
+<h3>3. こちらの側の交代も、先方に伝わっていない</h3>
+<p>見えないのは先方の交代だけではありません。こちらの営業の担当が替わったとき、全ての取引先に伝えたか、伝えた日と伝えた形を残したかは、たいてい記録されていません。<strong>先方は前の担当の携帯にかけ、前の担当の宛先に見積の依頼を送り、返事がないまま別の仕入先に流れることがあります</strong>。取引先の数が二十を超えると、誰に伝えて誰に伝えていないかを頭で追うのは無理で、伝え忘れた一社が、半年後に失った注文として見つかります。</p>
+<blockquote>取引先の担当者交代の記録が見えないのは、交代の知らせが受け取った人の手元で止まり、決まりごとが人と人の間にだけ残り、こちらの側の交代も先方に伝わっていないからです。この三つは、いずれも機械に任せて軽くできる種類の問題です。</blockquote>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<p>大前提として、<strong>どの取引先に改めて挨拶に行くか、どの決まりごとを新しい担当と確かめ直すか、取引の条件そのものを見直すか、こちらの担当の交代を誰にどの順で伝えるかは会社の営みの判断</strong>であり、人が決めることです。契約書の当事者の表記や通知の義務、取引の条件を変えるときの手続きは、顧問の弁護士や税理士などの専門家と確かめます。機械に任せるのは、散らばった記録を集めて取引先ごとにそろえ、窓口の担当と替わった日と知らされた形と引き継がれた決まりごとを横に並べ、比べられる形にするところまでです。<strong>担当者個人の携帯の番号や個人の宛先は一覧に入れず、名刺と取り次ぎ帳の側に残します</strong>。</p>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>機械</td><td>名刺のファイル・挨拶の文書・見積書や請求書の担当欄・営業の手帳・販売管理ソフトの取引先の欄から、取引先名・部署・担当者の氏名・役職・窓口になった日・前の担当者・知らされた日と形を拾い出す</td></tr><tr><td>取引先ごとのまとめ直し</td><td>機械</td><td>同じ取引先の記録を、会社名と部署を手がかりに一つの取引先の下にまとめ、担当者を古い順に並べる</td></tr><tr><td>一覧化</td><td>機械</td><td>取引先名・部署・今の担当者・役職・窓口になった日・前の担当者・知らされた日・知らされた形・引き継ぎを確かめた日・引き継がれた決まりごと・こちらの担当・こちらの交代を伝えた日を一行にそろえる</td></tr><tr><td>種類づけ</td><td>機械</td><td>挨拶の文書で知らされた交代・訪問や訪問先で紹介された交代・請求書や見積書の担当欄の変化で気づいた交代・知らされた記録が見つからない交代・こちらの側の交代に分ける</td></tr><tr><td>名簿との突き合わせ</td><td>機械</td><td>一覧の今の担当者と、販売管理ソフトの取引先の欄の担当者と、直近の請求書の担当欄を突き合わせ、名前が合わない行に印をつける</td></tr><tr><td>交代の経緯の並べ直し</td><td>機械</td><td>取引先ごとに、担当が替わった日と知らされた形と引き継ぎを確かめた日と確かめた決まりごとを古い順に並べる</td></tr><tr><td>取引先ごとの集計</td><td>機械</td><td>取引先ごとに、過去三年の交代の回数と、直近の交代からの日数と、取引の金額の目安を並べ、交代が多い取引先と大きな取引先を見える形にする</td></tr><tr><td>気になる点の検出</td><td>機械</td><td>知らされた記録がない交代・引き継ぎを確かめていない交代・決まりごとが前の担当との間にだけ残っている取引先・請求書の担当欄と一覧が合わない取引先・こちらの交代を伝えていない取引先に印をつける</td></tr><tr><td>挨拶に行くか・決まりごとを確かめ直すか・条件を見直すかの判断</td><td>人</td><td>どの取引先に挨拶に行き、どの決まりごとを新しい担当と確かめ、取引の条件を見直すかを決める</td></tr></tbody></table>
+<p>境界線は「並べる」と「決める」の間にあります。機械が出すのは、取引先ごとの担当と交代の経緯と決まりごとの並びと、気になる点の印までです。その先の、この取引先は金額が大きく決まりごとも多いので新しい担当に一度会って確かめる、この取引先は交代の知らせが文書で届き決まりごともないのでそのままでよい、という線は人が引きます。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 12px; overflow: hidden;">
+<img src="../images/blog-claude-code-vendor-contact-change-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" width="1200" height="800" loading="lazy">
+</div>
+<h3>ステップ1：取引先の担当の記録を全部洗い出す</h3>
+<p>今取引のある取引先の名刺のファイルを集め、直近二年分の挨拶の文書をそろえ、見積書や請求書の担当欄を写し、営業の担当の手帳の取引先の記述を書き出し、販売管理ソフトの取引先の欄を出し、Claude Codeに「取引先ごとに、部署と今の担当者と役職と窓口になった日と前の担当者と知らされた日と知らされた形を一覧にしてほしい」と頼みます。<strong>担当者個人の携帯の番号や個人の宛先は渡さず、氏名と役職と部署から先だけを渡すようにします</strong>。窓口になった日や知らされた形の分からない担当は、<strong>その欄を空欄のまま残させます</strong>。その空欄が、先方に確かめ直す必要のある取引先を教えてくれます。</p>
+<h3>ステップ2：取引先ごとにまとめ、種類と根拠をつける</h3>
+<p>同じ取引先の記録が、名刺では三年前の担当、請求書では今の担当、手帳では間にいた担当の名前で残っています。<strong>会社名と部署を手がかりに三つを結びつけ、一つの取引先の担当の記録を一つの並びにまとめます</strong>。あわせて、挨拶の文書で知らされた交代・訪問先で紹介された交代・請求書の担当欄の変化で気づいた交代・知らされた記録が見つからない交代・こちらの側の交代のように種類をつけ、根拠になる名刺や文書の名前と受け取った日を書き添えます。根拠は名刺と文書にある言葉から拾わせ、分からないものは空欄にさせます。</p>
+<h3>ステップ3：取引先の向きと、交代の向きで並べる</h3>
+<p>一覧ができたら、二つの向きで並べます。<strong>取引先の向きでは、一社ずつ今の担当と過去の担当と知らされた形と引き継ぎを確かめた日と決まりごとの有無を並べ、根拠のない交代、引き継ぎを確かめていない交代、決まりごとが前の担当との間にだけ残っている取引先を分けます</strong>。交代の向きでは、担当が替わった出来事を日付の順に並べ、知らされた形と確かめた日を横に置き、どの時期にどの取引先で交代が重なったか、こちらの側の交代をどこまで伝えたかを見ます。取引先の向きで見えるのが確かめに行く順番、交代の向きで見えるのが会社の決まりを直す順番です。</p>
+<h3>ステップ4：気になる点に印をつけ、動き方の候補を分ける</h3>
+<p>知らされた記録がない交代、引き継ぎを確かめていない交代、決まりごとが前の担当との間にだけ残っている取引先、請求書の担当欄と一覧の名前が合わない取引先、こちらの交代を伝えていない取引先、直近の交代から一年以上たっても担当と一度も会っていない取引先に印をつけさせます。<strong>印がついたものは、その取引先の取引の金額の目安と並べ、どんな動き方が合うかを見ます</strong>。決まりごとが残っている取引先は新しい担当に会って確かめる候補、知らされた記録がない取引先は先方に今の窓口を尋ねる候補、名前が合わない取引先は販売管理ソフトと一覧のどちらが正しいかを確かめる候補、こちらの交代を伝えていない取引先は挨拶の文書を送る候補として、理由を書き添えます。</p>
+<h3>ステップ5：決まりをつくり、四半期に一度確かめる</h3>
+<p>ステップ1から4は最初に一度行えば終わりです。その後は、挨拶の文書が届いたり、訪問先で新しい担当を紹介されたりするたびに、その一回を一行ずつ足していきます。<strong>決まりは三つで十分です</strong>。先方の交代を知ったその日に、知らされた形と根拠の文書の名前を一覧に一行足すこと、新しい担当と最初に会ったときに前の担当との決まりごとを確かめて確かめた日を書くこと、こちらの担当が替わったら全ての取引先に伝えた日を一覧に書くこと。四半期に一度、Claude Codeに「引き継ぎを確かめていない交代と、決まりごとが前の担当との間にだけ残っている取引先と、こちらの交代を伝えていない取引先を出してほしい」と頼めば、一覧は自然に育っていきます。</p>
+<h2 id="s4">頼み方3原則</h2>
+<h3>原則1：一覧に入れる項目を、こちらから指定する</h3>
+<p>「取引先の担当の一覧をつくって」だけでは、機械は名刺にある携帯の番号や個人の宛先まで拾って一覧に入れてしまうことがあります。取引先名・部署・担当者の氏名・役職・窓口になった日・前の担当者・知らされた日と形・引き継ぎを確かめた日・引き継がれた決まりごと・こちらの担当だけにするのか、取引の金額の目安も入れるのかを、最初に言葉で伝えます。<strong>担当者個人の携帯の番号や個人の宛先を一覧に入れないことは、必ず最初に伝えます</strong>。何を入れて何を入れないかを決めるのは人の仕事です。</p>
+<h3>原則2：氏名と日付は、名刺と文書にある言葉で書かせ、推測させない</h3>
+<p>担当者の氏名と役職は、名刺と挨拶の文書に書かれたとおりに出させます。機械は請求書の担当欄の名前から「この人が今の窓口のはず」と推測して、役職や部署を補って書きがちですが、役職が一つ違えば、誰に確かめるべきかの手がかりが消えます。<strong>窓口になった日も、文書の日付と名刺を受け取った日だけで書かせ、前後の記録から推し量って埋めさせません</strong>。推測で埋めると、確かめるべき交代が確かめ済みの交代に見えてしまい、一覧を信じて前の担当の名前で書類を送ったときにいちばん困ります。空欄の数と場所そのものが、先方に確かめる項目の一覧になります。</p>
+<h3>原則3：一覧の担当者を、販売管理ソフトの取引先の欄と直近の請求書の担当欄と突き合わせる</h3>
+<p>一覧に載った今の担当者を販売管理ソフトの取引先の欄の担当者と突き合わせ、一覧の担当者を直近三か月の請求書と見積書の担当欄と突き合わせさせます。<strong>販売管理ソフトにあるのに一覧にない担当は、名刺も文書も残っていません。請求書の担当欄が一覧と違う取引先は、どこかで担当が替わったのに一覧の側に書かれていません</strong>。差の出どころを探すことが、知らされた記録のない交代と、確かめずに前の担当のつもりで続けている取引を見つける近道になります。取引先ごとの担当と交代の経緯と決まりごとの並びは、契約書の表記や取引の条件の見直しを弁護士や税理士などの専門家と話すときの材料にもなります。</p>
+<h2 id="s5">つまずきやすい5つの型</h2>
+<h3>型1：携帯の番号や個人の宛先まで一覧に入れてしまう</h3>
+<p>一覧をつくろうとして、名刺にある携帯の番号や個人の宛先まで一つの表に入れたくなります。けれども、取引先の担当者全員の個人の番号が並んだ一覧は、持ち出されたときの重さが他の一覧とは違います。<strong>一覧に入れるのは氏名と役職と部署と交代の経緯までにし、番号や宛先は名刺と取り次ぎ帳の側に残します</strong>。どこまでを誰が見てよいかは、専門家と確かめます。</p>
+<h3>型2：全ての取引先の名刺をそろえてから始めようとする</h3>
+<p>記録を整えようとして、全員の名刺入れを集めて全ての取引先の名刺をそろえてから始めようとすると、出てこない一枚のせいで何週間も止まります。<strong>名刺がなくても、販売管理ソフトの取引先の欄と直近の請求書の担当欄から一行は書けます</strong>。まずは分かる取引先を全部一覧に載せ、根拠のない行には印をつけたまま進めます。</p>
+<h3>型3：請求書の担当欄を、そのまま今の窓口だと信じる</h3>
+<p>一覧ができると、請求書の担当欄に書かれた名前を見るだけで安心したくなります。けれども、請求書の担当欄は先方の経理の担当のことがあり、こちらの注文を受けている窓口とは別の人のことがあります。<strong>請求書の担当欄は四半期に一度一覧と見比べ、違っていれば名前だけで決めず、先方に今の窓口を確かめてから直します</strong>。見比べる一覧があることが、確かめる習慣の土台になります。</p>
+<h3>型4：全ての交代に挨拶に行って、手が回らなくなる</h3>
+<p>反対に、担当が替わるたびに全ての取引先へ訪問していると、営業の担当の時間がなくなり、肝心の取引先への訪問が遅れます。<strong>交代の種類と、その取引先の取引の金額の目安と、決まりごとの有無を一覧に置き、どこまでを会って確かめ、どこからを文書で済ませるかの線を人が引きます</strong>。線を引く材料があれば、こちらの担当が替わっても同じ線で判断できます。</p>
+<h3>型5：一覧をつくって、決まりを一つも変えない</h3>
+<p>一覧を眺めて「けっこう確かめていなかったな」と納得して終わると、次の交代でも同じ迷い方になります。四半期に一度、印のついた取引先を一つ選び、新しい担当に会って決まりごとを確かめる、先方に今の窓口を尋ねる、こちらの交代を伝える文書を送るなど、一つ動いて、動いたことと結果を一覧に書き足します。書き足した結果が、次の見直しの根拠になります。</p>
+<h2 id="s6">業種別の効きどころ</h2>
+<table><thead><tr><th>業種</th><th>効きどころ</th></tr></thead><tbody><tr><td>建設・工務店</td><td>元請の現場担当が工事ごとに替わり、材料屋の担当も人の動きが多いため、交代の向きで並べ、口頭で決めた納期の融通が新しい担当に伝わっていない取引先を先に見つける</td></tr><tr><td>製造・加工</td><td>仕入先と得意先の購買の担当が数年ごとに替わり、単価と納品の決まりごとが人に紐づきやすいため、決まりごとの有無を取引先の向きで並べ、確かめに行く順番を決める</td></tr><tr><td>卸・商社</td><td>取引先の数が多く、こちらの営業の担当も入れ替わるため、こちらの交代を伝えた日を一覧で管理し、伝え忘れた取引先をなくす</td></tr><tr><td>飲食・小売</td><td>食材や商品の仕入先の営業の担当が頻繁に替わり、まとめ買いの値引きの約束が消えやすいため、知らされた形と確かめた日を並べ、約束を確かめ直す取引先を見つける</td></tr><tr><td>事務・士業・サービス</td><td>顧問先や取引先の経理の窓口が替わると書類の流れが変わるため、請求書の担当欄と一覧の突き合わせで、書類の送り先が古いままの取引先を見つける</td></tr></tbody></table>
+<p>どの業種でも共通するのは、<strong>名刺や挨拶の文書や請求書の担当欄や手帳や販売管理ソフトに散らばっていた担当者交代の記録を、取引先の向きと交代の向きという二つの物差しで並べ直すこと</strong>です。並べ直すと、引き継ぎを確かめる交代と、そのままでよい交代と、人が挨拶や条件の見直しを決める交代が分かれて見えてきます。</p>
+<h2 id="s7">よくあるご質問</h2>
+<h3>取引先は十社ほどで、全ての担当は頭に入っています</h3>
+<p>取引先が少なく全ての担当を覚えていても、取引先の向きで並べると、前の担当と決めた決まりごとを新しい担当と確かめていない取引先や、こちらの担当の交代を伝えた記録がない取引先が一社二社は見つかります。最初の一覧は半日で終わり、その半日で、確かめに行く順番が見えてきます。</p>
+<h3>携帯の番号や個人の宛先を一覧に入れずに、取り次ぎに困りませんか</h3>
+<p>取り次ぎは、名刺と取り次ぎ帳を見てその場で行い、一覧には担当者の氏名と役職と交代の経緯だけを書けば足ります。一覧の役目は、誰が窓口で、いつ誰から替わり、決まりごとが引き継がれたかを並べることです。番号や宛先は名刺と取り次ぎ帳の側に残し、一覧は見比べるための台帳として使います。</p>
+<h3>販売管理ソフトに担当者の欄があるので、それで十分ではないですか</h3>
+<p>販売管理ソフトの担当者の欄は、今の担当の名前を一人分だけ持つことは得意です。一方で、前の担当が誰で、いつ替わり、どの形で知らされ、決まりごとが引き継がれたかは、欄を上書きした時点で消えます。この記事の手順は、販売管理ソフトを置き換えるものではなく、交代の経緯と決まりごとの引き継ぎを並べた一覧を会社の側に持つことで、何をいつ確かめに行くかを会社が決められるようにするものです。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>名刺のファイルと挨拶の文書と請求書の担当欄を取り込んで最初の一覧が出るまでは、取引先の数にもよりますが一時間ほどです。根拠の分からない交代を先方に確かめるのに二週間から一か月ほど、そのあとは交代を知るたびに一行足し、四半期に一度、引き継ぎを確かめていない交代と決まりごとが残っている取引先とこちらの交代を伝えていない取引先を出させて確かめるだけです。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>取引先の担当者交代の記録が見えないのは、交代の知らせが受け取った人の手元で止まり、決まりごとが人と人の間にだけ残り、こちらの側の交代も先方に伝わっていないという構造の問題</li>
+<li>どの取引先に挨拶に行くか、どの決まりごとを確かめ直すか、条件を見直すかは人の判断。集めて、取引先ごとにそろえて、担当と交代の経緯と決まりごとを並べるのは機械の仕事。携帯の番号や個人の宛先は一覧に入れない</li>
+<li>実務は、取引先の担当の記録の洗い出し、取引先ごとのまとめ直しと種類と根拠づけ、取引先の向きと交代の向きで並べる、気になる点に印をつけて動き方の候補を分ける、決まりをつくって四半期に一度確かめる、の五つ</li>
+<li>一覧に入れる項目をこちらから指定し、氏名と日付は名刺と文書にある言葉で書かせ、一覧の担当者を販売管理ソフトと請求書の担当欄と突き合わせる</li>
+<li>番号と宛先は分けて残す。名刺がなくても一行は書く。請求書の担当欄は四半期に一度一覧と見比べる。確かめる線は人が引く。四半期に一度、一つ動く</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-uniform-records.html"><img src="../images/blog-claude-code-uniform-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで制服・作業着の支給記録を整える</span></a><a class="seo-related-card" href="claude-code-seal-stamping-records.html"><img src="../images/blog-claude-code-seal-stamping-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで社印と代表印の押印記録を整える</span></a><a class="seo-related-card" href="claude-code-health-checkup-records.html"><img src="../images/blog-claude-code-health-checkup-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで健康診断の受診記録を整える</span></a></div>
+<p class="seo-related-more"><a href="category-ai-basics.html">「AI導入の基礎」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の名刺のファイルと販売管理ソフトの取引先の欄を、この記事の手順で一覧にしてみたい」「どの記録を渡してよくて、どの記録を渡してはいけないか分からない」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 税込3,000円</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の取引先ごと・交代ごとの一覧づくりまでを一緒に進めます</li>
+<li>自社の取引先の数や交代の多さに合わせた分け方と、携帯の番号や個人の宛先を一覧に入れないための頼み方の言葉をその場で整理します</li>
+<li>四半期に一度、引き継ぎを確かめていない交代と決まりごとが残っている取引先を確かめる運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+</div>
+<p>これまで多くの中小企業や一人社長の方の業務自動化をお手伝いしてきた経験をもとに、取引先の担当者交代の記録に限らず、日々の事務の中で「並べていないから見えない」「見えないから決められない」仕事を減らすお手伝いをしています。</p>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

@@ -1,0 +1,277 @@
+[
+  {
+    "metricName": "DeadClickCount",
+    "information": [
+      {
+        "sessionsCount": 17,
+        "sessionsWithMetricPercentage": 23.53,
+        "sessionsWithoutMetricPercentage": 76.47,
+        "pagesViews": 4,
+        "subTotal": 9
+      }
+    ]
+  },
+  {
+    "metricName": "ExcessiveScroll",
+    "information": [
+      {
+        "sessionsCount": 17,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "RageClickCount",
+    "information": [
+      {
+        "sessionsCount": 17,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "QuickbackClick",
+    "information": [
+      {
+        "sessionsCount": 17,
+        "sessionsWithMetricPercentage": 17.65,
+        "sessionsWithoutMetricPercentage": 82.35,
+        "pagesViews": 8,
+        "subTotal": 8
+      }
+    ]
+  },
+  {
+    "metricName": "ScriptErrorCount",
+    "information": [
+      {
+        "sessionsCount": 17,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ErrorClickCount",
+    "information": [
+      {
+        "sessionsCount": 17,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ScrollDepth",
+    "information": [
+      {
+        "averageScrollDepth": 66.94
+      }
+    ]
+  },
+  {
+    "metricName": "Traffic",
+    "information": [
+      {
+        "totalSessionCount": 17,
+        "totalBotSessionCount": 2,
+        "distinctUserCount": 13,
+        "pagesPerSessionPercentage": 1.9411764705882353
+      }
+    ]
+  },
+  {
+    "metricName": "EngagementTime",
+    "information": [
+      {
+        "totalTime": 408,
+        "activeTime": 166
+      }
+    ]
+  },
+  {
+    "metricName": "Browser",
+    "information": [
+      {
+        "name": "Chrome",
+        "sessionsCount": 8
+      },
+      {
+        "name": "Edge",
+        "sessionsCount": 5
+      },
+      {
+        "name": "ChromeMobile",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Safari",
+        "sessionsCount": 1
+      },
+      {
+        "name": "GoogleApp",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "Device",
+    "information": [
+      {
+        "name": "PC",
+        "sessionsCount": 14
+      },
+      {
+        "name": "Mobile",
+        "sessionsCount": 3
+      }
+    ]
+  },
+  {
+    "metricName": "OS",
+    "information": [
+      {
+        "name": "Windows",
+        "sessionsCount": 8
+      },
+      {
+        "name": "MacOSX",
+        "sessionsCount": 6
+      },
+      {
+        "name": "IOS",
+        "sessionsCount": 3
+      }
+    ]
+  },
+  {
+    "metricName": "Country",
+    "information": [
+      {
+        "name": "Japan",
+        "sessionsCount": 17
+      }
+    ]
+  },
+  {
+    "metricName": "PageTitle",
+    "information": [
+      {
+        "name": "Claude Code × Instagram連携で投稿・コメント・分析をAI自動化",
+        "sessionsCount": 5
+      },
+      {
+        "name": "マネーフォワード×MCP連携でClaude Codeが会計業務を自動化",
+        "sessionsCount": 4
+      },
+      {
+        "name": "AI導入コンサルティング | Piste AI EVANGELISTS",
+        "sessionsCount": 3
+      },
+      {
+        "name": "Claude Code × Make連携で複数ステップの業務自動化を設計",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × YouTube連携で動画運用をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × kintone連携で業務アプリをAI自動運用",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × サイボウズ Office連携で申請・掲示板を自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × マネーフォワード クラウド連携で請求・経費をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × 弥生会計連携で記帳・仕訳・月次決算をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Codeで取引先の振込先の記録を整える",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "ReferrerUrl",
+    "information": [
+      {
+        "name": "www.google.com",
+        "sessionsCount": 8
+      },
+      {
+        "name": "www.bing.com",
+        "sessionsCount": 5
+      },
+      {
+        "name": "gemini.google.com",
+        "sessionsCount": 4
+      },
+      {
+        "name": "www.piste-ai.com",
+        "sessionsCount": 3
+      }
+    ]
+  },
+  {
+    "metricName": "PopularPages",
+    "information": [
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-instagram-integration",
+        "visitsCount": 5
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/moneyforward-mcp-accounting",
+        "visitsCount": 4
+      },
+      {
+        "url": "https://www.piste-ai.com/",
+        "visitsCount": 3
+      },
+      {
+        "url": "https://www.piste-ai.com/about",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/aichi",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-confidential-data-rules",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-cybozu-office-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-kintone-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-make-integration",
+        "visitsCount": 1
+      }
+    ]
+  }
+]

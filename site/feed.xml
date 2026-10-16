@@ -6,7 +6,25 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Wed, 14 Oct 2026 07:47:02 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 16 Oct 2026 07:16:57 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで取引先の担当者交代の記録を整える！中小企業のための取引先ごとの窓口担当の一覧づくりと引き継ぎを確かめる交代・そのままでよい交代を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-vendor-contact-change-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-vendor-contact-change-records.html</guid>
+    <pubDate>Fri, 16 Oct 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>取引先の担当者交代の記録を名刺・挨拶の文書・見積書や請求書の担当欄・営業の手帳・販売管理ソフトの取引先の欄から一つの一覧にそろえ、個人の携帯の番号や宛先は入れずに取引先の向きと交代の向きで並べて引き継ぎを確かめる交代とそのままでよい交代を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-vendor-contact-change-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで通勤手当と通勤経路の記録を整える！中小企業のための従業員別の経路と定期代の一覧づくりと見直しが要る通勤・そのままでよい通勤を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-commuting-allowance-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-commuting-allowance-records.html</guid>
+    <pubDate>Thu, 15 Oct 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>通勤手当と通勤経路の記録を通勤の届け・給与ソフトの手当の欄・給与明細の控え・総務の手帳から一つの一覧にそろえ、自宅の住所は入れずに従業員の向きと変更の向きで並べて見直しが要る通勤とそのままでよい通勤を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-commuting-allowance-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで取引先の振込先の記録を整える！中小企業のための取引先ごとの振込先一覧づくりと確かめてから払う変更・そのまま払える支払いを分ける判断材料整理ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-vendor-bank-account-records.html</link>
@@ -258,24 +276,6 @@
     <category>営業・顧客対応</category>
     <description>Claude Codeで受付票・予約の記録・見積もりの控え・名刺に散らばった「お客様がどこから来たか」の記録を入口ごとにそろえ、受注と売上を横に置き、入口ごとの相談数・受注率・その後の売上を数えて効いている入口と効いていない入口を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-customer-acquisition-channels-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで貸出・持ち出しの記録を整える！中小企業のための貸出一覧づくりと足りない物・余っている物を見つける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-lending-checkout-records.html</guid>
-    <pubDate>Wed, 16 Sep 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで持ち出し簿・ホワイトボードの写真・運行記録・購入履歴に散らばった貸出の記録を物ごとにそろえ、管理番号をつけ、今どこにあるかを出し、一年の持ち出し回数と重なりを数えて足りない物と余っている物を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-lending-checkout-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで販促・キャンペーンの結果を整える！中小企業のための実施一覧づくりと次に打つ手の判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-promotion-campaign-results.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-promotion-campaign-results.html</guid>
-    <pubDate>Tue, 15 Sep 2026 09:00:00 +0900</pubDate>
-    <category>営業・顧客対応</category>
-    <description>Claude Codeで帳簿・レジ記録・売上集計・実施メモに散らばった販促の記録を施策ごとにそろえ、種類を分け、前年同期・直前期間を横に並べて費用と値引きを差し引いた利益を出し、翌月の反動まで見て続ける施策を決める運用まで5ステップを中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-promotion-campaign-results-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
