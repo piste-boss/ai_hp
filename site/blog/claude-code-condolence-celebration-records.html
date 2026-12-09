@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで慶弔の記録を整える</title>
+<meta name="description" content="総務のノート・社長の手帳・経費の伝票・礼状の控えに散らばった慶弔の記録を相手ごとの一覧にそろえ、いただいた分とお渡しした分を突き合わせてお返しの抜けと社内の決まりとの食い違いに印をつけ、前例どおりでよい対応と確かめてから決める対応を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。">
+<meta name="keywords" content="Claude Code,慶弔,お祝い,お悔やみ,慶弔見舞金,総務,中小企業,業務自動化">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-condolence-celebration-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで慶弔の記録を整える">
+  <meta property="og:description" content="総務のノート・社長の手帳・経費の伝票・礼状の控えに散らばった慶弔の記録を相手ごとの一覧にそろえ、いただいた分とお渡しした分を突き合わせてお返しの抜けと社内の決まりとの食い違いに印をつけ、前例どおりでよい対応と確かめてから決める対応を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-condolence-celebration-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-condolence-celebration-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-10-25T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="業務記録・現場改善">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで慶弔の記録を整える">
+  <meta name="twitter:description" content="総務のノート・社長の手帳・経費の伝票・礼状の控えに散らばった慶弔の記録を相手ごとの一覧にそろえ、いただいた分とお渡しした分を突き合わせてお返しの抜けと社内の決まりとの食い違いに印をつけ、前例どおりでよい対応と確かめてから決める対応を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-condolence-celebration-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-condolence-celebration-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-condolence-celebration-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-condolence-celebration-records.html","headline":"Claude Codeで慶弔の記録を整える！中小企業のための相手ごとのいただいた分とお渡しした分の一覧づくりと前例どおりでよい対応・確かめてから決める対応を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで慶弔の記録を整える","description":"総務のノート・社長の手帳・経費の伝票・礼状の控えに散らばった慶弔の記録を相手ごとの一覧にそろえ、いただいた分とお渡しした分を突き合わせてお返しの抜けと社内の決まりとの食い違いに印をつけ、前例どおりでよい対応と確かめてから決める対応を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-condolence-celebration-records-og.jpg","width":1200,"height":800},"datePublished":"2026-10-25T09:00:00+09:00","dateModified":"2026-10-25T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","慶弔","お祝い","お悔やみ","慶弔見舞金","総務","中小企業","業務自動化"],"wordCount":7211,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで慶弔の記録を整える","item":"https://www.piste-ai.com/blog/claude-code-condolence-celebration-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-condolence-celebration-records.html#faq","mainEntity":[{"@type":"Question","name":"いくら包むのが適切か、Claude Code に相談してよいですか","acceptedAnswer":{"@type":"Answer","text":"一般的な考え方を聞くことはできますが、そのまま額にしてはいけません。地域や業界、相手との関係で変わります。この記事の手順で、自社の前例と社内の決まりを並べた一覧をつくり、それを見て人が決めるのが、いちばん確かです。"}},{"@type":"Question","name":"香典帳や礼状の控えを、Claude Code に渡してよいですか","acceptedAnswer":{"@type":"Answer","text":"相手の名前と出来事と金額を一覧に写すためなら、使って構いません。ただし、ご家族の病状や事情が書かれているメモは、一覧に必要な項目だけを書き写し、それ以外は渡さないようにします。会社としてどこまで記録に残すかを、渡す前に決めておきます。"}},{"@type":"Question","name":"従業員向けの決まりが古いままです。先に決まりを直すべきですか","acceptedAnswer":{"@type":"Answer","text":"先に一覧をつくることをおすすめします。実際にどんな出来事に、いくら渡してきたかが並ぶと、決まりのどこが実態と合っていないかが具体的に見えます。決まりの直し方は、そのあとで社会保険労務士などの専門家と確かめながら決めます。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"過去三年分で五十件ほどの出来事があり、ノートと伝票がそろっていれば、一覧の下書きまでは一時間ほどが目安です。決める人と一緒に一行ずつ確かめる時間は、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、新しい出来事の追加と年に一度の抜き出しだけで済みます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで慶弔の記録を整える！中小企業のための相手ごとのいただいた分とお渡しした分の一覧づくりと前例どおりでよい対応・確かめてから決める対応を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-operations.html">業務記録・現場改善</a></nav>
+<p class="seo-postmeta"><time datetime="2026-10-25">公開日：2026年10月25日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-condolence-celebration-records.webp" alt="Claude Codeで慶弔の記録を整える！中小企業のための相手ごとのいただいた分とお渡しした分の一覧づくりと前例どおりでよい対応・確かめてから決める対応を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>取引先や従業員の慶弔のたびに前回いくら包んだかを総務のノートや社長の手帳から探し、いただいたお祝いへのお返しが済んだかを誰も言い切れないまま、同じ出来事でも年によって額が変わってしまう中小企業の経営者・総務担当</li><li><strong>できるようになること：</strong>総務のノート・社長の手帳・経費の伝票・礼状の控え・香典帳に散らばった慶弔の記録を相手ごとの一覧にそろえ、いただいた分とお渡しした分を突き合わせてお返しの抜けと社内の決まりとの食い違いに印をつけ、前例どおりでよい対応と確かめてから決める対応を分けて、次の出来事のときに前回の行を見てすぐ動ける状態にする</li><li><strong>必要なもの：</strong>Claude Code と、総務のノートや手帳の該当ページの写真・経費の伝票や会社カードの明細のうち慶弔に当たる行・礼状や香典帳の控え・従業員向けの慶弔見舞金の決まりの一枚</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年10月25日 ・ 読了目安 約9分</strong></p>
+<p>「取引先の会長が亡くなったと聞いて、前回の社長のときにいくら包んだか分からず、朝から総務のノートを探した」「従業員の結婚祝いを渡したあとで、三年前の別の従業員には違う額を渡していたことが分かった」「お祝いをいただいた相手に、お返しをしたかどうか誰も覚えていない」。中小企業では、慶弔の記録が、総務のノート、社長の手帳、経費の伝票、礼状の控え、香典袋の帯、年賀状の名簿のわきの書き込みに分かれて残ります。相手ごとに、いつ、どんな出来事で、いくら、どちらの向きで、お返しは済んだかを、一枚に並べて見たことがある会社は、ほとんどありません。</p>
+<p>その結果、何が起きるか。同じ従業員の同じ出来事なのに、年によって額が変わる。取引先からいただいたお祝いへのお返しが抜け、あとから気まずい思いをする。急ぎの出来事のたびに、前例を探すところから始めて半日が過ぎる。<strong>慶弔の本当の問題は、額の多い少ないやマナーの知識ではなく、相手ごとにいただいた分とお渡しした分を一度も並べたことがないため、前例どおりでよい対応と、確かめてから決める対応を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、総務のノート、社長の手帳、経費の伝票、礼状の控えに散らばった慶弔の記録を一つの一覧にそろえ、相手の向きと出来事の向きで並べ、前例どおりでよい対応と確かめてから決める対応を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>いくら包むか、何を贈るか、だれが出向くかは、相手との関係と社内の決まりで決まるもので、社長や総務の責任者が決めること</strong>です。社内の決まりそのものを変えるかどうかも、人が決めます。この記事で扱うのは、その手前の「この相手とは、これまでどんな出来事で、いくら、どちらの向きのやりとりがあり、お返しは済んでいるか」を並べる作業までです。</p>
+<p>なお、取引先との付き合いにかかった費用の総額と取引の動きの関係は以前の記事「交際費と手土産の記録」で、年賀状の送り先と喪中の記録は「年賀状の送り先と喪中の記録」で扱いました。今回は、<strong>お祝いとお悔やみという一回ごとの出来事を、相手ごとに、いただいた分とお渡しした分の両方の向きで並べる</strong>ことに絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">慶弔の記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">頼み方3原則</a></li><li><a href="#s5">つまずきやすい5つの型</a></li><li><a href="#s6">業種別の効きどころ</a></li><li><a href="#s7">よくあるご質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">慶弔の記録が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-condolence-celebration-records-01.webp" alt="慶弔の記録が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+
+<h3>1. 出来事は突然で、記録は済んだあとに残らない</h3>
+<p>お悔やみは前触れなく届き、その日のうちに動くことになります。お祝いも、聞いた日に手配を始めます。急いでいるときは、だれが、いくらで、どう動いたかを書く余裕がなく、終わったあとは「済んだこと」として記録に残りません。残るのは、経費の伝票の一行と、だれかの記憶だけです。</p>
+<h3>2. いただいた分とお渡しした分が、別の場所に残る</h3>
+<p>お渡しした分は、経費の伝票や会社カードの明細に残ります。いただいた分は、礼状の控えや、お祝いの品が届いた日のメモ、香典帳にしか残りません。二つの向きが別の場所にあるため、同じ相手との間で、どちらがどれだけ先行しているのか、お返しが済んでいるのかが、突き合わせられません。</p>
+<h3>3. 社内の決まりと、実際にした対応が、別々に置かれる</h3>
+<p>従業員向けの慶弔見舞金の決まりは、就業規則のわきの一枚か、昔つくった規程の中にあります。実際に渡した額は伝票にあります。この二つを並べた人がいないため、決まりと違う額を渡していても、決まりの方が古くなっていても、気づくきっかけがありません。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>総務のノート、社長の手帳の書き込み、経費の伝票、礼状の控え、香典帳、社内の決まりの一枚を一つの場所に集める</td></tr><tr><td>相手ごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、相手・相手の区分・出来事・日付・向き・金額や品物・対応した人・お返しの有無・根拠の一覧にそろえる</td></tr><tr><td>根拠づけ</td><td>機械</td><td>一行ごとに、どのノートや伝票から書いたかを添える。金額や日付が読み取れない記録は空欄のままにする</td></tr><tr><td>向きの突き合わせ</td><td>機械</td><td>同じ相手のいただいた分とお渡しした分を並べ、お返しの行が見当たらないいただいた分に印をつける</td></tr><tr><td>決まりとの照らし合わせ</td><td>機械</td><td>従業員向けの対応を、社内の決まりの額と並べ、額や形が食い違っている行に印をつける</td></tr><tr><td>額と形の決定</td><td>人</td><td>相手との関係、地域や業界の慣習、社内の決まりを踏まえ、いくら、何を、だれが、どう届けるかを決める</td></tr><tr><td>決まりの見直し</td><td>人</td><td>決まりと実際の対応の食い違いを見て、決まりを直すか、対応を決まりに戻すかを決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を並べ直し、二つの向きを突き合わせ、決まりと比べて印をつけるところまでです。いくら包むか、だれが出向くかは、相手との関係と社内の決まりで決まります。そこは人が決めます。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-condolence-celebration-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+
+<h3>ステップ1：慶弔の記録のありかを全部洗い出す</h3>
+<p>まず、記録のありかを書き出します。総務のノート、社長の手帳、経費の伝票のうち慶弔に当たる行、会社カードの明細、礼状やお礼の品の控え、香典帳や芳名帳の写し、いただいた品が届いた日のメモ、従業員向けの決まりの一枚。手書きのものは、そのまま写真に撮ります。手帳の書き込みは、該当する見開きだけで構いません。この段階では、そろっていなくてよいので、集めることだけに集中します。</p>
+<h3>ステップ2：相手ごとにまとめ、区分と根拠をつける</h3>
+<p>集めた写真と記録を Claude Code に渡し、相手ごとの一覧にまとめてもらいます。項目は、相手、相手の区分、出来事、日付、向き、金額や品物、対応した人、お返しの有無、根拠の九つから始めます。相手の区分は、取引先、従業員とその家族、同業の仲間や団体、地域のつながり、の四つに分けておきます。あわせて、一行ごとに次の五つの種類をつけます。</p>
+<ul>
+<li>お渡しした分で、相手との前例と社内の決まりの両方に合っている</li>
+<li>お渡しした分で、前例か決まりのどちらかと食い違っている</li>
+<li>いただいた分で、お返しの行が見当たらない</li>
+<li>いただいた分とお渡しした分の両方がそろい、やりとりが閉じている</li>
+<li>出来事はあったと分かるが、金額や日付が読み取れない</li>
+</ul>
+<p>一行ごとに、どのノートや伝票から書いたのかを添えてもらいます。金額の分からない行は、推測で埋めずに空欄にします。</p>
+<h3>ステップ3：相手の向きと、出来事の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは相手の向きです。相手ごとに、いただいた分とお渡しした分を日付の順に並べると、その相手との間で、どちらが先に動いているか、お返しが済んでいるか、前回いくらだったかが、一目で分かります。もう一つは出来事の向きです。結婚、出産、お子さんの入学、ご家族の不幸、入院、会社の節目と、出来事ごとに並べると、同じ出来事に対して、相手の区分ごとに額や形がそろっているか、年によって変わっていないかが見えます。従業員向けの行には、社内の決まりの額を隣に置いて並べてもらいます。</p>
+<h3>ステップ4：決める人と一緒に確かめ、四つの表に分ける</h3>
+<p>一覧を印刷して、社長や総務の責任者と一緒に、一行ずつ確かめます。そのうえで、次の四つの表に分けます。</p>
+<ul>
+<li>前例どおりでよい相手と出来事の表（前回の額と形がそろっていて、次も同じでよい）</li>
+<li>お返しを確かめる表（いただいた分に対し、お返しの行が見当たらない）</li>
+<li>決まりと食い違っている表（従業員向けで、決まりの額と実際の額が違う）</li>
+<li>記録を確かめる表（出来事はあったが、金額や日付が読み取れない）</li>
+</ul>
+<p>この四つの表が、前例どおりでよい対応と、確かめてから決める対応を分ける材料になります。次に同じ出来事が起きたとき、一つ目の表に載っている相手なら、前回の行を見て動けます。二つ目から四つ目は、人が一件ずつ確かめます。</p>
+<h3>ステップ5：決まりを三つつくり、年に一度見直す</h3>
+<p>最後に、決まりを三つだけ決めます。</p>
+<ul>
+<li>慶弔の出来事があったら、動いた当日か翌日に、一覧に一行書き込む。金額が決まる前でも、相手と出来事と日付だけ先に書く</li>
+<li>いただいた分は、届いた日に一行書き、お返しの行とひもづける欄を空けておく</li>
+<li>年に一度、年賀状の準備の前に、お返しの抜けと決まりとの食い違いを一覧から抜き出し、決める人に見せる場を設ける</li>
+</ul>
+<p>一覧を直してよい人を一人か二人に決めておくと、額の書き違いが減ります。一度つくった一覧と頼み方の言葉は、翌年もそのまま使えます。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">慶弔の記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">頼み方3原則</h2>
+<h3>原則1：一覧に入れる項目と、相手の区分を、こちらから指定する</h3>
+<p>「慶弔の記録を整えて」とだけ頼むと、項目は毎回変わります。相手、相手の区分、出来事、日付、向き、金額や品物、対応した人、お返しの有無、根拠と、欄をこちらから決めて渡します。相手の区分も、取引先、従業員とその家族、同業の仲間や団体、地域のつながり、とこちらで決めて渡します。区分が違えば、額の当たり前も違うため、区分をつけずに並べると、高い安いに意味がなくなります。</p>
+<h3>原則2：額や形の「相場」を機械に答えさせず、前例と決まりだけを並べさせる</h3>
+<p>機械は、一般的な相場を答えることができますが、それが自社の相手に当てはまるかは別の話です。地域や業界、相手との関係で変わります。一覧に書くのは、自社の前例の額と、社内の決まりの額だけにします。前例のない相手と出来事は、「前例なし」と印をつけて空欄のまま残し、決める人が判断します。</p>
+<h3>原則3：一覧の行の数を、伝票の行の数と期間ごとに突き合わせる</h3>
+<p>一覧に書かれたお渡しした分の合計を、経費の伝票や会社カードの明細のうち慶弔に当たる行と、年ごとに並べます。差の分が、一覧に載っていない出来事か、伝票に残っていない現金の支払いです。合わない年は、手帳や礼状の控えに戻って確かめます。合わない理由を書き込む欄を一つ設けておくと、次の見直しがずっと楽になります。</p>
+<h2 id="s5">つまずきやすい5つの型</h2>
+<h3>型1：お渡しした分だけで一覧をつくる</h3>
+<p>伝票に残るのはお渡しした分だけです。いただいた分を入れないと、お返しの抜けは一生見つかりません。香典帳や礼状の控え、品が届いた日のメモから、いただいた分も必ず一覧に入れます。</p>
+<h3>型2：取引先の分だけで始め、従業員の分をあと回しにする</h3>
+<p>従業員とその家族の慶弔は、額が決まりで定められていることが多く、食い違いが社内の不公平につながります。取引先の分と同じ一覧に、区分を分けて最初から入れます。</p>
+<h3>型3：機械が出した相場を、そのまま額にする</h3>
+<p>一般的な相場は、確かめるための下書きにしかなりません。自社の前例と社内の決まりを隣に置き、人が決めます。相場の欄は一覧に設けません。</p>
+<h3>型4：決まりとの食い違いを見つけたら、すぐに決まりの方を直す</h3>
+<p>食い違いには、決まりが古くなっている場合と、担当者がその場の判断で変えた場合があります。どちらなのかを一件ずつ見てから、決まりを直すか、対応を決まりに戻すかを決めます。機械の印は、直す理由ではなく、確かめるきっかけです。</p>
+<h3>型5：一覧をつくって、当日に書く習慣を一つもつくらない</h3>
+<p>慶弔は済んだあとに記録が残らないことが、そもそもの原因です。動いた当日に相手と出来事と日付だけ書く、いただいた日に一行書く、年に一度抜けを見る。この三つのうち一つからでも始めないと、次の出来事のときにまた前例を探すところから始まります。</p>
+<h2 id="s6">業種別の効きどころ</h2>
+<table><thead><tr><th>業種</th><th>効きどころ</th></tr></thead><tbody><tr><td>建設業・工務店</td><td>協力会社や職人の方のご家族の出来事が多く、現場ごとに社長と番頭が別々に動きやすい。相手の向きの表で、同じ相手への対応を一つにまとめる</td></tr><tr><td>製造業・加工業</td><td>従業員の人数が多く、決まりの額との食い違いが積み重なりやすい。決まりと食い違っている表で、年ごとの差を見つける</td></tr><tr><td>飲食業・小売業</td><td>常連のお客様や商店街のつながりで、いただく分が多い。お返しを確かめる表で、抜けを早めに見つける</td></tr><tr><td>卸売業・商社</td><td>取引先の代替わりや創業の節目のお祝いが続く。出来事の向きの表で、同じ節目への額と形をそろえる</td></tr><tr><td>医療・介護・福祉</td><td>職員の人数が多く、ご家族の出来事の届け出が担当者ごとに分かれる。記録を確かめる表で、届け出と対応の両方がそろっているかを見る</td></tr><tr><td>事務所中心の会社</td><td>件数は少ないが、一件ごとの前例が社長の記憶にしかない。相手の向きの表で、前回の行を残しておくだけで次が楽になる</td></tr></tbody></table>
+<h2 id="s7">よくあるご質問</h2>
+<h3>いくら包むのが適切か、Claude Code に相談してよいですか</h3>
+<p>一般的な考え方を聞くことはできますが、そのまま額にしてはいけません。地域や業界、相手との関係で変わります。この記事の手順で、自社の前例と社内の決まりを並べた一覧をつくり、それを見て人が決めるのが、いちばん確かです。</p>
+<h3>香典帳や礼状の控えを、Claude Code に渡してよいですか</h3>
+<p>相手の名前と出来事と金額を一覧に写すためなら、使って構いません。ただし、ご家族の病状や事情が書かれているメモは、一覧に必要な項目だけを書き写し、それ以外は渡さないようにします。会社としてどこまで記録に残すかを、渡す前に決めておきます。</p>
+<h3>従業員向けの決まりが古いままです。先に決まりを直すべきですか</h3>
+<p>先に一覧をつくることをおすすめします。実際にどんな出来事に、いくら渡してきたかが並ぶと、決まりのどこが実態と合っていないかが具体的に見えます。決まりの直し方は、そのあとで社会保険労務士などの専門家と確かめながら決めます。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>過去三年分で五十件ほどの出来事があり、ノートと伝票がそろっていれば、一覧の下書きまでは一時間ほどが目安です。決める人と一緒に一行ずつ確かめる時間は、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、新しい出来事の追加と年に一度の抜き出しだけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>慶弔の記録が見えないのは、出来事が突然で済んだあとに記録が残らず、いただいた分とお渡しした分が別の場所にあり、社内の決まりと実際の対応が別々に置かれているという構造の問題</li>
+<li>いくら、何を、だれが届けるかは相手との関係と社内の決まりで人が決めること。集めて、相手ごとにそろえて、二つの向きを突き合わせ、決まりと比べて印をつけるのは機械の仕事</li>
+<li>実務は、記録のありかの洗い出し、相手ごとのまとめ直しと区分と根拠づけ、相手の向きと出来事の向きで並べる、決める人と確かめて四つの表に分ける、決まりを三つつくって年に一度見直す、の五つ</li>
+<li>一覧に入れる項目と相手の区分をこちらから指定し、相場を機械に答えさせず前例と決まりだけを並べさせ、行の数を伝票と年ごとに突き合わせる</li>
+<li>お渡しした分だけで済ませない。従業員の分をあと回しにしない。機械の相場を額にしない。食い違いを見つけてもすぐ決まりを直さない。当日に書く習慣を一つから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-key-holder-records.html"><img src="../images/blog-claude-code-key-holder-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで会社の鍵と合鍵の記録を整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-new-year-card-list-records.html"><img src="../images/blog-claude-code-new-year-card-list-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで年賀状の送り先と喪中の記録を整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-incoming-mail-records.html"><img src="../images/blog-claude-code-incoming-mail-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで届いた郵便物の受け取り記録を整える｜中小企業向け</span></a></div>
+<p class="seo-related-more"><a href="category-operations.html">「業務記録・現場改善」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の慶弔の記録を、この記事の手順で一覧にしてみたい」「手帳や香典帳の写真を、どこまで読み取らせてよいか分からない」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の相手ごと・出来事ごとの一覧づくりまでを一緒に進めます</li>
+<li>相場を答えさせず、自社の前例と社内の決まりだけを根拠つきで並べさせるための頼み方の言葉を、その場で整理します</li>
+<li>出来事のたびに一行書き込み、年に一度お返しの抜けと決まりとの食い違いを抜き出す運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+<p>これまで多くの中小企業や一人社長の方の業務自動化をお手伝いしてきた経験をもとに、慶弔の記録に限らず、日々の事務の中で「並べていないから見えない」「見えないから決められない」仕事を減らすお手伝いをしています。</p>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

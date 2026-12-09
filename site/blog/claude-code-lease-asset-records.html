@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeでリース物件の記録を整える</title>
+<meta name="description" content="リース会社の契約書の控え・引き落としの明細・満了の案内・現物のシール・担当の手帳に散らばったリース物件の記録を一つの一覧にそろえ、物件の向きと満了日の向きで並べて、満了が近い物件・満了を過ぎて再リース中の物件・使っていないのに支払いが続く物件に印をつけ、満了で返す物件と使い続ける物件を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。">
+<meta name="keywords" content="Claude Code,リース,リース物件,再リース,満了日,中小企業,業務自動化,AI">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-lease-asset-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeでリース物件の記録を整える">
+  <meta property="og:description" content="リース会社の契約書の控え・引き落としの明細・満了の案内・現物のシール・担当の手帳に散らばったリース物件の記録を一つの一覧にそろえ、物件の向きと満了日の向きで並べて、満了が近い物件・満了を過ぎて再リース中の物件・使っていないのに支払いが続く物件に印をつけ、満了で返す物件と使い続ける物件を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-lease-asset-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-lease-asset-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-10-18T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="経理・財務・資金">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeでリース物件の記録を整える">
+  <meta name="twitter:description" content="リース会社の契約書の控え・引き落としの明細・満了の案内・現物のシール・担当の手帳に散らばったリース物件の記録を一つの一覧にそろえ、物件の向きと満了日の向きで並べて、満了が近い物件・満了を過ぎて再リース中の物件・使っていないのに支払いが続く物件に印をつけ、満了で返す物件と使い続ける物件を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-lease-asset-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-lease-asset-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-lease-asset-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-lease-asset-records.html","headline":"Claude Codeでリース物件の記録を整える！中小企業のための物件ごとの契約と月額と満了日の一覧づくりと満了で返す物件・使い続ける物件を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeでリース物件の記録を整える","description":"リース会社の契約書の控え・引き落としの明細・満了の案内・現物のシール・担当の手帳に散らばったリース物件の記録を一つの一覧にそろえ、物件の向きと満了日の向きで並べて、満了が近い物件・満了を過ぎて再リース中の物件・使っていないのに支払いが続く物件に印をつけ、満了で返す物件と使い続ける物件を分ける判断材料を整える手順を、Claude Codeを使って非エンジニア向けに解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-lease-asset-records-og.jpg","width":1200,"height":800},"datePublished":"2026-10-18T09:00:00+09:00","dateModified":"2026-10-18T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"経理・財務・資金","keywords":["Claude Code","リース","リース物件","再リース","満了日","中小企業","業務自動化","AI"],"wordCount":8548,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"経理・財務・資金","item":"https://www.piste-ai.com/blog/category-finance.html"},{"@type":"ListItem","position":4,"name":"Claude Codeでリース物件の記録を整える","item":"https://www.piste-ai.com/blog/claude-code-lease-asset-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-lease-asset-records.html#faq","mainEntity":[{"@type":"Question","name":"リースはコピー機と車の二件だけなので、把握できています","acceptedAnswer":{"@type":"Answer","text":"二件のうち、満了日と満了時の扱いと、再リースになった場合の年額を、今この場で言えるでしょうか。二件でも、契約書の控えが社長の引き出しにあり、引き落としの明細は経理にあり、現物は事務所と駐車場にあります。社長が不在の日に案内の葉書が届いたとき、誰が気づいて誰が決めるかを考えると、二件でも一覧にしておく価値があります。三十分で終わる作業です。"}},{"@type":"Question","name":"返すか買い取るかの判断まで、機械にやってもらえますか","acceptedAnswer":{"@type":"Answer","text":"やらせません。満了時にどれを選ぶか、途中で解約するかは、契約の条項と会社の営みと税務の扱いに関わる判断であり、リース会社と税理士などの専門家と確かめることです。機械がやるのは、満了が近い物件と使っていない物件と再リース中の物件を表にして、相談する材料をそろえるところまでです。材料がそろっていれば、リース会社との打ち合わせが短く、的確になります。"}},{"@type":"Question","name":"会計ソフトに毎月のリース料は載っているので、それで十分ではないですか","acceptedAnswer":{"@type":"Answer","text":"会計ソフトには「リース料」として月々の金額が載りますが、どの物件の分か、いつ満了か、満了のあとどうするつもりかの欄はありません。帳簿は「いくら払ったか」を答え、この記事の一覧は「何を借りていて、いつ終わり、続けるのか返すのか」を答えます。二つを突き合わせて初めて、満了で返す物件と使い続ける物件が分かれます。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"契約書の控えと一年分の引き落としの明細を取り込んで最初の一覧が出るまでは、物件の数にもよりますが一時間ほどです。一覧を持って現場を歩くのに半日、見つからない契約の控えをリース会社に頼んでそろえるのに二週間ほど、そのあとは新しい契約が届いたときと案内が届いたときに一行ずつ足し、半年に一度歩くだけです。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeでリース物件の記録を整える！中小企業のための物件ごとの契約と月額と満了日の一覧づくりと満了で返す物件・使い続ける物件を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-finance.html">経理・財務・資金</a></nav>
+<p class="seo-postmeta"><time datetime="2026-10-18">公開日：2026年10月18日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+<img src="../images/blog-claude-code-lease-asset-records.webp" alt="Claude Codeでリース物件の記録を整える！中小企業のための物件ごとの契約と月額と満了日の一覧づくりと満了で返す物件・使い続ける物件を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事でわかること</p><ul><li>リース物件の記録が「見えない」3つの理由</li><li>機械に任せる範囲と、人が決める範囲</li><li>実務5ステップ</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年10月18日 ・ 読了目安 約9分</strong></p>
+<p>「毎月引き落とされているリース料が、どの機械の分なのか経理も言えない」「五年のリースが終わったはずのコピー機に、まだ同じ金額を払い続けている」「現場に二台あるフォークリフトのうち、どちらが借り物でどちらが自社の物か、運転している人も知らない」。中小企業では、リース物件の記録が、リース会社から届いた契約書の控え、毎月の引き落としの明細、満了が近づくと届く案内の葉書、現物に貼られた小さな管理番号のシール、契約したときの担当者の記憶に分かれて残ります。借りて使っている物件が何台あって、一台あたり月々いくら払っていて、いつ満了を迎え、満了のあとどうするつもりなのかを、一枚に並べて見たことがある会社は、ほとんどありません。</p>
+<p>その結果、何が起きるか。満了の案内が届いても誰も気づかず、自動で延長された再リースの料金を払い続ける。使わなくなった機械が倉庫の奥で眠っているのに、リース料だけが毎月出ていく。反対に、満了で返したはずの物件の保守の契約だけが残り、使っていない保守料を払う。買い替えを考えたとき、今借りている機械を途中で解約すると残りの支払いがいくら残るのか、誰も答えられない。<strong>リース物件の本当の問題は、経理の几帳面さやリース会社の説明の良し悪しではなく、契約と現物と月々の支払いを一度も物件ごとに対にしたことがないため、満了で返す物件と、使い続ける物件を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、契約書の控え、引き落としの明細、満了の案内、現物のシール、担当者の手帳に散らばったリース物件の記録を一つの一覧にそろえ、物件の向きと満了日の向きで並べ、満了で返す物件と使い続ける物件を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>リース契約の中途解約の可否や違約金の額、満了時の再リースと返却と買取のどれを選ぶか、帳簿の上でのリース料の扱いは、リース会社との契約条項と税理士などの専門家と確かめること</strong>です。この記事で扱うのは、その手前の「何を借りていて、いくら払っていて、いつ終わるか」を並べる作業までです。なお、契約やサブスクの更新日と解約申し出期限の管理、自社で所有している固定資産の現物の記録、設備の保証書の期限は、それぞれ別の記事で扱いました。この記事は、<strong>借りて使っている物件と月々の支払いと満了時の選択を物件ごとに対にする</strong>ところに照準を当てます。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">リース物件の記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">頼み方3原則</a></li><li><a href="#s5">つまずきやすい5つの型</a></li><li><a href="#s6">業種別の効きどころ</a></li><li><a href="#s7">よくあるご質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">リース物件の記録が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+<img src="../images/blog-claude-code-lease-asset-records-01.webp" alt="リース物件の記録が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<p>見えないのは、経理の几帳面さやリース会社の説明の問題ではありません。見えない構造が、仕事の側にあります。</p>
+<h3>1. 契約は一度きり、支払いは毎月、現物は現場に、と三つの場所に分かれる</h3>
+<p>リース契約は、物件を入れるときに一度だけ結びます。契約書の控えは、そのとき対応した社長か担当者の引き出しに入ります。一方、支払いは毎月の引き落としとして経理に届きますが、明細には「リース料」とリース会社の名前と金額しか書かれておらず、<strong>どの機械の分なのかは明細からは分かりません</strong>。そして現物は現場にあり、貼られているのはリース会社の管理番号のシールだけで、契約の内容も満了日も書かれていません。契約と支払いと現物が、別々の人の手元に別々の形で残るため、三つを結びつける鍵を誰も持っていないのです。</p>
+<h3>2. 満了の案内は、一通の葉書として届いて消える</h3>
+<p>リース期間の満了が近づくと、リース会社から案内が届きます。再リースにするか、返却するか、買い取るかを選ぶ知らせです。しかしこの案内は、たいてい一通の葉書か封書で届き、総務の机か社長の未開封の束に入ります。<strong>返事をしなければ自動で再リースになる契約が多く、何もしなかった結果として延長が決まります</strong>。再リースの料金は年額で以前の月額の一か月分程度と安いことが多いため、引き落としが減ったことには気づいても「終わったのに払っている」ことには気づきません。選んだのではなく、選ばなかった結果として、支払いが続きます。</p>
+<h3>3. 借り物と自社の物の区別が、現場では見えない</h3>
+<p>同じ種類の機械が、ある一台は買った物、別の一台はリース物件、ということが中小企業では珍しくありません。買った物は固定資産の台帳に載りますが、リース物件は所有していないため、台帳には載らないことがほとんどです。<strong>現場で見ると見分けがつかず、帳簿で見ると片方しか載っていない</strong>ため、リース物件はどちらの記録からも抜け落ちます。壊れたときに修理の費用をどちらが持つのか、処分してよいのか、動かしてよいのかを、初めて契約書を探して確かめることになります。</p>
+<blockquote>リース物件の記録が見えないのは、契約と支払いと現物が三つの場所に分かれ、満了の案内が一通の葉書として届いて消え、借り物と自社の物の区別が現場では見えないからです。この三つは、いずれも機械に任せて軽くできる種類の問題です。</blockquote>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<p>大前提として、<strong>どの物件を満了で返すか、再リースにするか、買い取るか、途中で解約するか、新しい契約に切り替えるか、帳簿の上でどう扱うかは会社の営みと契約と税務の判断</strong>であり、人が決め、リース会社と税理士などの専門家と確かめることです。機械に任せるのは、散らばった記録を集めて物件ごとにそろえ、契約と月々の支払いと現物を横に並べ、満了が近い物件、満了を過ぎて再リースになっている物件、使っていないのに払っている物件に印をつけて、比べられる形にするところまでです。</p>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>機械</td><td>契約書の控え・引き落としの明細・満了の案内・現物のシールの写真・担当の手帳から、リース会社・物件の名前・型番・契約日・リース期間・月額・満了日・満了時の扱いを拾い出す</td></tr><tr><td>物件ごとのまとめ直し</td><td>機械</td><td>同じ物件の記録を、契約番号と型番と月額を手がかりに一つの物件の下にまとめ、契約の行と支払いの行と現物の記録を対にする</td></tr><tr><td>一覧化</td><td>機械</td><td>物件の名前・型番・リース会社・契約番号・契約日・リース期間・満了日・月額・年間の支払額・残りの回数・満了時の扱い・置き場所・使い手・保守の有無・根拠の書類を一行にそろえる</td></tr><tr><td>種類づけ</td><td>機械</td><td>期間の途中の物件・満了が半年以内の物件・満了を過ぎて再リース中の物件・契約はあるが現物の記録がない物件・現物はあるが契約の記録がない物件に分ける</td></tr><tr><td>支払いとの突き合わせ</td><td>機械</td><td>一覧の月額の合計と、引き落としの明細のリース料の合計を月ごとに突き合わせ、合わない月に印をつける</td></tr><tr><td>満了日ごとの並べ直し</td><td>機械</td><td>満了日の近い順に物件を並べ、判断を終えていなければならない日を満了日から逆算して書き添える</td></tr><tr><td>判断</td><td>人</td><td>どの物件を返すか、使い続けるか、買い取るか、途中で切り替えるか。契約の条項と税務の扱いはリース会社と税理士と確かめる</td></tr></tbody></table>
+<p>機械の仕事は「並べる」まで、人の仕事は「決める」ところからです。この線を先に引いておくと、一覧が出てきたときに「で、どうするか」を迷わずに済みます。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+<img src="../images/blog-claude-code-lease-asset-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：リース物件の記録を全部洗い出す</h3>
+<p>まず、リース会社から届いた契約書の控えを集めます。社長の引き出し、総務のファイル、取引先ごとの書類の束を探します。次に、直近一年分の引き落としの明細から、リース会社あての支払いの行を書き出します。満了の案内の葉書や封書、現物に貼られた管理番号のシールの写真、契約したときの担当者の手帳のページも集めます。全部そろわなくてかまいません。Claude Codeにフォルダを渡し、「会社のリース物件の記録を、物件ごとに一行の一覧にしてください。物件の名前、型番、リース会社、契約番号、契約日、リース期間、満了日、月額、満了時の扱い、置き場所、使い手、根拠の書類の欄をつくってください」と頼みます。置き場所と使い手が書類に無い物件は、欄を空のまま残させます。</p>
+<h3>ステップ2：物件ごとにまとめ、種類と根拠をつける</h3>
+<p>出てきた一覧には、同じ物件が契約書の行と引き落としの行で二つに分かれていることがあります。「同じ物件とみられる行は一つにまとめ、どの書類が根拠かを残してください」と頼み、まとめ方が怪しいところは人が目で確かめます。次に、各行に種類をつけさせます。リース期間の途中にある物件、満了が半年以内に来る物件、満了を過ぎて再リースになっている物件、契約の控えはあるのに現物の記録が見当たらない物件、現物のシールはあるのに契約の控えが見当たらない物件、の五つです。種類は機械が仮につけ、人が直します。</p>
+<h3>ステップ3：物件の向きと、満了日の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直させます。一つは物件の向き。リース会社ごと、物件の種類ごとに並べ、一台ごとに契約と支払いと現物が対になっているかを見ます。もう一つは満了日の向き。満了日の近い順に並べ、<strong>満了の何か月前までに返事をしなければならないかを契約書から読み取り、判断を終えていなければならない日を書き添える</strong>形にします。満了日が空の物件は「満了日不明」としてまとめ、これが契約書を探し直す最初の対象になります。</p>
+<h3>ステップ4：気になる点に印をつけ、動き方の候補を分ける</h3>
+<p>並べ直した一覧を持って、現場を一度歩きます。現物があった物件には最後に見た日と使っているかどうかを書き、無かった物件には「見つからず」と書きます。歩き終えたら、Claude Codeに「満了が半年以内の物件、満了を過ぎて再リース中の物件、現物が見つからなかった物件、使っていないのに支払いが続いている物件を、それぞれ別の表にしてください」と頼みます。ここで出る四つの表が、リース会社と税理士と話す材料になります。満了が近い物件は返す・続ける・買い取るを決める候補、再リース中の物件は払い続ける理由を確かめる候補、見つからない物件は契約の状態を確かめる候補、使っていない物件は途中で切り替えられるかを確かめる候補です。どれをどう扱うかは人が決め、契約の条項はリース会社と、帳簿の扱いは税理士と確かめます。</p>
+<h3>ステップ5：決まりをつくり、半年に一度確かめる</h3>
+<p>一覧ができたら、増やさないための決まりを三つだけつくります。一つ、新しくリースを組んだら、物件が届いた日に一覧に一行足し、契約書の控えを同じフォルダに入れる。二つ、満了の案内が届いたら、開封した人が一覧の該当の行に受け取った日を書き、社長に回す。三つ、半年に一度、一覧を持って現場を歩き、使っているかどうかを更新する。半年に一度、Claude Codeに「満了が半年以内の物件と、最後に見た日が半年より前の物件と、一覧の月額の合計と引き落としの合計が合わない月を出してください」と頼めば、確かめる対象が自動で出てきます。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">リース物件の記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">頼み方3原則</h2>
+<h3>原則1：一覧に入れる項目を、こちらから指定する</h3>
+<p>「リースの一覧をつくって」とだけ頼むと、機械は契約書の項目をそのまま並べます。それでは契約書の写しができるだけで、現物と支払いの情報が入りません。<strong>満了時の扱い、判断を終えていなければならない日、置き場所、使い手、最後に見た日、使っているかどうか、という現場側の欄を最初から指定します</strong>。欄があれば、空のままでも「埋めるべき場所」が見え、歩いて確かめるときの手がかりになります。</p>
+<h3>原則2：金額と日付は、契約書と明細にある言葉で書かせ、推測させない</h3>
+<p>月額や満了日は、契約書と引き落としの明細に書かれているとおりに転記させ、「おそらくこのくらい」と埋めさせません。契約書に満了日が書かれておらず契約日と期間しかない場合は、計算の根拠を添えて満了日を出させ、人が一度確かめます。置き場所と使い手が書類にない物件は、空欄のままにさせます。機械は空欄を嫌って「本社」「工場長」のようにそれらしい値を入れたがりますが、<strong>推測で埋まった一覧は、支払いと現物を突き合わせる道具として使えなくなります</strong>。「書類にないものは空欄にしてください」と、毎回添えます。</p>
+<h3>原則3：一覧の月額の合計を、引き落としの明細と突き合わせる</h3>
+<p>一覧ができたら、必ず月ごとの月額の合計と、引き落としの明細のリース料の合計を突き合わせます。<strong>合計が明細より小さい月は、一覧に入っていない物件があります</strong>。たいていは、保守料がリース料に混ざっている物件、満了後の再リースで金額が変わった物件、終わったはずなのに払い続けている物件です。突き合わせを飛ばすと、一覧と支払いが別々に育ち、半年後にはまた二つの記録ができあがります。<strong>一覧は契約書の代わりではなく、契約と支払いと現物をつなぐ道具</strong>だと、はじめに決めておきます。</p>
+<h2 id="s5">つまずきやすい5つの型</h2>
+<h3>型1：一覧を契約書の代わりにしてしまう</h3>
+<p>一覧ができると、契約書を見なくなり、一覧の満了日や月額を正と思い込むことがあります。中途解約の条件や違約金の計算は契約書の条項にあり、一覧には要約しか載りません。返すか続けるかを決める前には、必ず契約書の控えを開き、分からない点はリース会社に確かめます。一覧は、どの契約書を開くべきかを教える道具です。</p>
+<h3>型2：全ての契約書がそろうまで始めない</h3>
+<p>「契約書が見つからない物件があるから、まず全部探してから」と考えると、いつまでも始まりません。契約書がなくても、引き落としの明細の一行があれば一行は書けます。契約の控えが空のまま一覧をつくり、リース会社に契約内容の写しを頼む順にします。見つからない契約の控えは、リース会社が持っています。</p>
+<h3>型3：再リースの安い料金を「終わった」と思い込む</h3>
+<p>満了のあと再リースになると、月々の引き落としが大きく減ります。経理はこれを「あの契約は終わった」と受け取りがちですが、実際は年額で払い続けています。一覧では、満了日を過ぎて支払いが続いている物件を再リース中として別の種類にし、<strong>毎年の案内が届いたときに続けるかどうかを決める物件</strong>として扱います。安くなったことと、終わったことは別です。</p>
+<h3>型4：保守料とリース料を一つの金額として見てしまう</h3>
+<p>コピー機や業務用の機器では、月々の支払いにリース料と保守料と使った枚数に応じた料金が混ざっていることがあります。一覧ではリース料と保守料を別の欄に分け、保守の契約の期限も別に書きます。分けておかないと、物件を返したあとに保守料だけが残っていることに気づけません。分け方が明細から読み取れない物件は、リース会社に内訳を頼みます。</p>
+<h3>型5：一覧をつくって、決まりを一つも変えない</h3>
+<p>一覧をつくった達成感で終わると、一年後には新しい契約と届いた案内がまた一覧の外にたまります。届いた日に一行足す、案内を開封した人が受け取った日を書く、半年に一度歩く、の三つのうち、まず一つだけ始めます。全部を一度に始めるより、一つを続けるほうが、一覧は長持ちします。</p>
+<h2 id="s6">業種別の効きどころ</h2>
+<table><thead><tr><th>業種</th><th>効きどころ</th></tr></thead><tbody><tr><td>製造業・加工業</td><td>工作機械・測定器・フォークリフトのうち借り物と自社の物を一覧で見分ける。満了が近い機械の返却と買い取りを、使っている時間と並べて考えられる</td></tr><tr><td>建設業・工務店</td><td>現場ごとに動く重機や高所作業車の長期のリースと短期のレンタルを分けて並べる。現場が終わったあとに支払いだけ残っている物件を見つける</td></tr><tr><td>飲食業・小売業</td><td>厨房機器・冷蔵庫・レジ・券売機を店舗ごとに並べる。閉店や改装のあとに返していない物件と、保守料だけが残っている物件を確かめる</td></tr><tr><td>運送業・物流業</td><td>車両のリースと荷役機器のリースを満了日の向きで並べ、車検や保険の期限と重ねて買い替えの時期を考える材料にする</td></tr><tr><td>医療・介護・福祉</td><td>医療機器・介護用機器・送迎車を設置の部屋と使い手の向きで並べる。保守の契約の期限とリースの満了日がずれていないかを見る</td></tr><tr><td>事務所中心の業種</td><td>複合機・サーバー・通信機器・パソコンの一括リースを満了日の向きで並べ、移転や人数の変化に合わせて台数を見直す時期を決める</td></tr></tbody></table>
+<h2 id="s7">よくあるご質問</h2>
+<h3>リースはコピー機と車の二件だけなので、把握できています</h3>
+<p>二件のうち、満了日と満了時の扱いと、再リースになった場合の年額を、今この場で言えるでしょうか。二件でも、契約書の控えが社長の引き出しにあり、引き落としの明細は経理にあり、現物は事務所と駐車場にあります。社長が不在の日に案内の葉書が届いたとき、誰が気づいて誰が決めるかを考えると、二件でも一覧にしておく価値があります。三十分で終わる作業です。</p>
+<h3>返すか買い取るかの判断まで、機械にやってもらえますか</h3>
+<p>やらせません。満了時にどれを選ぶか、途中で解約するかは、契約の条項と会社の営みと税務の扱いに関わる判断であり、リース会社と税理士などの専門家と確かめることです。機械がやるのは、満了が近い物件と使っていない物件と再リース中の物件を表にして、相談する材料をそろえるところまでです。材料がそろっていれば、リース会社との打ち合わせが短く、的確になります。</p>
+<h3>会計ソフトに毎月のリース料は載っているので、それで十分ではないですか</h3>
+<p>会計ソフトには「リース料」として月々の金額が載りますが、どの物件の分か、いつ満了か、満了のあとどうするつもりかの欄はありません。帳簿は「いくら払ったか」を答え、この記事の一覧は「何を借りていて、いつ終わり、続けるのか返すのか」を答えます。二つを突き合わせて初めて、満了で返す物件と使い続ける物件が分かれます。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>契約書の控えと一年分の引き落としの明細を取り込んで最初の一覧が出るまでは、物件の数にもよりますが一時間ほどです。一覧を持って現場を歩くのに半日、見つからない契約の控えをリース会社に頼んでそろえるのに二週間ほど、そのあとは新しい契約が届いたときと案内が届いたときに一行ずつ足し、半年に一度歩くだけです。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>リース物件の記録が見えないのは、契約と支払いと現物が三つの場所に分かれ、満了の案内が一通の葉書として届いて消え、借り物と自社の物の区別が現場では見えないという構造の問題</li>
+<li>返すか続けるか買い取るか、途中で解約するかは、リース会社と税理士と確かめる人の判断。集めて、物件ごとにそろえて、契約と支払いと現物を並べ、満了の近さと使っているかどうかに印をつけるのは機械の仕事</li>
+<li>実務は、リース物件の記録の洗い出し、物件ごとのまとめ直しと種類と根拠づけ、物件の向きと満了日の向きで並べる、歩いて確かめて動き方の候補を分ける、決まりをつくって半年に一度確かめる、の五つ</li>
+<li>一覧に入れる項目をこちらから指定し、金額と日付は契約書と明細にある言葉で書かせ、一覧の月額の合計を引き落としの明細と突き合わせる</li>
+<li>一覧は契約書の代わりにしない。契約書がなくても一行は書く。再リースの安さを終わりと思い込まない。保守料とリース料は分ける。決まりは一つから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-fixed-asset-inventory-records.html"><img src="../images/blog-claude-code-fixed-asset-inventory-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">経理・財務・資金</span><span class="seo-related-title">Claude Codeで固定資産の現物の記録を整える</span></a><a class="seo-related-card" href="claude-code-year-end-adjustment-records.html"><img src="../images/blog-claude-code-year-end-adjustment-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">経理・財務・資金</span><span class="seo-related-title">Claude Codeで年末調整の書類集めを整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-denshi-chobo-compliance.html"><img src="../images/blog-claude-code-denshi-chobo-compliance-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">経理・財務・資金</span><span class="seo-related-title">Claude Codeで電子帳簿保存法のファイル名づけを自動化</span></a></div>
+<p class="seo-related-more"><a href="category-finance.html">「経理・財務・資金」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社のリースの契約書の控えと引き落としの明細を、この記事の手順で一覧にしてみたい」「どの記録を渡してよくて、どの記録を渡してはいけないか分からない」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の物件ごと・満了日ごとの一覧づくりまでを一緒に進めます</li>
+<li>自社のリース物件の数やリース会社の多さに合わせた分け方と、推測で埋めさせないための頼み方の言葉をその場で整理します</li>
+<li>半年に一度、満了が近い物件と使っていない物件を出してリース会社と話す材料にする運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+<p>これまで多くの中小企業や一人社長の方の業務自動化をお手伝いしてきた経験をもとに、リース物件の記録に限らず、日々の事務の中で「並べていないから見えない」「見えないから決められない」仕事を減らすお手伝いをしています。</p>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

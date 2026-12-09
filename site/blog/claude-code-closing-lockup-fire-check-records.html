@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで閉店時の戸締りと火の元の確認の記録を整える</title>
+<meta name="description" content="閉めるときの確かめが壁の紙や記憶に分かれている中小企業向けに、Claude Codeで日ごとの確かめた場所と時刻と確かめた人の一覧をそろえ、確かめの済んだ日と抜けのあった日を見分ける手順を解説します。">
+<meta name="keywords" content="Claude Code,戸締り,火の元,閉店,確認の記録,中小企業,業務効率化,記録の整理">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-closing-lockup-fire-check-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで閉店時の戸締りと火の元の確認の記録を整える">
+  <meta property="og:description" content="閉めるときの確かめが壁の紙や記憶に分かれている中小企業向けに、Claude Codeで日ごとの確かめた場所と時刻と確かめた人の一覧をそろえ、確かめの済んだ日と抜けのあった日を見分ける手順を解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-closing-lockup-fire-check-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-closing-lockup-fire-check-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-11-24T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="AI導入の基礎">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで閉店時の戸締りと火の元の確認の記録を整える">
+  <meta name="twitter:description" content="閉めるときの確かめが壁の紙や記憶に分かれている中小企業向けに、Claude Codeで日ごとの確かめた場所と時刻と確かめた人の一覧をそろえ、確かめの済んだ日と抜けのあった日を見分ける手順を解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-closing-lockup-fire-check-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-closing-lockup-fire-check-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-closing-lockup-fire-check-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-closing-lockup-fire-check-records.html","headline":"Claude Codeで閉店時の戸締りと火の元の確認の記録を整える！中小企業のための日ごとの確かめた場所と時刻と確かめた人の一覧づくりと確かめの済んだ日・抜けのあった日を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで閉店時の戸締りと火の元の確認の記録を整える","description":"閉めるときの確かめが壁の紙や記憶に分かれている中小企業向けに、Claude Codeで日ごとの確かめた場所と時刻と確かめた人の一覧をそろえ、確かめの済んだ日と抜けのあった日を見分ける手順を解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-closing-lockup-fire-check-records-og.jpg","width":1200,"height":800},"datePublished":"2026-11-24T09:00:00+09:00","dateModified":"2026-11-24T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"AI導入の基礎","keywords":["Claude Code","戸締り","火の元","閉店","確認の記録","中小企業","業務効率化","記録の整理"],"wordCount":5769,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"AI導入の基礎","item":"https://www.piste-ai.com/blog/category-ai-basics.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで閉店時の戸締りと火の元の確認の記録を整える","item":"https://www.piste-ai.com/blog/claude-code-closing-lockup-fire-check-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-closing-lockup-fire-check-records.html#faq","mainEntity":[{"@type":"Question","name":"警備の機械を入れていれば、記録は要りませんか","acceptedAnswer":{"@type":"Answer","text":"警備の機械は、扉が開いたことや人が入ったことを知らせてくれますが、ガスの元栓や電気の消し忘れまでは見てくれないことが多くあります。機械の画面の控えは、一覧の根拠の一つとして並べ、火の元や電気は人が確かめた記録を残します。"}},{"@type":"Question","name":"確かめの紙を毎日書くのは手間になりませんか","acceptedAnswer":{"@type":"Answer","text":"場所ごとに呼び名と時刻を書くだけなので、慣れれば一回あたり数分です。手間を減らしたいときは、確かめる場所を減らすのではなく、歩く順番に並べ替えると、抜けも減ります。"}},{"@type":"Question","name":"スタッフを疑っているように受け取られませんか","acceptedAnswer":{"@type":"Answer","text":"一覧で見るのは、どの場所で、どんな日に抜けが出やすいかという店の仕組みです。始める前に、誰かを責めるためではなく、抜けやすい場所を見つけて紙の形を直すためだと伝えておくと、記録が集まりやすくなります。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"確かめる場所が二十か所以内で、一か月分の紙がそろっていれば、一覧の下書きまでは一時間ほどが目安です。店の中を一周して場所を数える時間を、別に三十分ほど見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の確かめだけで済みます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで閉店時の戸締りと火の元の確認の記録を整える！中小企業のための日ごとの確かめた場所と時刻と確かめた人の一覧づくりと確かめの済んだ日・抜けのあった日を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-ai-basics.html">AI導入の基礎</a></nav>
+<p class="seo-postmeta"><time datetime="2026-11-24">公開日：2026年11月24日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-closing-lockup-fire-check-records.webp" alt="Claude Codeで閉店時の戸締りと火の元の確認の記録を整える！中小企業のための日ごとの確かめた場所と時刻と確かめた人の一覧づくりと確かめの済んだ日・抜けのあった日を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>閉めるときの戸締りと火の元の確かめが壁の紙・当番表・朝のメモ・スタッフの記憶に分かれ、誰が何時にどこを確かめたのかや、朝に見つかった抜けが前の晩の誰の確かめだったのかを答えられない中小企業の経営者・店長・事務の担当</li><li><strong>できるようになること：</strong>確かめの紙と当番表と朝のメモを日ごとの一覧にそろえ、確かめの済んだ日・書き漏れのある日・抜けのあった日・確かめが要る日を分ける判断材料を見られる状態にする</li><li><strong>必要なもの：</strong>Claude Code と、確かめの紙、閉める人の当番表、朝に気づいたことのメモ、店の中を一周して書き出した確かめる場所の一覧。鍵や元栓が閉まっているかは人がその場で確かめる</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年11月24日 ・ 読了目安 約9分</strong></p>
+<p>「朝に店へ来たら、裏口の鍵が開いたままだった」「ゆうべ最後に出たのが誰なのか、誰も答えられない」「家に帰ってから、ガスの元栓を閉めたかどうかが気になって店まで戻った」。中小企業の店や事務所では、閉めるときの確かめの記録が、壁に貼った確かめの紙、最後に出た人の記憶、警備の機械の画面、社長の頭の中に分かれています。日ごとに、どの場所を、何時に、誰が確かめ、抜けていたところがあったのかを一行に並べた一覧は、ほとんどの会社にありません。</p>
+<p>その結果、何が起きるか。開いたままの窓や消し忘れの電気に朝気づいても、前の晩に誰が閉めたのかが分からず、同じ抜けが繰り返される。確かめの紙に丸はついていても、本当に見て回ったのか、まとめて丸をつけたのかが分からない。担当が休んだ日や、閉める人が入れ替わった日にだけ抜けが出ていることにも気づけない。<strong>戸締りと火の元の本当の問題は、確かめる人の気のゆるみではなく、確かめる場所と時刻と確かめた人の記録が別々のところにあり、確かめの済んだ日と、抜けのあった日を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、壁の確かめの紙、閉める人の当番表、朝に気づいたことのメモ、スタッフの記憶を、日ごとの一覧にそろえ、確かめの済んだ日と抜けのあった日を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>鍵を閉めるのも、元栓を閉めるのも、電気を消すのも、閉めたかどうかを目で見て確かめるのも人であり、閉めたかどうかを機械に決めさせない</strong>ということです。この記事で扱うのは、その手前の「うちの会社では、どの場所を、いつ、誰が確かめ、どこが抜けていたのか」を並べる作業までです。</p>
+<p>なお、会社の鍵と合鍵の本数と持ち主の記録や、店内の清掃と当番の記録は、以前の別の記事で扱いました。今回は、<strong>閉めるときに確かめる場所ごとの、確かめた時刻と確かめた人と抜けの記録</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">戸締りと火の元の記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">戸締りと火の元の記録が「見えない」3つの理由</h2>
+<h3>1. 確かめる場所が、紙に全部書いていない</h3>
+<p>壁の確かめの紙には、正面の入口とレジ周りは書いてあっても、裏口、倉庫の窓、二階の換気扇、休憩室の電気ポットが抜けていることがよくあります。店を広げたり、機械を置き足したりしても、紙は昔のまま。紙にない場所は、確かめる人の覚えている範囲でしか見てもらえません。</p>
+<h3>2. 丸をつけた人と時刻が残らない</h3>
+<p>確かめの紙に丸だけをつける形だと、誰が何時に見たのかが残りません。閉める人が二人いる日は、お互いに相手が見たと思い込み、どちらも見ていない場所が出ます。丸がそろっていても、本当に一か所ずつ見て回ったのかは、後から分かりません。</p>
+<h3>3. 朝に気づいた抜けが、前の晩の記録とつながらない</h3>
+<p>朝に裏口が開いていた、電気がついていた、と気づいても、その話は朝の人の口から社長へ伝わって終わりです。前の晩に閉めた人、その日の当番、確かめの紙の丸と並べる場所がないので、どの場所で、どんな日に抜けが出やすいのかが見えてきません。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-closing-lockup-fire-check-records-01.webp" alt="機械に任せる範囲と、人が決める範囲" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>確かめの紙、当番表、朝に気づいたことのメモを一つの場所に集める</td></tr><tr><td>確かめる場所の洗い出し</td><td>人</td><td>店の中を歩いて、閉めるときに見るべき場所を書き出す</td></tr><tr><td>日ごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、日ごとと場所ごとの一覧にそろえる</td></tr><tr><td>気になる行の洗い出し</td><td>機械</td><td>確かめた人や時刻が書いていない日、朝に抜けが見つかった日に印をつける</td></tr><tr><td>閉めたかどうかの確かめ</td><td>人</td><td>鍵、元栓、電気を目で見て、手で触って確かめる</td></tr><tr><td>続け方の決定</td><td>人</td><td>確かめる場所の増減、閉める人の決め方は社長が決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を並べ直し、抜けている行に印をつけるところまでです。鍵が閉まっているか、元栓が閉まっているかを確かめるのは、その場にいる人です。一覧の上で丸がそろっていても、それで閉まっていることにはなりません。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-closing-lockup-fire-check-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：確かめる場所と手がかりを洗い出す</h3>
+<p>まず、閉める時刻に店の中を一周して、確かめるべき場所を書き出します。正面の入口、裏口、窓、シャッター、ガスの元栓、火を使う機械、電気、暖房と冷房、水道の蛇口、レジ、金庫など、置き場所ごとに呼び名をつけます。あわせて、手がかりになるものを集めます。壁の確かめの紙、閉める人の当番表、朝に気づいたことのメモ、警備の機械の画面の控えです。この段階では、誰が悪いかは考えず、事実だけを集めます。</p>
+<h3>ステップ2：日ごとにまとめ、根拠をつける</h3>
+<p>集めた記録を Claude Code に渡し、日ごとの一覧にまとめてもらいます。項目は、日付、曜日、閉めた時刻、閉めた人、確かめた場所、確かめなかった場所、二人で確かめたか、朝に気づいた抜け、抜けの手当て、根拠の十個です。あわせて、一日ごとに次の四つの種類をつけてもらいます。</p>
+<ul>
+<li>全部の場所に、確かめた人と時刻が書いてある日</li>
+<li>丸はあるが、確かめた人か時刻が抜けている日</li>
+<li>確かめていない場所が残っている日</li>
+<li>朝に抜けが見つかったのに、手当てが書いていない日</li>
+</ul>
+<p>一行ごとに、どの記録から書いたのかを添えてもらいます。記録から分からない項目は、推測で埋めずに「不明」と印をつけます。</p>
+<h3>ステップ3：場所の向きと、閉めた人の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは場所の向きです。どの場所で抜けが多いのかが分かり、裏口や二階の換気扇のように、目に入りにくい場所に抜けが集まっていることが見えます。もう一つは閉めた人の向きと曜日の向きです。当番が入れ替わった日、閉める時刻が遅くなった日、一人で閉めた日に抜けが出やすい、といった傾向が見えます。ここで見るのは店の仕組みの弱いところであって、誰かを責めるための材料ではありません。</p>
+<h3>ステップ4：社長と確かめて、四つの表に分ける</h3>
+<p>並べた一覧を社長と一緒に見て、四つの表に分けます。</p>
+<ul>
+<li><strong>確かめの済んだ日</strong>：全部の場所に、確かめた人と時刻がそろっている</li>
+<li><strong>書き漏れのある日</strong>：丸はあるが、確かめた人か時刻が分からない</li>
+<li><strong>抜けのあった日</strong>：確かめていない場所が残っていた、または朝に抜けが見つかった</li>
+<li><strong>確かめが要る日</strong>：朝に抜けが見つかったのに、手当ても前の晩の記録も分からない</li>
+</ul>
+<p>表に分けたら、場所ごとに抜けの回数を数えます。抜けの多い場所は、確かめの紙の順番を変える、見やすい位置に書く、といった見直しの候補として印をつけます。機械の印だけで、当番を変えたり、誰かに注意したりすることはしません。</p>
+<h3>ステップ5：決まりを三つつくり、月に一度確かめる</h3>
+<p>最後に、続けるための決まりを三つだけ決めます。</p>
+<ul>
+<li>確かめの紙は、場所ごとに確かめた人の呼び名と時刻を書く形にする</li>
+<li>火の元とガスの元栓は、指で差して声に出して確かめてから書く</li>
+<li>朝に抜けに気づいたら、その場で同じ紙に書き、社長へ伝える</li>
+</ul>
+<p>月に一度、一覧を見直します。Claude Code には、前回から足した日のうち、確かめていない場所が残っている日と、朝に抜けが見つかった日だけを抜き出してもらいます。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">閉店時の戸締りと火の元の確認の記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：項目と種類の分け方をこちらから指定する</h3>
+<p>「戸締りの記録をまとめて」とだけ頼むと、毎回違う形の表が出てきます。十個の項目と四つの種類を、言葉でそのまま渡します。形が決まっていれば、先月と今月を並べて、抜けのあった日が減ったかどうかを比べられます。</p>
+<h3>原則2：閉まっているかどうかを機械に決めさせない</h3>
+<p>「この日は全部閉まっていたか」と機械に決めさせてはいけません。機械が見ているのは紙に書かれた丸と文字であって、鍵や元栓そのものではありません。頼むのは、記録にあることだけを根拠つきで並べ、書いていないところに印をつけるところまでです。一覧に人の名前を書くときも、スタッフは呼び名で十分です。</p>
+<h3>原則3：一覧の中身を、店の中と見比べて確かめる</h3>
+<p>一覧ができたら、確かめる場所の数を、実際に店の中を一周して数えた場所の数と比べます。閉めた人は当番表と、朝の抜けはメモと照らし合わせます。合わないときは、どの行で食い違っているかを示してもらいます。機械がまとめた一覧を、そのまま正しい記録として使わないことが大切です。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>確かめる場所を見直さない</td><td>増えた機械や窓が抜ける</td><td>店の形が変わったら、その日に紙を書き直す</td></tr><tr><td>丸だけをつける</td><td>誰がいつ見たのか分からない</td><td>呼び名と時刻を書く形にする</td></tr><tr><td>二人で閉めて任せ合う</td><td>どちらも見ていない場所が出る</td><td>場所ごとに受け持つ人を決める</td></tr><tr><td>朝の抜けを口で伝えて終わる</td><td>前の晩の記録とつながらない</td><td>気づいたらその場で同じ紙に書く</td></tr><tr><td>一覧を見て終わる</td><td>同じ抜けが続く</td><td>月に一度、決まりを一つ見直す</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>よく抜ける場所</th><th>一覧で見えてくること</th></tr></thead><tbody><tr><td>飲食</td><td>ガスの元栓、揚げ物の機械</td><td>遅い時刻に閉めた日に、火の元の時刻が書いていないこと</td></tr><tr><td>小売</td><td>倉庫の窓、裏口</td><td>品出しのあった日に、裏口の確かめが抜けていること</td></tr><tr><td>美容・整体</td><td>器具の電気、暖房</td><td>一人で閉めた日に、器具の電気の確かめが抜けていること</td></tr><tr><td>製造・工場</td><td>機械の電気、資材置き場の扉</td><td>夜の作業があった日に、資材置き場の扉が開いていたこと</td></tr><tr><td>事務所</td><td>窓、湯沸かしの機械</td><td>最後に出た人が日によって違い、確かめた人が分からないこと</td></tr><tr><td>介護・福祉</td><td>調理場の火の元、出入口</td><td>夜勤との引き継ぎの日に、出入口の確かめが二重になっていないこと</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>警備の機械を入れていれば、記録は要りませんか</h3>
+<p>警備の機械は、扉が開いたことや人が入ったことを知らせてくれますが、ガスの元栓や電気の消し忘れまでは見てくれないことが多くあります。機械の画面の控えは、一覧の根拠の一つとして並べ、火の元や電気は人が確かめた記録を残します。</p>
+<h3>確かめの紙を毎日書くのは手間になりませんか</h3>
+<p>場所ごとに呼び名と時刻を書くだけなので、慣れれば一回あたり数分です。手間を減らしたいときは、確かめる場所を減らすのではなく、歩く順番に並べ替えると、抜けも減ります。</p>
+<h3>スタッフを疑っているように受け取られませんか</h3>
+<p>一覧で見るのは、どの場所で、どんな日に抜けが出やすいかという店の仕組みです。始める前に、誰かを責めるためではなく、抜けやすい場所を見つけて紙の形を直すためだと伝えておくと、記録が集まりやすくなります。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>確かめる場所が二十か所以内で、一か月分の紙がそろっていれば、一覧の下書きまでは一時間ほどが目安です。店の中を一周して場所を数える時間を、別に三十分ほど見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の確かめだけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>戸締りと火の元の記録が見えないのは、確かめる場所が紙に全部書いておらず、丸をつけた人と時刻が残らず、朝に気づいた抜けが前の晩の記録とつながらないという構造の問題</li>
+<li>鍵を閉めるのも、元栓を閉めるのも、閉めたかどうかを確かめるのも人。集めて、日ごとにそろえ、抜けている行に印をつけるのは機械の仕事</li>
+<li>実務は、確かめる場所と手がかりの洗い出し、日ごとのまとめ直しと根拠づけ、場所の向きと閉めた人の向きで並べる、社長と確かめて四つの表に分ける、決まりを三つつくって月に一度確かめる、の五つ</li>
+<li>一覧に入れる項目と種類の分け方をこちらから指定し、閉まっているかどうかを機械に決めさせず、中身を店の中と見比べて確かめる</li>
+<li>場所ごとに呼び名と時刻を書く。火の元は指で差して声に出して確かめる。朝の抜けはその場で書くところから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-stamp-point-card-records.html"><img src="../images/blog-claude-code-stamp-point-card-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeでお客様のスタンプカードとポイントの記録を整える</span></a><a class="seo-related-card" href="claude-code-fridge-temperature-records.html"><img src="../images/blog-claude-code-fridge-temperature-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで冷蔵庫と冷凍庫の温度の記録を整える</span></a><a class="seo-related-card" href="claude-code-weather-customer-count-records.html"><img src="../images/blog-claude-code-weather-customer-count-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで天気と客数の記録を整える</span></a></div>
+<p class="seo-related-more"><a href="category-ai-basics.html">「AI導入の基礎」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自分の会社の戸締りと火の元の記録を、この記事の手順で一覧にしてみたい」「確かめの紙と当番表を一緒に並べたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の日ごとの確かめの一覧づくりまでを一緒に進めます</li>
+<li>閉まっているかどうかを機械に決めさせず、記録にあることだけを根拠つきで並べさせるための頼み方の言葉を、その場で整理します</li>
+<li>月に一度、確かめていない場所と朝の抜けだけを見直す運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

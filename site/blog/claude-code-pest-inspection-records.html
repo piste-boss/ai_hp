@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで害虫とねずみの見回りの記録を整える</title>
+<meta name="description" content="害虫とねずみの見回りの記録が業者の報告の紙や点検表や記憶に分かれている中小企業向けに、Claude Codeで場所ごとの見た日と見つけたものと手当ての一覧をそろえ、手当ての済んだ場所とくり返し出る場所を見分ける手順を解説します。">
+<meta name="keywords" content="Claude Code,害虫,ねずみ,見回りの記録,衛生管理,中小企業,業務効率化,記録の整理">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-pest-inspection-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで害虫とねずみの見回りの記録を整える">
+  <meta property="og:description" content="害虫とねずみの見回りの記録が業者の報告の紙や点検表や記憶に分かれている中小企業向けに、Claude Codeで場所ごとの見た日と見つけたものと手当ての一覧をそろえ、手当ての済んだ場所とくり返し出る場所を見分ける手順を解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-pest-inspection-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-pest-inspection-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-11-27T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="AI導入の基礎">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで害虫とねずみの見回りの記録を整える">
+  <meta name="twitter:description" content="害虫とねずみの見回りの記録が業者の報告の紙や点検表や記憶に分かれている中小企業向けに、Claude Codeで場所ごとの見た日と見つけたものと手当ての一覧をそろえ、手当ての済んだ場所とくり返し出る場所を見分ける手順を解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-pest-inspection-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-pest-inspection-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-pest-inspection-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-pest-inspection-records.html","headline":"Claude Codeで害虫とねずみの見回りの記録を整える！中小企業のための場所ごとの見た日と見つけたものと手当ての一覧づくりと手当ての済んだ場所・くり返し出る場所を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで害虫とねずみの見回りの記録を整える","description":"害虫とねずみの見回りの記録が業者の報告の紙や点検表や記憶に分かれている中小企業向けに、Claude Codeで場所ごとの見た日と見つけたものと手当ての一覧をそろえ、手当ての済んだ場所とくり返し出る場所を見分ける手順を解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-pest-inspection-records-og.jpg","width":1200,"height":800},"datePublished":"2026-11-27T09:00:00+09:00","dateModified":"2026-11-27T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"AI導入の基礎","keywords":["Claude Code","害虫","ねずみ","見回りの記録","衛生管理","中小企業","業務効率化","記録の整理"],"wordCount":5947,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"AI導入の基礎","item":"https://www.piste-ai.com/blog/category-ai-basics.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで害虫とねずみの見回りの記録を整える","item":"https://www.piste-ai.com/blog/claude-code-pest-inspection-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-pest-inspection-records.html#faq","mainEntity":[{"@type":"Question","name":"見つかることがめったにない店でも、一覧は要りますか","acceptedAnswer":{"@type":"Answer","text":"めったにない店ほど、前にいつどこで出たかを誰も覚えていません。一行でも残っていれば、次に見つけたときに、初めてなのか二回目なのかが分かります。保健所や取引先から見回りの様子を聞かれたときにも、そのまま見せられます。"}},{"@type":"Question","name":"業者に任せていれば、店の記録は要りませんか","acceptedAnswer":{"@type":"Answer","text":"業者が来るのは月に一度か、もっと間があくことがほとんどです。その間に見つけたことを書いておくと、業者が来た日に、見てほしい場所をまとめて伝えられます。業者の報告の紙と店の記録を並べると、手当てが効いているかどうかも確かめやすくなります。"}},{"@type":"Question","name":"写真から虫の種類を機械に当ててもらえますか","acceptedAnswer":{"@type":"Answer","text":"写真を見せて、見た目の特徴を言葉にする手伝いはできます。ただし、種類の見立てを、そのまま薬や道具の選び方に使うのはおすすめしません。最後は専門の業者に実物か写真を見てもらい、確かめてから決めます。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"業者の報告の紙と点検表が半年分ほどそろっていれば、一覧の下書きまでは一時間ほどが目安です。紙の字を読み取りやすくするために、写真を撮るか打ち直す時間を、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の見直しだけで済みます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで害虫とねずみの見回りの記録を整える！中小企業のための場所ごとの見た日と見つけたものと手当ての一覧づくりと手当ての済んだ場所・くり返し出る場所を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-ai-basics.html">AI導入の基礎</a></nav>
+<p class="seo-postmeta"><time datetime="2026-11-27">公開日：2026年11月27日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-pest-inspection-records.webp" alt="Claude Codeで害虫とねずみの見回りの記録を整える！中小企業のための場所ごとの見た日と見つけたものと手当ての一覧づくりと手当ての済んだ場所・くり返し出る場所を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>害虫とねずみの見回りの記録が業者の報告の紙・壁の点検表・スタッフの口頭の報告・道具を置いた人の記憶に分かれ、どの場所でいつ何が見つかりどう手当てしたのかを答えられない、食べ物や品物を扱う中小企業の経営者・店長・衛生の担当</li><li><strong>できるようになること：</strong>業者の報告の紙と点検表とスタッフの報告を場所ごとの一覧にそろえ、手当ての済んだ場所・書き漏れのある場所・くり返し出る場所・確かめが要る場所を分ける判断材料を見られる状態にする</li><li><strong>必要なもの：</strong>Claude Code と、業者の報告の紙、壁の点検表、スタッフの報告のメモ、道具を置いた場所の控え。見回りと手当ての方法の選択、業者に頼むかどうかの判断は人が行う</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年11月27日 ・ 読了目安 約9分</strong></p>
+<p>「先月も同じ棚の裏で虫を見たはずなのに、いつだったか誰も覚えていない」「業者さんが置いていった報告の紙が、事務所の引き出しに重なったままになっている」「捕まえる道具を置いた場所を、置いた本人しか知らない」。食べ物や品物を扱う中小企業の店や作業場では、害虫とねずみの見回りの記録が、業者の報告の紙、壁の点検表、スタッフの口頭の報告、置いた人の記憶に分かれています。場所ごとに、いつ、誰が見て、何を見つけ、どう手当てしたのかを一行に並べた一覧は、ほとんどの会社にありません。</p>
+<p>その結果、何が起きるか。同じ場所でくり返し出ているのに、毎回「たまたま」で片づけられる。業者に頼んだ手当ての後に、出なくなったのかどうかを誰も確かめていない。捕まえる道具の取り替えの時期が過ぎたまま、置きっぱなしになる。<strong>害虫とねずみの見回りの本当の問題は、掃除の丁寧さではなく、見た記録と手当ての記録とその後の記録が別々のところにあり、手当ての済んだ場所と、くり返し出る場所を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、業者の報告の紙、壁の点検表、スタッフの報告、道具を置いた場所の控えを、場所ごとの一覧にそろえ、手当ての済んだ場所とくり返し出る場所を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>見回るのも、手当ての方法を選ぶのも、業者に頼むかどうかを決めるのも人であり、薬を使うかどうかを機械に決めさせない</strong>ということです。この記事で扱うのは、その手前の「うちの店では、どの場所で、いつ、何が見つかり、どう手当てしたのか」を並べる作業までです。</p>
+<p>なお、店内の清掃と当番の記録や、冷蔵庫と冷凍庫の温度の記録は、以前の別の記事で扱いました。今回は、<strong>場所ごとの見回りで見つけたものと、その手当てと、その後どうなったかの記録</strong>に絞ります。衛生の決まりそのものや薬の扱いは、保健所や専門の業者に確かめてください。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">害虫とねずみの見回りの記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">害虫とねずみの見回りの記録が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-pest-inspection-records-01.webp" alt="害虫とねずみの見回りの記録が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>1. 見つけたことが、口頭の一言で終わる</h3>
+<p>虫やねずみの跡を見つけたスタッフは、その場で片づけて、近くの人に一言伝えて終わりにしがちです。どの場所で、何を、どれくらい見たのかは、どこにも書かれません。次に別の人が同じ場所で見つけても、初めてのこととして扱われます。</p>
+<h3>2. 業者の報告の紙と、店の点検表がつながらない</h3>
+<p>業者が置いていく報告の紙には、見た場所と見つけたものと使ったものが書いてあります。けれども、その紙は事務所にしまわれ、店の壁の点検表とは別のままです。業者が「ここに気をつけてください」と書いた場所を、毎日の見回りで誰も見ていないことがあります。</p>
+<h3>3. 手当ての後を、誰も確かめていない</h3>
+<p>すき間をふさいだ、道具を置いた、業者に頼んだ。手当てをした日は覚えていても、その後に出なくなったのかどうかは書かれません。効いた手当てと効かなかった手当ての区別がつかないまま、同じ手当てをくり返すことになります。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>業者の報告の紙、壁の点検表、スタッフの報告のメモを一つの場所に集める</td></tr><tr><td>見回り</td><td>人</td><td>決めた場所を、決めた日に、自分の目で見る</td></tr><tr><td>手当ての選び方</td><td>人</td><td>ふさぐ、片づける、道具を置く、業者に頼むを、責任者が選ぶ</td></tr><tr><td>場所ごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、場所ごとの一覧にそろえる</td></tr><tr><td>気になる行の洗い出し</td><td>機械</td><td>手当ての後の記録がない行、同じ場所で三回以上出ている行に印をつける</td></tr><tr><td>業者に頼むかどうかの判断</td><td>人</td><td>頼む、様子を見る、やり方を変えるは、社長や店の責任者が決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を並べ直し、抜けている行とくり返している行に印をつけるところまでです。どの薬を使うか、どの道具を置くかは、機械の答えで決めません。分からないときは、専門の業者に見てもらってから決めます。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-pest-inspection-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：見回る場所と手がかりを洗い出す</h3>
+<p>まず、見回る場所を書き出します。出入り口、搬入口、流しの下、排水の溝、棚の裏、ごみ置き場、倉庫の隅、天井の点検口。場所には「流し下の左」「搬入口の右の棚」のように、誰が読んでも同じところを指す呼び名をつけます。あわせて、手がかりになるものを集めます。業者の報告の紙、壁の点検表、スタッフの報告のメモ、道具を置いた場所の控え、修理の記録です。この段階では、誰の掃除が足りなかったかは考えず、事実だけを集めます。</p>
+<h3>ステップ2：場所ごとにまとめ、根拠をつける</h3>
+<p>集めた記録を Claude Code に渡し、場所ごとの一覧にまとめてもらいます。項目は、見た日、場所の呼び名、見た人、見つけたもの、数や量の目安、考えられる入り口、手当ての中身、手当てをした人、手当ての日、その後に確かめた日、その後の様子、根拠の十二個です。あわせて、一行ごとに次の四つの種類をつけてもらいます。</p>
+<ul>
+<li>見つけてから手当ての後までの記録が、そろっている場所</li>
+<li>手当てはしたが、その後を確かめた日が抜けている場所</li>
+<li>見つけたことは書いてあるが、手当ての中身が書いていない場所</li>
+<li>手当ての後にも、同じ場所でまた見つかっている場所</li>
+</ul>
+<p>一行ごとに、どの記録から書いたのかを添えてもらいます。記録から分からない項目は、推測で埋めずに「不明」と印をつけます。虫の種類が分からないときも、機械に名前を当てさせず、「小さな黒い虫」「ふんのようなもの」と、見たままの言葉で残します。</p>
+<h3>ステップ3：場所の向きと、月の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは場所の向きです。流しの下、搬入口、ごみ置き場と並べると、くり返し出ている場所と、一度きりの場所が分かれます。もう一つは月の向きです。暖かくなる時期、雨の多い時期、仕入れの増える時期に、見つかる回数が増えていないかが見えます。来年の同じ時期の前に、どの場所を先に見ておけばよいかが分かるようになります。</p>
+<h3>ステップ4：責任者と確かめて、四つの表に分ける</h3>
+<p>並べた一覧を社長や店の責任者と一緒に見て、四つの表に分けます。</p>
+<ul>
+<li><strong>手当ての済んだ場所</strong>：手当ての後に確かめた日があり、その後は見つかっていない</li>
+<li><strong>書き漏れのある場所</strong>：手当てはしたが、その後を確かめた記録がない</li>
+<li><strong>くり返し出る場所</strong>：手当ての後にも、同じ場所でまた見つかっている</li>
+<li><strong>確かめが要る場所</strong>：見つけたことだけが書いてあり、どう応じたのかが分からない</li>
+</ul>
+<p>表に分けたら、くり返し出る場所ごとに、考えられる入り口と手当ての中身を見比べます。すき間が残っているのか、置き方が合っていないのか、荷物と一緒に入ってくるのかで、次の手が変わります。機械の印だけで、業者を替えたり、誰かに注意したりすることはしません。</p>
+<h3>ステップ5：決まりを三つつくり、季節の変わり目に見直す</h3>
+<p>最後に、続けるための決まりを三つだけ決めます。</p>
+<ul>
+<li>見つけたら、片づける前に、場所の呼び名と見たままの様子を紙に書く</li>
+<li>業者の報告の紙が届いたら、その日のうちに、気をつける場所を店の点検表に書き写す</li>
+<li>手当てをしたら、次に確かめる日を決めて、点検表に書いておく</li>
+</ul>
+<p>季節の変わり目と、業者が来る日の前に、一覧を見直します。Claude Code には、手当ての後を確かめた日がまだ書かれていない場所だけを抜き出してもらい、業者に見てもらう場所の一覧として渡します。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">害虫とねずみの見回りの記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：項目と種類の分け方をこちらから指定する</h3>
+<p>「見回りの記録をまとめて」とだけ頼むと、毎回違う形の表が出てきます。十二個の項目と四つの種類を、言葉でそのまま渡します。形が決まっていれば、去年と今年を並べて、くり返し出る場所が減ったかどうかを比べられます。</p>
+<h3>原則2：薬を使うかどうかを機械に決めさせない</h3>
+<p>「この虫にはどの薬がよいか」を機械に決めさせてはいけません。機械は店の床も排水の溝も、置いてある食べ物も見ていません。頼むのは、記録にあることだけを根拠つきで並べ、書いていないところとくり返しているところに印をつけるところまでです。</p>
+<h3>原則3：一覧の中身を、報告の紙と点検表と見比べて確かめる</h3>
+<p>一覧ができたら、見つかった回数を、業者の報告の紙と壁の点検表の印の数と比べます。場所の呼び名と手当ての日は、元の紙と一行ずつ照らし合わせます。合わないときは、どの行で食い違っているかを示してもらいます。機械がまとめた一覧を、そのまま正しい記録として使わないことが大切です。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>見つけてすぐ片づけて終わる</td><td>どこで何が出たかが残らない</td><td>片づける前に、場所と様子を書く</td></tr><tr><td>場所を「奥のほう」と書く</td><td>次の人が同じところを見られない</td><td>場所ごとに呼び名を決めて、図に書きこむ</td></tr><tr><td>業者の紙をしまったままにする</td><td>気をつける場所を誰も見ない</td><td>届いた日に、点検表へ書き写す</td></tr><tr><td>手当ての後を見ない</td><td>効いたかどうかが分からない</td><td>次に確かめる日を、手当ての日に決める</td></tr><tr><td>一覧を見て終わる</td><td>来年の同じ時期にまた出る</td><td>季節の変わり目に、決まりを一つ見直す</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>よく見つかる場面</th><th>一覧で見えてくること</th></tr></thead><tbody><tr><td>飲食店</td><td>流しの下、排水の溝、ごみ置き場</td><td>同じ流しの下で、暖かい時期に毎年出ていること</td></tr><tr><td>菓子・パン</td><td>粉の置き場、棚の裏</td><td>粉の袋を床に置いた週に、回数が増えていること</td></tr><tr><td>食品の小売</td><td>搬入口、段ボールの置き場</td><td>荷物が多く届く曜日の後に、見つかっていること</td></tr><tr><td>宿泊</td><td>客室、布団の部屋、厨房</td><td>客室で受けた申し出が、厨房の見回りと別に残っていること</td></tr><tr><td>倉庫・卸</td><td>荷物の隅、シャッターの下</td><td>シャッターのすき間をふさいだ後も、同じ隅で出ていること</td></tr><tr><td>美容・サロン</td><td>タオルの置き場、給湯のまわり</td><td>業者が書いた気をつける場所を、誰も見ていなかったこと</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>見つかることがめったにない店でも、一覧は要りますか</h3>
+<p>めったにない店ほど、前にいつどこで出たかを誰も覚えていません。一行でも残っていれば、次に見つけたときに、初めてなのか二回目なのかが分かります。保健所や取引先から見回りの様子を聞かれたときにも、そのまま見せられます。</p>
+<h3>業者に任せていれば、店の記録は要りませんか</h3>
+<p>業者が来るのは月に一度か、もっと間があくことがほとんどです。その間に見つけたことを書いておくと、業者が来た日に、見てほしい場所をまとめて伝えられます。業者の報告の紙と店の記録を並べると、手当てが効いているかどうかも確かめやすくなります。</p>
+<h3>写真から虫の種類を機械に当ててもらえますか</h3>
+<p>写真を見せて、見た目の特徴を言葉にする手伝いはできます。ただし、種類の見立てを、そのまま薬や道具の選び方に使うのはおすすめしません。最後は専門の業者に実物か写真を見てもらい、確かめてから決めます。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>業者の報告の紙と点検表が半年分ほどそろっていれば、一覧の下書きまでは一時間ほどが目安です。紙の字を読み取りやすくするために、写真を撮るか打ち直す時間を、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の見直しだけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>害虫とねずみの見回りの記録が見えないのは、見つけたことが口頭の一言で終わり、業者の報告の紙と店の点検表がつながらず、手当ての後を誰も確かめていないという構造の問題</li>
+<li>見回るのも、手当ての方法を選ぶのも、業者に頼むかどうかを決めるのも人。集めて、場所ごとにそろえ、抜けている行とくり返している行に印をつけるのは機械の仕事</li>
+<li>実務は、見回る場所と手がかりの洗い出し、場所ごとのまとめ直しと根拠づけ、場所の向きと月の向きで並べる、責任者と確かめて四つの表に分ける、決まりを三つつくって季節の変わり目に見直す、の五つ</li>
+<li>一覧に入れる項目と種類の分け方をこちらから指定し、薬を使うかどうかを機械に決めさせず、中身を報告の紙と点検表と見比べて確かめる</li>
+<li>片づける前に書く。業者の紙は届いた日に書き写す。手当てをしたら次に確かめる日を決めるところから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-fridge-temperature-records.html"><img src="../images/blog-claude-code-fridge-temperature-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで冷蔵庫と冷凍庫の温度の記録を整える</span></a><a class="seo-related-card" href="claude-code-stamp-point-card-records.html"><img src="../images/blog-claude-code-stamp-point-card-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeでお客様のスタンプカードとポイントの記録を整える</span></a><a class="seo-related-card" href="claude-code-weather-customer-count-records.html"><img src="../images/blog-claude-code-weather-customer-count-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで天気と客数の記録を整える</span></a></div>
+<p class="seo-related-more"><a href="category-ai-basics.html">「AI導入の基礎」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自分の店の見回りの記録を、この記事の手順で一覧にしてみたい」「業者の報告の紙と店の点検表を一緒に並べたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の場所ごとの一覧づくりまでを一緒に進めます</li>
+<li>薬を使うかどうかを機械に決めさせず、記録にあることだけを根拠つきで並べさせるための頼み方の言葉を、その場で整理します</li>
+<li>季節の変わり目と業者が来る日の前に、確かめの済んでいない場所だけを見直す運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

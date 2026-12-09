@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで切手と商品券などの金券の記録を整える！中小企業のための種類ごとの買った日と残りと使った先の一覧づくりと帳簿と合う金券・確かめが要る金券を分ける判断材料整理ガイド</title>
+<meta name="description" content="切手や商品券、プリペイドカードなどの金券を、Claude Codeで種類ごとの買った日・残り・使った先の一覧にそろえ、帳簿と合う金券と確かめが要る金券を分ける手順を中小企業向けに解説します。">
+<meta name="keywords" content="Claude Code,金券,切手,商品券,プリペイドカード,中小企業,業務効率化">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Codeで切手と商品券などの金券の記録を整える">
+<meta property="og:description" content="切手や商品券、プリペイドカードなどの金券を、Claude Codeで種類ごとの買った日・残り・使った先の一覧にそろえ、帳簿と合う金券と確かめが要る金券を分ける手順を中小企業向けに解説します。">
+<meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-postage-giftcard-records.html">
+<meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-postage-giftcard-records-og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html"><img src="../images/logo.png" alt="Piste ロゴ"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap">
+<h1>Claude Codeで切手と商品券などの金券の記録を整える！中小企業のための種類ごとの買った日と残りと使った先の一覧づくりと帳簿と合う金券・確かめが要る金券を分ける判断材料整理ガイド</h1>
+<p class="meta"></p>
+<p class="lead"><strong>2026年11月8日 ・ 読了目安 約9分</strong></p>
+<p>「金庫に切手のシートがあるが、いつ何枚買ったのか誰も覚えていない」「取引先へのお礼に渡した商品券が、帳簿のどこに載っているのか分からない」「交通系のカードに入れたお金が、いくら残っているのか答えられない」。中小企業では、切手や商品券、プリペイドカードのような金券が、総務の引き出し、経理の金庫、社長の机、営業の鞄に分かれて置かれています。何を、いつ、いくらで買い、いくら残り、どこへ使ったのかを一行に並べた一覧は、ほとんどの会社にありません。</p>
+<p>その結果、何が起きるか。決算のときに残っている切手の枚数を数え直す。お礼に渡した商品券の相手が分からず、経費の説明ができない。古い額面の切手が使われないまま眠り続ける。<strong>金券の記録の本当の問題は、担当者のずさんさではなく、買った記録と、置いてある実物と、使った記録が別々の場所に残り、帳簿と合う金券と、確かめが要る金券を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、購入の控え、領収書、払い出しのメモ、贈答の控えに散らばった記録を、金券ごとの一覧にそろえ、帳簿と合う金券と、確かめが要る金券を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>どの科目で処理するか、税の扱いをどうするかは税理士に確かめて人が決め、誰にどれだけ持たせるか、何に使ってよいかは社長が決める</strong>ということです。この記事で扱うのは、その手前の「会社は今、どの金券をどれだけ持ち、どこへ使ったのか」を並べる作業までです。</p>
+<p>なお、収入印紙と、小口の現金の出し入れは、以前の別の記事で扱いました。お客様に販売する回数券や、取引先との慶弔のやり取りも別の記事で扱っています。今回は、<strong>会社が自分で買って持っている切手と商品券などの金券の記録</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">金券の記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">金券の記録が「見えない」3つの理由</h2>
+<h3>1. 買った記録と、置いてある実物が別の場所にある</h3>
+<p>切手は郵便局でまとめて買い、領収書は経理の綴りに入ります。実物は総務の引き出しにしまわれ、使うたびに一枚ずつ減っていきます。商品券は社長がまとめて買い、机の中に置いてあることもあります。領収書には合計の金額しか書かれていないので、何枚残っているのかは、引き出しを開けて数えるまで分かりません。</p>
+<h3>2. 使った記録が、残らないか、別の名前で残る</h3>
+<p>切手は郵便を出すたびに使われ、その都度の記録はほとんど残りません。商品券は取引先へのお礼や従業員への贈り物として渡され、記録が残っても「お礼」「手土産」のような名前になります。プリペイドカードは、入れた金額は分かっても、何に使ったかは利用の明細を見ないと分かりません。使った記録がないので、残りの数と買った数が合っているかを確かめられません。</p>
+<h3>3. 種類と額面がばらばらで、数え方がそろわない</h3>
+<p>切手には額面がいくつもあり、料金が変わると古い額面と足し合わせて使います。商品券は発行元によって使える店も期限も違います。プリペイドカードは一枚ずつ残高が違います。一つの表にまとめようとしても、枚数で数えるのか金額で数えるのかがそろわず、担当者ごとに違う書き方になります。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>購入の控え、領収書、払い出しのメモ、贈答の控え、プリペイドカードの利用の明細を一つの場所に集める</td></tr><tr><td>実物の確かめ</td><td>人</td><td>引き出しや金庫にある金券の種類と枚数、カードの残高を数えて書き出す</td></tr><tr><td>金券ごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、種類・額面・買った日・買った数・金額・置き場所・持つ人・使った先・残り・根拠の一覧にそろえる</td></tr><tr><td>帳簿との突き合わせ</td><td>機械</td><td>買った数から使った数を引いた残りと、数えた実物を比べ、合わない行に印をつける</td></tr><tr><td>使い道の確かめ</td><td>人</td><td>渡した相手や使った目的を、持っていた人や社長に確かめる</td></tr><tr><td>科目と税の扱い</td><td>人</td><td>どの科目で処理するか、税の扱いをどうするかは税理士に確かめて決める</td></tr><tr><td>持たせ方と使い方の決まり</td><td>人</td><td>誰にどれだけ持たせるか、何に使ってよいかは社長が決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を金券ごとに並べ直し、残りの計算と実物を比べ、合わない行と使い道の分からない行に印をつけるところまでです。実物を数えること、使い道を確かめること、科目と決まりを決めることは人が行います。</p>
+<h2 id="s3">実務5ステップ</h2>
+<h3>ステップ1：金券の手がかりを全部洗い出す</h3>
+<p>まず、手がかりになるものを書き出します。ここ一年分の購入の控えと領収書、経理の綴り、総務の払い出しのメモ、贈答の控え、プリペイドカードの利用の明細です。あわせて、引き出しや金庫、社長の机、営業の鞄に置いてある金券を一度すべて集め、種類と額面ごとに枚数を数えます。カードは一枚ずつ残高を確かめて控えます。この段階では、使い道の良し悪しは考えず、事実だけを集めます。</p>
+<h3>ステップ2：金券ごとにまとめ、種類と根拠をつける</h3>
+<p>集めた書類と、数えた結果を Claude Code に渡し、金券ごとの一覧にまとめてもらいます。項目は、種類、額面、買った日、買った数、金額、置き場所、持つ人、使った先、残り、根拠の十個から始めます。あわせて、一行ごとに次の四つの種類をつけてもらいます。</p>
+<ul>
+<li>買った数と使った数と残りが合っている</li>
+<li>残りが合わない（多い、または少ない）</li>
+<li>使った先が分からない</li>
+<li>買った記録が見当たらない</li>
+</ul>
+<p>一行ごとに、どの書類から書いたのかを添えてもらいます。書類から分からない買った日や使った先は、推測で埋めずに「不明」と印をつけます。</p>
+<h3>ステップ3：種類の向きと、持つ人の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは種類の向きです。切手、商品券、プリペイドカードのように種類ごとに並べると、使われないまま眠っている額面や、期限の近い商品券が見えてきます。もう一つは持つ人の向きです。持つ人ごとに並べると、一人に多く集まっている金券や、辞めた人の名前のまま残っている金券が一目で分かります。</p>
+<h3>ステップ4：社長と確かめて、四つの表に分ける</h3>
+<p>並べた一覧を社長と一緒に見て、四つの表に分けます。</p>
+<ul>
+<li><strong>帳簿と合う金券</strong>：残りが合い、使い道も分かっている</li>
+<li><strong>残りを数え直す金券</strong>：残りが合わない。もう一度数えるか、払い出しの記録を探す</li>
+<li><strong>使い道を確かめる金券</strong>：使った先が分からない。持っていた人に確かめる</li>
+<li><strong>買った記録を探す金券</strong>：実物はあるが、買った記録がない。領収書や明細を探す</li>
+</ul>
+<p>表に分けたら、確かめる相手と期日を一行ずつ書き添えます。科目や税の扱いで迷う行は、税理士に確かめる行として別に印をつけます。</p>
+<h3>ステップ5：決まりを三つつくり、月に一度確かめる</h3>
+<p>最後に、続けるための決まりを三つだけ決めます。</p>
+<ul>
+<li>金券を買ったら、その日のうちに一覧に一行足す</li>
+<li>金券を使ったり渡したりしたら、相手と目的を一言で書く</li>
+<li>置き場所を一つに決め、持ち出すときは名前を書く</li>
+</ul>
+<p>月に一度、実物を数えて一覧の残りと比べます。Claude Code には、新しく足された行と、残りが合わない行だけを抜き出してもらいます。</p>
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：項目と種類の分け方をこちらから指定する</h3>
+<p>「金券の一覧を作って」とだけ頼むと、毎回違う形の表が出てきます。十個の項目と四つの種類を、言葉でそのまま渡します。形が決まっていれば、月ごとの一覧を並べて比べられます。</p>
+<h3>原則2：科目や使い道の良し悪しを機械に決めさせない</h3>
+<p>「この使い方は経費になりますか」と機械に決めさせてはいけません。頼むのは、書類にあることだけを根拠つきで並べ、合わない行と分からない行に印をつけるところまでです。判断は、税理士と社長が行います。</p>
+<h3>原則3：一覧の合計を、領収書と実物で確かめる</h3>
+<p>一覧ができたら、買った金額の合計を領収書の合計と比べ、残りの合計を数えた実物と比べてもらいます。合わないときは、どの行で食い違っているかを示してもらいます。機械がまとめた数字を、そのまま帳簿の数字として使わないことが大切です。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>実物を数えずに始める</td><td>書類の上だけで残りを計算し、実際の枚数と合わない</td><td>最初に一度、全部集めて数える</td></tr><tr><td>額面を分けずに数える</td><td>枚数だけ数えて金額が合わない</td><td>額面ごとに行を分ける</td></tr><tr><td>贈答の相手を書かない</td><td>渡した商品券の説明ができない</td><td>渡したその日に相手と目的を一言書く</td></tr><tr><td>カードの残高を確かめない</td><td>入れた金額だけで残りを計算してしまう</td><td>一枚ずつ残高を確かめて控える</td></tr><tr><td>置き場所が人ごとに違う</td><td>引き出しごとに残りがばらばらになる</td><td>置き場所を一つに決め、持ち出しは名前を書く</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>よくある金券</th><th>一覧で見えてくること</th></tr></thead><tbody><tr><td>士業の事務所</td><td>書類の送付に使う切手</td><td>額面ごとの使われ方と、買い足しの間隔</td></tr><tr><td>小売・飲食</td><td>取引先へのお礼の商品券</td><td>渡した相手と時期、使い道の説明がつくか</td></tr><tr><td>建設・工務店</td><td>現場の移動に使う交通系のカード</td><td>持つ人ごとの残高と、入れた金額の流れ</td></tr><tr><td>製造業</td><td>見学に来たお客様への手土産の商品券</td><td>渡した数と、残りが合っているか</td></tr><tr><td>美容・サロン</td><td>お客様への案内状に使う切手</td><td>時期ごとの使われ方と、眠っている額面</td></tr><tr><td>教室・スクール</td><td>発表会や行事の景品に使う商品券</td><td>行事ごとに使った数と、残りの置き場所</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>金券の科目や税の扱いも、Claude Code に決めてもらえますか</h3>
+<p>この記事の手順では、決めてもらいません。科目や税の扱いは、使い方や会社の状況で変わるので、税理士に確かめて人が決めます。機械に任せるのは、確かめるための材料を一覧にそろえるところまでです。</p>
+<h3>残りが合わない金券が見つかったら、どうすればよいですか</h3>
+<p>まず、一覧に事実として書き、もう一度実物を数えます。それでも合わないときは、払い出しのメモや贈答の控えを探し、持っていた人に確かめます。誰かの責任と決めつけず、記録の残し方を見直すきっかけにします。</p>
+<h3>古い額面の切手が眠っています。どうすればよいですか</h3>
+<p>まず、一覧に額面と枚数を書き、どれくらい使われずに残っているかを見えるようにします。足し合わせて使うか、ほかの使い方があるかは、郵便局の案内を確かめて人が決めます。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>金券が数種類の会社で、一年分の領収書と控えがそろっていれば、実物を数える時間を含めて、一覧の下書きまでは一時間ほどが目安です。持っていた人に確かめる時間と、社長と一緒に確かめる時間は、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の確かめだけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>金券の記録が見えないのは、買った記録と置いてある実物が別の場所にあり、使った記録が残らず、種類と額面がばらばらで数え方がそろわないという構造の問題</li>
+<li>科目と税の扱いは税理士に確かめて人が決め、誰にどれだけ持たせるか、何に使ってよいかは社長が決めること。集めて、金券ごとにそろえて、残りと実物を比べ、合わない行に印をつけるのは機械の仕事</li>
+<li>実務は、手がかりの洗い出しと実物の数え上げ、金券ごとのまとめ直しと種類と根拠づけ、種類の向きと持つ人の向きで並べる、社長と確かめて四つの表に分ける、決まりを三つつくって月に一度確かめる、の五つ</li>
+<li>一覧に入れる項目と種類の分け方をこちらから指定し、科目や使い道の良し悪しを機械に決めさせず、合計を領収書と実物で確かめる</li>
+<li>実物を数えずに始めない。額面を分けて数える。渡した相手と目的をその日に書く。置き場所を一つに決めるところから始める</li>
+</ul>
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の切手や商品券を、この記事の手順で一覧にしてみたい」「領収書や控えを、どこまで読み取らせてよいか分からない」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 税込3,000円</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の金券ごとの一覧づくりまでを一緒に進めます</li>
+<li>科目の判断を機械に決めさせず、書類にあることだけを根拠つきで並べさせるための頼み方の言葉を、その場で整理します</li>
+<li>月に一度、実物と一覧を比べる運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+</body>
+</html>

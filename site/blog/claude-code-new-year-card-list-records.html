@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで年賀状の送り先と喪中の記録を整える｜中小企業向け</title>
+<meta name="description" content="宛名ソフトの名簿・印刷の控え・総務の手帳・名刺・届いた年賀状と喪中のはがきに散らばった年賀状の送り先の記録を相手ごとの一覧にそろえ、喪中の相手・何年も届いていない相手・宛名が変わった相手に印をつけ、今年送る相手と見直す相手を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。">
+<meta name="keywords" content="Claude Code,年賀状,喪中,宛名,総務,中小企業,業務自動化,AI">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-new-year-card-list-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで年賀状の送り先と喪中の記録を整える｜中小企業向け">
+  <meta property="og:description" content="宛名ソフトの名簿・印刷の控え・総務の手帳・名刺・届いた年賀状と喪中のはがきに散らばった年賀状の送り先の記録を相手ごとの一覧にそろえ、喪中の相手・何年も届いていない相手・宛名が変わった相手に印をつけ、今年送る相手と見直す相手を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-new-year-card-list-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-new-year-card-list-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-10-22T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="業務記録・現場改善">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで年賀状の送り先と喪中の記録を整える｜中小企業向け">
+  <meta name="twitter:description" content="宛名ソフトの名簿・印刷の控え・総務の手帳・名刺・届いた年賀状と喪中のはがきに散らばった年賀状の送り先の記録を相手ごとの一覧にそろえ、喪中の相手・何年も届いていない相手・宛名が変わった相手に印をつけ、今年送る相手と見直す相手を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-new-year-card-list-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-new-year-card-list-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-new-year-card-list-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-new-year-card-list-records.html","headline":"Claude Codeで年賀状の送り先と喪中の記録を整える！中小企業のための相手ごとの宛名と送った年の一覧づくりと今年送る相手・見直す相手を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで年賀状の送り先と喪中の記録を整える｜中小企業向け","description":"宛名ソフトの名簿・印刷の控え・総務の手帳・名刺・届いた年賀状と喪中のはがきに散らばった年賀状の送り先の記録を相手ごとの一覧にそろえ、喪中の相手・何年も届いていない相手・宛名が変わった相手に印をつけ、今年送る相手と見直す相手を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-new-year-card-list-records-og.jpg","width":1200,"height":800},"datePublished":"2026-10-22T09:00:00+09:00","dateModified":"2026-10-22T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","年賀状","喪中","宛名","総務","中小企業","業務自動化","AI"],"wordCount":6609,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで年賀状の送り先と喪中の記録を整える｜中小企業向け","item":"https://www.piste-ai.com/blog/claude-code-new-year-card-list-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-new-year-card-list-records.html#faq","mainEntity":[{"@type":"Question","name":"年賀状をやめる会社も増えていますが、一覧は必要ですか","acceptedAnswer":{"@type":"Answer","text":"やめるにしても、どの相手にどう伝えるか、別の形のご挨拶にするかを決めるには、今だれに出しているかの一覧が要ります。続ける会社にも、やめる会社にも、まず並べることが判断の材料になります。"}},{"@type":"Question","name":"喪中の相手には、何を出せばよいですか","acceptedAnswer":{"@type":"Answer","text":"寒中見舞いを出すか、何も出さずに翌年から戻すかは、相手との関係と会社の考え方で変わります。この記事の手順で整えた表は、その判断の材料です。出し方の作法は、社内で決める人が確かめて決めてください。"}},{"@type":"Question","name":"名刺や届いたはがきの写真を、Claude Code に渡してよいですか","acceptedAnswer":{"@type":"Answer","text":"会社宛ての名刺や年賀状の、会社名と担当者と所在地までは、一覧づくりに使って構いません。個人のお宅の宛名が写っているものは、渡す前に分けておき、会社として扱いを決めてから使います。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"送り先が二百件ほどで、名簿の書き出しとはがきの写真がそろっていれば、一覧の下書きまでは一時間ほどが目安です。社長と担当者で目を通す時間は、相手の数によって変わります。来年からは、一覧と頼み方の言葉を使い回せるので、突き合わせだけで済みます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで年賀状の送り先と喪中の記録を整える！中小企業のための相手ごとの宛名と送った年の一覧づくりと今年送る相手・見直す相手を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-operations.html">業務記録・現場改善</a></nav>
+<p class="seo-postmeta"><time datetime="2026-10-22">公開日：2026年10月22日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-new-year-card-list-records.webp" alt="Claude Codeで年賀状の送り先と喪中の記録を整える！中小企業のための相手ごとの宛名と送った年の一覧づくりと今年送る相手・見直す相手を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>年賀状の送り先を宛名ソフトの名簿と担当者の記憶でしか把握できず、喪中の相手や取引の終わった相手、担当が替わった相手への出し方を毎年十二月に慌てて決めている中小企業の経営者・総務担当</li><li><strong>できるようになること：</strong>宛名ソフトの名簿・印刷の控え・総務の手帳・名刺・届いた年賀状と喪中のはがきに散らばった送り先の記録を相手ごとの一覧にそろえ、喪中の相手・何年も届いていない相手・宛名が変わった相手・名簿に足す候補に印をつけて、今年送る相手と見直す相手を社内で決められる状態にする</li><li><strong>必要なもの：</strong>Claude Code と、宛名ソフトの名簿の書き出し・去年の印刷の控え・届いた年賀状と喪中のはがきの写真・今の取引先の一覧、個人のお宅の宛名は仕事の一覧に混ぜないという社内の決まり</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年10月22日 ・ 読了目安 約9分</strong></p>
+<p>「去年どこに年賀状を出したのか、宛名ソフトの中身と手元の控えが合わない」「喪中のはがきを受け取った取引先に、うっかり年賀状を出してしまった」「担当が替わった会社に、前の担当者の名前のまま毎年送り続けている」。中小企業では、年賀状の送り先の記録が、宛名ソフトの名簿、印刷を頼んだお店の注文の控え、総務の手帳、社長の名刺の束、届いた年賀状と喪中のはがきの束、そして担当者の記憶に分かれて残ります。相手ごとに、どの宛名で、いつから送っていて、去年は届いたか、喪中の知らせはあったかを、一枚に並べて見たことがある会社は、ほとんどありません。</p>
+<p>その結果、何が起きるか。何年も前に取引が終わった相手に、毎年同じ枚数を刷り続ける。喪中の知らせを受け取った人と、年賀状を出す人が別で、知らせが一覧に届かない。届いた年賀状にお返しを出したかどうかが、松の内を過ぎても分からない。<strong>年賀状の送り先の本当の問題は、枚数の多さや手間ではなく、相手ごとの宛名と送った年と喪中の知らせを一度も並べたことがないため、今年送る相手と見直す相手を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、宛名ソフトの名簿、印刷の控え、手帳、名刺、届いたはがきの束に散らばった年賀状の送り先の記録を一つの一覧にそろえ、相手の向きと年の向きで並べ、今年送る相手と見直す相手を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>どの相手に送るか、送るのをやめるか、年賀状の代わりに別の形のご挨拶にするかの判断は、社長や担当者など、社内で決める人が行うこと</strong>です。また、<strong>個人のお宅の宛名は、決めた人だけが見られる場所に分けて残し、仕事で使う一覧とは混ぜません</strong>。この記事で扱うのは、その手前の「どの相手に、どの宛名で、いつから、去年はどうだったか」を並べる作業までです。</p>
+<p>なお、取引先の担当者が替わったときの記録は以前の記事「取引先の担当者交代の記録」で、お中元やお歳暮など付き合いの費用は「交際費と手土産の記録」で扱いました。今回は、<strong>年に一度、決まった時期にまとめて出すご挨拶の送り先</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">年賀状の送り先が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">頼み方3原則</a></li><li><a href="#s5">つまずきやすい5つの型</a></li><li><a href="#s6">業種別の効きどころ</a></li><li><a href="#s7">よくあるご質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">年賀状の送り先が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-new-year-card-list-records-01.webp" alt="年賀状の送り先が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>1. 名簿を見直すのが、一年に一度、いちばん忙しい時期になる</h3>
+<p>年賀状の名簿を開くのは、たいてい十二月の半ば、年末の仕事が重なる時期です。見直す時間がないまま、去年の名簿をそのまま印刷に回します。一年の間に起きた取引の終わりや、担当の交代、会社の移転は、その名簿にほとんど反映されません。</p>
+<h3>2. 喪中の知らせは、出す人とは別の人の手に届く</h3>
+<p>喪中のはがきは、十一月から十二月にかけて、会社の郵便受けや社長の自宅、担当者の机にばらばらに届きます。受け取った人が名簿を直す人と違えば、知らせはそこで止まります。翌年に向けて、喪中だった相手に戻すことも、だれも覚えていません。</p>
+<h3>3. 届いた年賀状と、出した年賀状が、一つの表にならない</h3>
+<p>正月明けに届いた年賀状は、束のまま引き出しにしまわれます。こちらが出していない相手から届いた分に、お返しを出したかどうか。こちらが出したのに、何年も届いていない相手はだれか。出した側と届いた側が、同じ表に並ぶことは、まずありません。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>宛名ソフトの名簿の書き出し、印刷の注文の控え、手帳、名刺、届いた年賀状と喪中のはがきの束を一つの場所に集める</td></tr><tr><td>相手ごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、相手の会社名・宛名・担当者・送り始めた年・去年出したか・去年届いたか・喪中の知らせの一覧にそろえる</td></tr><tr><td>根拠づけ</td><td>機械</td><td>一行ごとに、どの名簿やはがきから書いたかを添える。書いていない値は空欄のままにする</td></tr><tr><td>取引先の一覧との突き合わせ</td><td>機械</td><td>会社名を今の取引先の一覧と並べ、ここ数年取引のない相手に印をつける</td></tr><tr><td>担当者と宛先の突き合わせ</td><td>機械</td><td>名簿の担当者の名前と会社の所在地を、新しい名刺や届いたはがきと並べ、食い違う相手に印をつける</td></tr><tr><td>送るかどうかの判断</td><td>人</td><td>今年も送るか、送るのをやめるか、別の形のご挨拶にするかを決める</td></tr><tr><td>文面と枚数の判断</td><td>人</td><td>会社としての文面、社長の一言を添える相手、刷る枚数を決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を並べ直し、印をつけるところまでです。どの相手との付き合いを大切にするかは、会社の方針と、これまでの関係で変わります。そこは人が決めます。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-new-year-card-list-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：年賀状の送り先の記録を全部洗い出す</h3>
+<p>まず、記録のありかを書き出します。宛名ソフトの名簿、印刷を頼んだお店の注文の控え、総務の手帳、社長や営業担当の名刺の束、去年と一昨年に届いた年賀状の束、喪中のはがきの束。宛名ソフトの名簿は、表の形で書き出しておきます。届いたはがきの束は、宛名の面と差出人が読めるように写真を撮ります。この段階では、きれいに整える必要はありません。集めることだけに集中します。</p>
+<h3>ステップ2：相手ごとにまとめ、種類と根拠をつける</h3>
+<p>集めた記録と写真を Claude Code に渡し、相手ごとの一覧にまとめてもらいます。項目は、相手の会社名、宛名、担当者、送り始めた年、去年出したか、去年届いたか、喪中の知らせ、根拠の八つから始めます。あわせて、次の五つの種類に分けます。</p>
+<ul>
+<li>毎年出していて、毎年届いている</li>
+<li>こちらは出しているが、何年も届いていない</li>
+<li>届いているのに、こちらの名簿に載っていない</li>
+<li>今年、喪中の知らせを受け取った</li>
+<li>担当者や会社の所在地が、新しい名刺やはがきと食い違う</li>
+</ul>
+<p>一行ごとに、どの名簿やはがきから書いたのかを添えてもらいます。担当者の名前や送り始めた年が読み取れない物は、推測で埋めずに空欄にします。</p>
+<h3>ステップ3：相手の向きと、年の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは相手の向きです。取引先、仕入れ先、協力会社、お客様、地域や業界の付き合いと、相手の種類ごとに並べると、どの付き合いに何枚を使っているかが見えます。もう一つは年の向きです。送り始めた年と、最後に届いた年で並べると、長く続いている相手と、こちらからだけ出し続けている相手が分かれます。</p>
+<h3>ステップ4：今年の名簿の候補を、四つの表に分ける</h3>
+<p>一覧を印刷して、社長と担当者で目を通し、書き込みます。そのうえで、次の四つの表に分けます。</p>
+<ul>
+<li>今年は控える相手の表（喪中の知らせを受け取った相手）</li>
+<li>見直す相手の表（ここ数年取引がなく、何年も届いていない相手）</li>
+<li>宛名を直す相手の表（担当者や会社の所在地が変わった相手）</li>
+<li>名簿に足す候補の表（届いているのに載っていない相手、今年新しく取引が始まった相手）</li>
+</ul>
+<p>この四つの表が、今年送る相手と見直す相手を分ける材料になります。送るのをやめるのか、別の形のご挨拶にするのか、もう一年様子を見るのかは、この表を見て人が決めます。喪中の相手には、松の内が明けてから寒中見舞いを出すかどうかも、この表で決めておきます。</p>
+<h3>ステップ5：決まりを三つつくり、来年の秋に使い回す</h3>
+<p>最後に、決まりを三つだけ決めます。</p>
+<ul>
+<li>喪中のはがきを受け取ったら、受け取った人がその日のうちに一覧に一行書き込む</li>
+<li>正月明けに届いた年賀状は、束のまま片づけず、一覧の「届いたか」の欄を埋めてからしまう</li>
+<li>毎年十月に、一覧と取引先の一覧を突き合わせてから、名簿を印刷に回す</li>
+</ul>
+<p>名簿を直してよい人を一人か二人に決めておくと、宛名ソフトの中身が散らばりません。一度つくった一覧と頼み方の言葉は、来年の秋もそのまま使えます。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">年賀状の送り先と喪中の記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">頼み方3原則</h2>
+<h3>原則1：一覧に入れる項目を、こちらから指定する</h3>
+<p>「年賀状の名簿を整えて」とだけ頼むと、項目は毎回変わります。相手の会社名、宛名、担当者、送り始めた年、去年出したか、去年届いたか、喪中の知らせ、根拠と、欄をこちらから決めて渡します。拠点や部署ごとに出している会社は、出す側の部署の欄を最初の列に置きます。</p>
+<h3>原則2：名前と所在地は、名簿とはがきにある言葉で書かせ、推測させない</h3>
+<p>担当者が分からない相手を「おそらく営業部長」と埋めさせてはいけません。読み取れなければ空欄、読み取った値には、どの名簿やはがきから読んだかを添えてもらいます。個人のお宅の宛名が混ざっている場合は、仕事の一覧に写さず、別に分けるよう、最初に言葉で伝えておきます。</p>
+<h3>原則3：一覧の枚数を、去年の印刷の控えと届いたはがきの両方と突き合わせる</h3>
+<p>一覧の「去年出した」の数を、印刷を頼んだときの枚数と、手元に残った余りの枚数と並べます。さらに「去年届いた」の数を、届いたはがきの束の枚数と並べます。数が合わないときは、手書きで足した相手か、名簿から漏れた相手がいます。合わない理由を書き込む欄を一つ設けておくと、来年の見直しがずっと楽になります。</p>
+<h2 id="s5">つまずきやすい5つの型</h2>
+<h3>型1：宛名ソフトの名簿だけで一覧をつくる</h3>
+<p>宛名ソフトの名簿は、あくまで「出すつもりの相手」です。実際に届いたか、喪中だったかは、はがきの束の側にしか残っていません。必ず届いた年賀状と喪中のはがきも一緒に渡します。</p>
+<h3>型2：全部の相手の今を確かめてから始めようとする</h3>
+<p>何百件の相手が今も同じ担当、同じ所在地かを全部確かめてからでは、十二月に間に合いません。まず分かる分で一覧をつくり、取引が続いている相手から順に確かめていきます。</p>
+<h3>型3：個人のお宅の宛名を、仕事の一覧に混ぜる</h3>
+<p>社長個人の付き合いや、社員の家族の宛名まで一つの一覧に入れると、見てよい人の範囲が決められなくなります。仕事の一覧には会社宛ての相手だけを入れ、個人のお宅宛ては、決めた人だけが見られる場所に分けます。</p>
+<h3>型4：届かなくなった相手を、すぐに名簿から消す</h3>
+<p>何年も届いていない相手でも、大切なお客様や、昔お世話になった方かもしれません。見直す相手の表に入れたうえで、社長や担当者が一件ずつ決めます。機械の印は、消す理由ではなく、確かめるきっかけです。</p>
+<h3>型5：一覧をつくって、決まりを一つも変えない</h3>
+<p>一覧は、つくった日から古くなります。喪中の知らせを受け取ったら書き込む、届いたら欄を埋める、十月に突き合わせる。この三つのうち、一つからでも始めないと、来年の十二月にまた同じ状態に戻ります。</p>
+<h2 id="s6">業種別の効きどころ</h2>
+<table><thead><tr><th>業種</th><th>効きどころ</th></tr></thead><tbody><tr><td>製造業・加工業</td><td>仕入れ先と協力工場への年賀状が多い。年の向きの表で、取引が終わった工場への分を見直す</td></tr><tr><td>建設業・工務店</td><td>施主のお客様と協力業者が混ざりやすい。相手の向きの表で、お客様と業者を分け、文面を出し分ける</td></tr><tr><td>飲食業・小売業</td><td>常連のお客様への年賀状が中心になる。届いた側の表で、お返しを出したかを松の内のうちに確かめる</td></tr><tr><td>運送業・物流</td><td>荷主の担当者が替わりやすい。宛名を直す相手の表で、前の担当者の名前のまま送るのを防ぐ</td></tr><tr><td>医療・介護・福祉</td><td>地域の関係機関や、ご利用の方のご家族とのご挨拶がある。個人のお宅宛ては仕事の一覧と分けて扱う</td></tr><tr><td>事務所中心の会社</td><td>顧問先や紹介元への年賀状が多い。名簿に足す候補の表で、今年新しく始まった付き合いを漏らさない</td></tr></tbody></table>
+<h2 id="s7">よくあるご質問</h2>
+<h3>年賀状をやめる会社も増えていますが、一覧は必要ですか</h3>
+<p>やめるにしても、どの相手にどう伝えるか、別の形のご挨拶にするかを決めるには、今だれに出しているかの一覧が要ります。続ける会社にも、やめる会社にも、まず並べることが判断の材料になります。</p>
+<h3>喪中の相手には、何を出せばよいですか</h3>
+<p>寒中見舞いを出すか、何も出さずに翌年から戻すかは、相手との関係と会社の考え方で変わります。この記事の手順で整えた表は、その判断の材料です。出し方の作法は、社内で決める人が確かめて決めてください。</p>
+<h3>名刺や届いたはがきの写真を、Claude Code に渡してよいですか</h3>
+<p>会社宛ての名刺や年賀状の、会社名と担当者と所在地までは、一覧づくりに使って構いません。個人のお宅の宛名が写っているものは、渡す前に分けておき、会社として扱いを決めてから使います。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>送り先が二百件ほどで、名簿の書き出しとはがきの写真がそろっていれば、一覧の下書きまでは一時間ほどが目安です。社長と担当者で目を通す時間は、相手の数によって変わります。来年からは、一覧と頼み方の言葉を使い回せるので、突き合わせだけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>年賀状の送り先が見えないのは、名簿を見直すのが一年でいちばん忙しい時期で、喪中の知らせが出す人とは別の手に届き、出した側と届いた側が一つの表にならないという構造の問題</li>
+<li>どの相手に送るか、やめるか、別の形のご挨拶にするかは、社内で決める人が判断すること。集めて、相手ごとにそろえて、取引先の一覧や新しい名刺と突き合わせ、印をつけるのは機械の仕事</li>
+<li>実務は、記録の洗い出し、相手ごとのまとめ直しと種類と根拠づけ、相手の向きと年の向きで並べる、四つの表に分ける、決まりを三つつくって来年の秋に使い回す、の五つ</li>
+<li>一覧に入れる項目をこちらから指定し、名前と所在地は名簿とはがきにある言葉で書かせ、一覧の枚数を印刷の控えと届いたはがきの両方と突き合わせる</li>
+<li>宛名ソフトだけで済ませない。全部確かめるまで待たない。個人のお宅の宛名は混ぜない。届かない相手をすぐに消さない。決まりは一つから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-key-holder-records.html"><img src="../images/blog-claude-code-key-holder-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで会社の鍵と合鍵の記録を整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-emergency-supplies-records.html"><img src="../images/blog-claude-code-emergency-supplies-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで防災用品と備蓄品の記録を整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-brochure-catalog-records.html"><img src="../images/blog-claude-code-brochure-catalog-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeでカタログとパンフレットの版と在庫を整える｜中小企業向け</span></a></div>
+<p class="seo-related-more"><a href="category-operations.html">「業務記録・現場改善」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の年賀状の送り先を、この記事の手順で一覧にしてみたい」「名刺や届いたはがきの写真から、どこまで読み取らせてよいか分からない」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の相手ごと・年ごとの一覧づくりまでを一緒に進めます</li>
+<li>担当者や所在地を推測で埋めさせず、個人のお宅の宛名を仕事の一覧に混ぜないための頼み方の言葉を、その場で整理します</li>
+<li>喪中の知らせを受け取るたびに一行書き込み、毎年十月に突き合わせる運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+<p>これまで多くの中小企業や一人社長の方の業務自動化をお手伝いしてきた経験をもとに、年賀状の送り先に限らず、日々の事務の中で「並べていないから見えない」「見えないから決められない」仕事を減らすお手伝いをしています。</p>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

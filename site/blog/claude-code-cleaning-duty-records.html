@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで店内の清掃と当番の記録を整える｜中小企業向け</title>
+<meta name="description" content="店内の清掃の記録が当番の表や点検の紙や日報や記憶に分かれて残る中小企業向けに、Claude Codeで場所ごとの掃除した日・担当・気づいたことの一覧をそろえ、済んでいる清掃と間のあいた清掃を見分ける材料を整える手順を解説します。">
+<meta name="keywords" content="Claude Code,清掃,掃除,当番表,清掃記録,中小企業,業務効率化,記録の整理">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-cleaning-duty-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで店内の清掃と当番の記録を整える｜中小企業向け">
+  <meta property="og:description" content="店内の清掃の記録が当番の表や点検の紙や日報や記憶に分かれて残る中小企業向けに、Claude Codeで場所ごとの掃除した日・担当・気づいたことの一覧をそろえ、済んでいる清掃と間のあいた清掃を見分ける材料を整える手順を解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-cleaning-duty-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-cleaning-duty-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-11-16T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="業務記録・現場改善">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで店内の清掃と当番の記録を整える｜中小企業向け">
+  <meta name="twitter:description" content="店内の清掃の記録が当番の表や点検の紙や日報や記憶に分かれて残る中小企業向けに、Claude Codeで場所ごとの掃除した日・担当・気づいたことの一覧をそろえ、済んでいる清掃と間のあいた清掃を見分ける材料を整える手順を解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-cleaning-duty-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-cleaning-duty-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-cleaning-duty-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-cleaning-duty-records.html","headline":"Claude Codeで店内の清掃と当番の記録を整える！中小企業のための場所ごとの掃除した日と担当と気づいたことの一覧づくりと済んでいる清掃・間のあいた清掃を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで店内の清掃と当番の記録を整える｜中小企業向け","description":"店内の清掃の記録が当番の表や点検の紙や日報や記憶に分かれて残る中小企業向けに、Claude Codeで場所ごとの掃除した日・担当・気づいたことの一覧をそろえ、済んでいる清掃と間のあいた清掃を見分ける材料を整える手順を解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-cleaning-duty-records-og.jpg","width":1200,"height":800},"datePublished":"2026-11-16T09:00:00+09:00","dateModified":"2026-11-16T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","清掃","掃除","当番表","清掃記録","中小企業","業務効率化","記録の整理"],"wordCount":6523,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで店内の清掃と当番の記録を整える｜中小企業向け","item":"https://www.piste-ai.com/blog/claude-code-cleaning-duty-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-cleaning-duty-records.html#faq","mainEntity":[{"@type":"Question","name":"掃除のたびに書くのは、手間が増えませんか","acceptedAnswer":{"@type":"Answer","text":"毎日の掃除は、した人の名前と、飛ばしたところの一言だけで足ります。一回あたり、十秒もかかりません。たまの掃除は回数が少ないので、した日を一行足すだけです。Claude Code に頼むのは、月に一度の並べ直しと、間のあいた行の抜き出しです。日々の書き込みを機械にさせる必要はありません。"}},{"@type":"Question","name":"掃除の間隔は、どう決めればよいですか","acceptedAnswer":{"@type":"Answer","text":"最初から細かく決める必要はありません。まず、毎日、週に一度、月に一度、年に数回の四つに、場所を振り分けます。一覧を二、三か月続けると、汚れやすい場所と、そうでもない場所が見えてきます。そのうえで社長が間隔を見直します。保健所などの決まりがある業種は、その決まりを先に確かめます。"}},{"@type":"Question","name":"過去の記録は、どこまでさかのぼればよいですか","acceptedAnswer":{"@type":"Answer","text":"まずは、直近の三か月分の当番の表と、手元に残っている業者の報告から始めます。たまの掃除は、前回の日だけ分かれば足ります。分からない場所は「不明」のまま一覧に入れ、次に掃除した日から記録を始めます。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"掃除する場所が三十から五十ほどの店で、当番の表が残っていれば、文字に起こす時間を含めて、一覧の下書きまでは二時間ほどが目安です。店内を一周して場所を書き出す時間は、別に三十分ほど見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の確かめだけで済みます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで店内の清掃と当番の記録を整える！中小企業のための場所ごとの掃除した日と担当と気づいたことの一覧づくりと済んでいる清掃・間のあいた清掃を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-operations.html">業務記録・現場改善</a></nav>
+<p class="seo-postmeta"><time datetime="2026-11-16">公開日：2026年11月16日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-cleaning-duty-records.webp" alt="Claude Codeで店内の清掃と当番の記録を整える！中小企業のための場所ごとの掃除した日と担当と気づいたことの一覧づくりと済んでいる清掃・間のあいた清掃を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>店内や事務所のどの場所を、いつ誰が掃除し、何に気づいたのかを答えられない中小企業の経営者・店長・事務や店舗の担当</li><li><strong>できるようになること：</strong>壁の当番の表・点検の紙・日報のひとこと・業者の作業の報告に分かれた清掃の記録を場所ごとの一覧にそろえ、済んでいる清掃と間のあいた清掃を分ける判断材料を見られる状態にする</li><li><strong>必要なもの：</strong>Claude Code と、当番の表や点検の紙の書き写し、日報のひとこと、業者の作業の報告と請求の控え、店内を一周して書き出した掃除する場所の一覧。掃除ときれいになったかの確かめは人が行い、間隔と頼み先は社長が決める</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年11月16日 ・ 読了目安 約9分</strong></p>
+<p>「お客様に、お手洗いの換気扇にほこりがたまっていると言われたが、前にいつ掃除したのかを誰も答えられない」「当番の表は壁に貼ってあるが、丸がついていない日は、やっていないのか、書き忘れたのかが分からない」「エアコンの中の掃除を去年頼んだ気がするが、どの業者に、いつ頼んだのかの控えが見つからない」。中小企業の店や事務所では、清掃の記録が、壁の当番の表、お手洗いの点検の紙、日報のひとこと、業者からの作業の報告、スタッフの記憶に分かれて残っています。どの場所を、いつ、誰が掃除し、そのとき何に気づいたのかを一行に並べた一覧は、ほとんどの会社にありません。</p>
+<p>その結果、何が起きるか。毎日の床と机はきれいなのに、棚の上や換気扇のように回数の少ない場所は、前回から何か月あいているのかが誰にも分からない。当番が気づいた水もれや電球切れが、口頭で伝えたきりになる。業者に頼む掃除の時期を過ぎていても、気づく人がいない。<strong>店内の清掃と当番の記録の本当の問題は、スタッフのやる気の不足ではなく、掃除した記録と、気づいたことの記録と、業者に頼んだ記録が別々のところに残り、済んでいる清掃と、間のあいた清掃を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、当番の表、点検の紙、日報のひとこと、業者の作業の報告を、場所ごとの一覧にそろえ、済んでいる清掃と、間のあいた清掃を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>掃除をすることと、きれいになったかを目で確かめることは人が行い、どの場所をどれくらいの間隔で掃除するかは社長が決め、機械に「きれいです」と言わせない</strong>ということです。この記事で扱うのは、その手前の「うちの店には、どの場所があり、それぞれ前にいつ誰が掃除し、何に気づいたのか」を並べる作業までです。</p>
+<p>なお、設備と備品の点検の記録、消耗品の購入の記録、廃棄とロスの記録は、以前の別の記事で扱いました。今回は、<strong>店内と事務所の清掃について、場所ごとの掃除した記録と、そのとき気づいたことの記録と、業者に頼んだ記録</strong>に絞ります。飲食店などで保健所に求められる衛生管理の記録の決まりは、保健所や専門家に確かめてください。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">店内の清掃と当番の記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">店内の清掃と当番の記録が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-cleaning-duty-records-01.webp" alt="店内の清掃と当番の記録が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>1. 毎日の掃除と、たまの掃除が同じ紙に載っていない</h3>
+<p>壁の当番の表に載っているのは、床、机、お手洗いのように毎日する掃除です。一方、窓、棚の上、換気扇、冷蔵庫の裏、エアコンのフィルターのように、月に一度や年に数回の掃除は、表のどこにも載っていません。思い出した人が、手のあいたときにやっています。そのため、たまの掃除ほど、前回がいつだったのかの記録が残りません。</p>
+<h3>2. 丸がない日の意味が分からない</h3>
+<p>当番の表に丸がついていない日があっても、やっていないのか、やったけれど書き忘れたのかは、表からは分かりません。反対に、丸がついていても、時間がなくて一部を飛ばした日があります。丸だけの記録では、どこまで済んだのかが読み取れず、後から確かめる手がかりになりません。</p>
+<h3>3. 気づいたことが、掃除の記録と別のところに行く</h3>
+<p>掃除をしていると、水もれ、壁の汚れ、電球切れ、備品のぐらつきに気づきます。けれども当番の表には書く欄がないので、口頭で店長に伝えるか、日報にひとこと書くだけになります。伝えた人が休みの日には、誰がその話を聞いたのかも分かりません。手当てが済んだかどうかの記録も残りません。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>当番の表、点検の紙、日報のひとこと、業者の作業の報告と請求の控えを一つの場所に集める</td></tr><tr><td>今の様子の確かめ</td><td>人</td><td>店内を一周して、掃除する場所を全部書き出し、今の様子をそのまま控える</td></tr><tr><td>場所ごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、場所・掃除の中身・決めた間隔・前回の日・した人・済んだ範囲・気づいたこと・手当ての様子・業者の名前・根拠の一覧にそろえる</td></tr><tr><td>間のあいた場所の洗い出し</td><td>機械</td><td>決めた間隔より前回から日がたっている行と、前回の日が分からない行に印をつける</td></tr><tr><td>掃除と目での確かめ</td><td>人</td><td>掃除をすること、きれいになったかを見て確かめることはスタッフと店長が行う</td></tr><tr><td>間隔と頼み先の決定</td><td>人</td><td>どの場所をどれくらいの間隔で掃除するか、業者に頼むかどうかは社長が決める</td></tr><tr><td>続け方の決定</td><td>人</td><td>どこに書くか、誰がいつ見るかは社長が決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を場所ごとに並べ直し、決めた間隔と前回の日を比べ、間のあいた行と分からない行に印をつけるところまでです。きれいかどうかの判断は、その場を見た人が行います。スタッフの名前をそのまま機械に渡すかどうかも、先に社長が決めておきます。名前を社内の番号に置き換えて渡す形でも、この一覧は作れます。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">店内の清掃と当番の記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-cleaning-duty-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：手がかりと今の様子を全部洗い出す</h3>
+<p>まず、手がかりになるものを書き出します。壁の当番の表、お手洗いの点検の紙、日報のひとこと、業者の作業の報告と請求の控えです。紙のものは、書いてあるとおりに文字に起こします。あわせて、今の様子を確かめます。入口から奥まで一周し、掃除する場所を、床、窓、棚の上、換気扇というように細かく書き出します。この段階では、誰の落ち度かは考えず、事実だけを集めます。期間は、まず直近の三か月分から始めれば十分です。</p>
+<h3>ステップ2：場所ごとにまとめ、種類と根拠をつける</h3>
+<p>集めた記録と、場所の書き出しを Claude Code に渡し、場所ごとの一覧にまとめてもらいます。項目は、場所、掃除の中身、決めた間隔、前回の日、した人、済んだ範囲、気づいたこと、手当ての様子、業者の名前、根拠の十個から始めます。あわせて、一行ごとに次の四つの種類をつけてもらいます。</p>
+<ul>
+<li>決めた間隔のうちに掃除が済んでいる</li>
+<li>前回の記録はあるが、決めた間隔より日がたっている</li>
+<li>掃除はしているが、気づいたことの手当てが残っている</li>
+<li>前回の日が分からない、または間隔が決まっていない</li>
+</ul>
+<p>一行ごとに、どの記録から書いたのかを添えてもらいます。記録から分からない日やした人は、推測で埋めずに「不明」と印をつけます。丸がついていない日は、「していない」と決めつけずに「記録なし」と書いてもらいます。</p>
+<h3>ステップ3：場所の向きと、間隔の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは場所の向きです。入口、客席、お手洗い、厨房や作業場、事務所、倉庫というように並べると、どの場所に記録のない行が集まっているのかが分かります。もう一つは間隔の向きです。毎日、週に一度、月に一度、年に数回というように並べると、たまの掃除ほど前回の日が空いていることが一目で分かります。曜日ごとに記録なしの日を数えてもらうと、人の少ない曜日に抜けが集まっていることも見えてきます。</p>
+<h3>ステップ4：社長と確かめて、四つの表に分ける</h3>
+<p>並べた一覧を社長と一緒に見て、四つの表に分けます。</p>
+<ul>
+<li><strong>済んでいる清掃</strong>：決めた間隔のうちに掃除した日があり、気づいたことも片づいている</li>
+<li><strong>間のあいた清掃</strong>：前回から、決めた間隔より日がたっている</li>
+<li><strong>手当てが残る清掃</strong>：掃除はしたが、水もれや汚れなど、気づいたことの手当てが済んでいない</li>
+<li><strong>確かめが要る清掃</strong>：前回の日が分からない、間隔や担当が決まっていない</li>
+</ul>
+<p>表に分けたら、次にする人と期日を一行ずつ書き添えます。お客様の目に入る場所と、前回から長くあいている行は上に並べ、先に手をつけます。業者に頼むかどうかを決める行は、社長が決める行として別に印をつけます。</p>
+<h3>ステップ5：決まりを三つつくり、月に一度確かめる</h3>
+<p>最後に、続けるための決まりを三つだけ決めます。</p>
+<ul>
+<li>掃除をしたら、丸だけで済ませず、した日と、した人と、飛ばしたところがあればそれを書く</li>
+<li>気づいたことは、口頭だけで済ませず、同じ行に書き、手当てが済んだらその日を書き足す</li>
+<li>たまの掃除と、業者に頼む掃除は、毎日の表とは別の一覧にして、前回の日と次の目安を書く</li>
+</ul>
+<p>月に一度、一覧を見直します。Claude Code には、前回から増えた行と、決めた間隔を過ぎた行と、気づいたことの手当てが空いたままの行だけを抜き出してもらいます。</p>
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：項目と種類の分け方をこちらから指定する</h3>
+<p>「掃除の一覧を作って」とだけ頼むと、毎回違う形の表が出てきます。十個の項目と四つの種類を、言葉でそのまま渡します。形が決まっていれば、先月の一覧と今月の一覧を並べて、間のあいた場所が増えたのか減ったのかを比べられます。</p>
+<h3>原則2：きれいかどうかを機械に決めさせない</h3>
+<p>「この店の掃除は足りていますか」と機械に決めさせてはいけません。足りているかどうかは、その場を見た人の目と、社長が決めた間隔で決まります。頼むのは、集めた記録にあることだけを根拠つきで並べ、間のあいた行と分からない行に印をつけるところまでです。当番の表の下書きを頼む場合も、貼り出す前に店長が読み、実際の人数で回るかを確かめます。</p>
+<h3>原則3：一覧の中身を、元の記録と見比べて確かめる</h3>
+<p>一覧ができたら、場所の数を、店内を一周して書き出した数と比べてもらいます。前回の日が入っている行は、元の当番の表や業者の報告を見ながら一行ずつ見比べます。手書きの日付は読み違えが起きやすいので、月と日は特に確かめます。合わないときは、どの行で食い違っているかを示してもらいます。機械がまとめた一覧を、そのまま正しい記録として使わないことが大切です。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>丸だけをつける</td><td>飛ばしたところが分からず、後で確かめられない</td><td>した人の名前と、飛ばしたところを一言書く</td></tr><tr><td>たまの掃除を表に載せない</td><td>換気扇や棚の上が、何か月もそのままになる</td><td>別の一覧に、前回の日と次の目安を書く</td></tr><tr><td>気づいたことを口頭で済ませる</td><td>水もれや電球切れの手当てが遅れる</td><td>同じ行に書き、手当ての済んだ日を足す</td></tr><tr><td>業者の報告をしまい込む</td><td>前にいつ頼んだのか、いくらだったのかが分からない</td><td>頼んだ日と中身と業者の名前を一覧に写す</td></tr><tr><td>見直す日を決めない</td><td>間のあいた場所に、言われるまで気づかない</td><td>月に一度、空いたままの行だけを見る</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>よくある清掃</th><th>一覧で見えてくること</th></tr></thead><tbody><tr><td>飲食店</td><td>厨房の床、排水のまわり、換気扇、冷蔵庫の中</td><td>閉店の遅い曜日ほど、記録なしの日が多いこと</td></tr><tr><td>美容・サロン</td><td>施術の台、鏡、洗い場、タオルの置き場</td><td>鏡の上や照明のように、目より高い場所の前回が分からないこと</td></tr><tr><td>小売・卸</td><td>売り場の棚、入口のガラス、倉庫の床</td><td>棚の入れ替えのときしか、棚の奥を掃除していないこと</td></tr><tr><td>工務店・設備</td><td>事務所、作業場、資材の置き場、社用車の中</td><td>車の中の掃除を、誰がいつしたのかの記録がないこと</td></tr><tr><td>士業・事務所</td><td>応接の部屋、お手洗い、給湯のまわり</td><td>来客の前だけ掃除していて、間隔が決まっていないこと</td></tr><tr><td>ジム・教室</td><td>床、器具、更衣の部屋、空調のフィルター</td><td>フィルターの掃除を、去年から一度もしていないこと</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>掃除のたびに書くのは、手間が増えませんか</h3>
+<p>毎日の掃除は、した人の名前と、飛ばしたところの一言だけで足ります。一回あたり、十秒もかかりません。たまの掃除は回数が少ないので、した日を一行足すだけです。Claude Code に頼むのは、月に一度の並べ直しと、間のあいた行の抜き出しです。日々の書き込みを機械にさせる必要はありません。</p>
+<h3>掃除の間隔は、どう決めればよいですか</h3>
+<p>最初から細かく決める必要はありません。まず、毎日、週に一度、月に一度、年に数回の四つに、場所を振り分けます。一覧を二、三か月続けると、汚れやすい場所と、そうでもない場所が見えてきます。そのうえで社長が間隔を見直します。保健所などの決まりがある業種は、その決まりを先に確かめます。</p>
+<h3>過去の記録は、どこまでさかのぼればよいですか</h3>
+<p>まずは、直近の三か月分の当番の表と、手元に残っている業者の報告から始めます。たまの掃除は、前回の日だけ分かれば足ります。分からない場所は「不明」のまま一覧に入れ、次に掃除した日から記録を始めます。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>掃除する場所が三十から五十ほどの店で、当番の表が残っていれば、文字に起こす時間を含めて、一覧の下書きまでは二時間ほどが目安です。店内を一周して場所を書き出す時間は、別に三十分ほど見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の確かめだけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>店内の清掃と当番の記録が見えないのは、毎日の掃除とたまの掃除が同じ紙に載っておらず、丸がない日の意味が分からず、気づいたことが別のところに行くという構造の問題</li>
+<li>掃除をすることと、きれいになったかを確かめることは人が行い、間隔と頼み先は社長が決めること。集めて、場所ごとにそろえて、決めた間隔と前回の日を比べ、間のあいた行に印をつけるのは機械の仕事</li>
+<li>実務は、手がかりと今の様子の洗い出し、場所ごとのまとめ直しと種類と根拠づけ、場所の向きと間隔の向きで並べる、社長と確かめて四つの表に分ける、決まりを三つつくって月に一度確かめる、の五つ</li>
+<li>一覧に入れる項目と種類の分け方をこちらから指定し、きれいかどうかを機械に決めさせず、中身を元の記録と見比べて確かめる</li>
+<li>丸だけで済ませない。飛ばしたところを書く。気づいたことを同じ行に書く。たまの掃除の前回の日を書くところから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-message-callback-records.html"><img src="../images/blog-claude-code-message-callback-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで伝言と折り返しの記録を整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-item-hold-order-records.html"><img src="../images/blog-claude-code-item-hold-order-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで取り置きと取り寄せの記録を整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-price-tag-display-records.html"><img src="../images/blog-claude-code-price-tag-display-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで値札と値段の表示の記録を整える｜中小企業向け</span></a></div>
+<p class="seo-related-more"><a href="category-operations.html">「業務記録・現場改善」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自分の店の清掃と当番の記録を、この記事の手順で一覧にしてみたい」「スタッフの名前が入った当番の表を、どこまで読み取らせてよいか分からない」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の場所ごとの一覧づくりまでを一緒に進めます</li>
+<li>きれいかどうかを機械に決めさせず、集めた記録にあることだけを根拠つきで並べさせるための頼み方の言葉を、その場で整理します</li>
+<li>月に一度、間のあいた行だけを見直す運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで天気と客数の記録を整える</title>
+<meta name="description" content="天気と客数の記録が締めの紙や日報やカレンダーに分かれている中小企業の店向けに、Claude Codeで日ごとの天気・気温・客数・売上・用意した量と余った量の一覧をそろえ、天気に左右された日と左右されなかった日を見分ける材料を整える手順を解説します。">
+<meta name="keywords" content="Claude Code,天気,客数,売上の記録,仕込み,中小企業,業務効率化,記録の整理">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで天気と客数の記録を整える">
+  <meta property="og:description" content="天気と客数の記録が締めの紙や日報やカレンダーに分かれている中小企業の店向けに、Claude Codeで日ごとの天気・気温・客数・売上・用意した量と余った量の一覧をそろえ、天気に左右された日と左右されなかった日を見分ける材料を整える手順を解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-weather-customer-count-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-11-22T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="AI導入の基礎">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで天気と客数の記録を整える">
+  <meta name="twitter:description" content="天気と客数の記録が締めの紙や日報やカレンダーに分かれている中小企業の店向けに、Claude Codeで日ごとの天気・気温・客数・売上・用意した量と余った量の一覧をそろえ、天気に左右された日と左右されなかった日を見分ける材料を整える手順を解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-weather-customer-count-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html","headline":"Claude Codeで天気と客数の記録を整える！中小企業のための日ごとの天気と気温と客数と売上の一覧づくりと天気に左右された日・左右されなかった日を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで天気と客数の記録を整える","description":"天気と客数の記録が締めの紙や日報やカレンダーに分かれている中小企業の店向けに、Claude Codeで日ごとの天気・気温・客数・売上・用意した量と余った量の一覧をそろえ、天気に左右された日と左右されなかった日を見分ける材料を整える手順を解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-weather-customer-count-records-og.jpg","width":1200,"height":800},"datePublished":"2026-11-22T09:00:00+09:00","dateModified":"2026-11-22T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"AI導入の基礎","keywords":["Claude Code","天気","客数","売上の記録","仕込み","中小企業","業務効率化","記録の整理"],"wordCount":5904,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"AI導入の基礎","item":"https://www.piste-ai.com/blog/category-ai-basics.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで天気と客数の記録を整える","item":"https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html#faq","mainEntity":[{"@type":"Question","name":"過去の天気が分かりません","acceptedAnswer":{"@type":"Answer","text":"店のある地域の過去の天気と気温は、公に出ている記録から日ごとに調べられます。最初は直近の三か月分だけを書き写せば十分です。Claude Code に頼むのは、書き写した天気と締めの紙を、日ごとの一覧にそろえることです。調べても分からない日は「記録なし」として残しておきます。"}},{"@type":"Question","name":"雨の日に客数が少なかったら、天気のせいと考えてよいですか","acceptedAnswer":{"@type":"Answer","text":"一覧の印だけで決めることはおすすめしません。まず、その日のほかの出来事と、同じ曜日のほかの雨の日を確かめます。何度も同じ傾向が出ていれば天気の影響と考えやすくなりますが、一日だけで決めず、社長が店の様子と合わせて判断します。"}},{"@type":"Question","name":"予報を見て仕込みを決めるのに使えますか","acceptedAnswer":{"@type":"Answer","text":"使えます。ただし、明日の予報に近い天気の過去の日を並べて見せてもらうところまでにします。仕込みの量を決めるのは社長です。並べた過去の日の、用意した量と余った量を見比べると、決めるときの材料が増えます。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"三か月分の締めの紙と天気の書き写しがそろっていれば、一覧の下書きまでは一時間ほどが目安です。天気の書き写しに、別に三十分ほど見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、週に一度の確かめだけで済みます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで天気と客数の記録を整える！中小企業のための日ごとの天気と気温と客数と売上の一覧づくりと天気に左右された日・左右されなかった日を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-ai-basics.html">AI導入の基礎</a></nav>
+<p class="seo-postmeta"><time datetime="2026-11-22">公開日：2026年11月22日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-weather-customer-count-records.webp" alt="Claude Codeで天気と客数の記録を整える！中小企業のための日ごとの天気と気温と客数と売上の一覧づくりと天気に左右された日・左右されなかった日を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>天気と客数の記録が締めの紙・日報・手書きのカレンダー・社長の記憶に分かれ、天気に左右された日を見分けられない中小企業の経営者・店長</li><li><strong>できるようになること：</strong>締めの紙・日報・公に出ている過去の天気を日ごとの一覧にそろえ、天気に左右された日と左右されなかった日を分ける判断材料を見られる状態にする</li><li><strong>必要なもの：</strong>Claude Code と、直近三か月の締めの紙、日報、仕込みのメモ、店のある地域の過去の天気と気温の書き写し（分からない日は「記録なし」）。明日の仕込みの量は社長が決める</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年11月22日 ・ 読了目安 約9分</strong></p>
+<p>「雨の日はお客様が減ると思って仕込みを減らしたら、その日に限って満席になった」「去年の同じ週は忙しかった気がするが、天気がどうだったのかを誰も覚えていない」「暑い日に冷たい品物が売り切れたのに、次の暑い日にも同じ量しか用意していなかった」。中小企業の店では、天気と客数の記録が、レジの日ごとの締めの紙、スタッフの日報、手書きのカレンダー、社長の記憶に分かれています。日ごとに、その日の天気と気温と、お客様の数と売上と、用意した量と余った量を一行に並べた一覧は、ほとんどの店にありません。</p>
+<p>その結果、何が起きるか。天気が崩れる日の前に、仕込みや人の手配をどれだけ減らせばよいのかを決める手がかりがない。客数が少なかった日が、天気のせいなのか、近くの催しのせいなのか、たまたまなのかを分けられない。去年の同じ時期と比べようにも、その日の天気が残っていないので、比べられない。<strong>天気と客数の本当の問題は、天気を読めないことではなく、その日の天気の記録と、客数と売上の記録が別々のところに残り、天気に左右された日と、左右されなかった日を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、締めの紙、日報、カレンダー、公に出ている過去の天気の記録を、日ごとの一覧にそろえ、天気に左右された日と左右されなかった日を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>仕込みの量を決めるのも、人の手配を決めるのも、店を開けるかどうかを決めるのも人であり、明日の仕込みの量を機械に決めさせない</strong>ということです。この記事で扱うのは、その手前の「うちの店では、どんな天気の日に、どれだけのお客様が来て、何が売れ、何が余ったのか」を並べる作業までです。</p>
+<p>なお、売上のデータを集計する仕組みや、売れ残りや傷みで捨てた品物の記録は、以前の別の記事で扱いました。今回は、<strong>日ごとの天気と気温が、その日の客数と売上と用意した量にどう重なっていたのかという記録</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">天気と客数の記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">天気と客数の記録が「見えない」3つの理由</h2>
+<h3>1. その日の天気を、誰も書いていない</h3>
+<p>締めの紙には売上の合計と客数が書いてありますが、その日が晴れだったのか雨だったのかを書く欄はないことがほとんどです。日報に「今日は雨で暇だった」と一言あっても、何時ごろから降ったのか、気温は何度だったのかまでは分かりません。天気は毎日変わるのに、記録が残らないので、後から振り返ることができません。</p>
+<h3>2. 客数と売上と、用意した量が別々の紙にある</h3>
+<p>客数はレジの締め、売上は帳簿、仕込みの量は厨房のメモ、余った量は閉店前のスタッフの記憶と、置き場所がばらばらです。雨の日に客数が減ったのか、客数は同じで一人あたりの金額が減ったのか、用意した量が多すぎたのかを、一枚では見られません。</p>
+<h3>3. 天気以外の出来事が、天気の影響と混ざっている</h3>
+<p>客数が少なかった日に、雨が降っていたら「雨のせい」と思いがちです。けれど、その日は近くの学校の行事があった、道路の工事で駐車場が使えなかった、ということもあります。天気以外の出来事を書いておかないと、天気の影響を大きく見積もりすぎたり、小さく見積もりすぎたりします。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-weather-customer-count-records-01.webp" alt="機械に任せる範囲と、人が決める範囲" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>締めの紙、日報、カレンダー、仕込みのメモを一つの場所に集める</td></tr><tr><td>天気の記録の用意</td><td>人</td><td>店のある地域の過去の天気と気温を、公に出ている記録から書き写す、または控えを用意する</td></tr><tr><td>日ごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、日付・曜日・天気・最高気温・雨の時間帯・客数・売上・用意した量・余った量・ほかの出来事・根拠の一覧にそろえる</td></tr><tr><td>気になる日の洗い出し</td><td>機械</td><td>同じ曜日の平均から大きく離れた日と、天気が書いていない日と、ほかの出来事が重なった日に印をつける</td></tr><tr><td>仕込みと手配の判断</td><td>人</td><td>明日の仕込みの量、出てもらうスタッフの数は社長が決める</td></tr><tr><td>続け方の決定</td><td>人</td><td>締めの紙に天気の欄を足すか、誰が書くかは社長が決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を日ごとに並べ直し、同じ曜日の平均と比べて、気になる日に印をつけるところまでです。明日どれだけ用意するかを決めるのは、機械ではなく社長です。天気の見通しを見て、店の様子を知っている人が決めます。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">天気と客数の記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-weather-customer-count-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：手がかりと、比べる期間を洗い出す</h3>
+<p>まず、手がかりになるものを書き出します。レジの締めの紙、スタッフの日報、手書きのカレンダー、仕込みのメモ、閉店前の余りの控えです。あわせて、比べる期間を決めます。最初は直近の三か月で十分です。店のある地域の過去の天気と気温は、公に出ている記録から日ごとに書き写します。記録が残っていない日は、そのまま「記録なし」と書きます。この段階では、何が原因かは考えず、事実だけを集めます。</p>
+<h3>ステップ2：日ごとにまとめ、種類と根拠をつける</h3>
+<p>集めた記録を Claude Code に渡し、日ごとの一覧にまとめてもらいます。項目は、日付、曜日、天気、最高気温、雨の時間帯、客数、売上、用意した量、余った量、ほかの出来事、根拠の十一個から始めます。あわせて、一行ごとに次の四つの種類をつけてもらいます。</p>
+<ul>
+<li>晴れや曇りで、同じ曜日の平均に近い日</li>
+<li>雨や雪、強い暑さ寒さで、客数が平均から大きく離れた日</li>
+<li>天気が崩れたのに、客数が平均に近かった日</li>
+<li>天気が書いていない日、またはほかの出来事が重なった日</li>
+</ul>
+<p>一行ごとに、どの記録から書いたのかを添えてもらいます。記録から分からない天気や客数は、推測で埋めずに「不明」と印をつけます。抜けている日の客数を、前後の日の数字から埋めることもしません。</p>
+<h3>ステップ3：曜日の向きと、天気の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは曜日の向きです。同じ曜日どうしで並べると、平日と週末で、雨の影響の大きさが違うかどうかが分かります。もう一つは天気の向きです。晴れ、曇り、雨、雪、暑い日、寒い日に分けて並べると、どの天気の日にどの品物が売れ、どの品物が余りやすいのかが見えます。ここで見るのは、店の傾向であって、誰かの見込み違いを責めるための材料ではありません。</p>
+<h3>ステップ4：社長と確かめて、四つの表に分ける</h3>
+<p>並べた一覧を社長と一緒に見て、四つの表に分けます。</p>
+<ul>
+<li><strong>天気に左右されなかった日</strong>：天気にかかわらず、同じ曜日の平均に近い</li>
+<li><strong>天気に左右された日</strong>：雨や暑さ寒さで、客数か売上が平均から大きく離れた</li>
+<li><strong>天気が崩れても平均に近かった日</strong>：雨でも来てくださるお客様が多い日や時間帯</li>
+<li><strong>確かめが要る日</strong>：天気が書いていない日、ほかの出来事が重なった日</li>
+</ul>
+<p>表に分けたら、天気に左右された日について、用意した量と余った量を並べます。雨の日に毎回同じ品物が余っているなら、その品物の雨の日の量を見直す候補として印をつけます。機械の印だけで、仕込みの量や人の手配を変えることはしません。</p>
+<h3>ステップ5：決まりを三つつくり、週に一度確かめる</h3>
+<p>最後に、続けるための決まりを三つだけ決めます。</p>
+<ul>
+<li>締めの紙に、天気と最高気温と雨の時間帯を書く欄を足し、締める人がその場で書く</li>
+<li>天気以外の出来事（近くの行事、工事、臨時の休み）があった日は、一言だけ同じ紙に書く</li>
+<li>閉店前に、余った品物と量を同じ紙に書く</li>
+</ul>
+<p>週に一度、一覧を見直します。Claude Code には、前回から足した日のうち、平均から大きく離れた日と、天気が書いていない日だけを抜き出してもらいます。</p>
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：項目と種類の分け方をこちらから指定する</h3>
+<p>「天気と売上を分析して」とだけ頼むと、毎回違う形の表が出てきます。十一個の項目と四つの種類を、言葉でそのまま渡します。形が決まっていれば、先月の一覧と今月の一覧を並べて、雨の日の余りが減ったのかどうかを比べられます。</p>
+<h3>原則2：明日の仕込みの量を機械に決めさせない</h3>
+<p>「明日は雨だから、仕込みを何割減らせばよいか」と機械に決めさせてはいけません。決めるのは、明日の予報と店の様子を知っている社長です。頼むのは、集めた記録にあることだけを根拠つきで並べ、似た天気の過去の日を並べて見せるところまでです。数字の見込みを出してもらう場合も、あくまで材料の一つとして扱います。</p>
+<h3>原則3：一覧の中身を、元の紙と見比べて確かめる</h3>
+<p>一覧ができたら、日数と行の数を、集めた締めの紙の枚数と比べてもらいます。平均から大きく離れた印がついた日は、もう一度その日の締めの紙を手に取り、数字を目で確かめます。手書きの数字は、桁の書き落としや読み違えが起きやすいからです。合わないときは、どの行で食い違っているかを示してもらいます。機械がまとめた一覧を、そのまま正しい記録として使わないことが大切です。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>天気を後から思い出して書く</td><td>記憶違いで晴れと雨が入れ替わる</td><td>締めるときにその場で書く</td></tr><tr><td>曜日を分けずに比べる</td><td>週末の雨と平日の雨の違いが消える</td><td>同じ曜日どうしで比べる</td></tr><tr><td>ほかの出来事を書かない</td><td>行事の影響を天気のせいにする</td><td>一言だけ同じ紙に書く</td></tr><tr><td>余った量を書かない</td><td>雨の日に何を減らせばよいか分からない</td><td>閉店前に品物と量を書く</td></tr><tr><td>一覧を見て終わる</td><td>次の雨の日も同じ量を用意する</td><td>週に一度、決まりを一つ見直す</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>よく見る天気</th><th>一覧で見えてくること</th></tr></thead><tbody><tr><td>飲食</td><td>雨、暑い日</td><td>雨の日の昼は減るのに、夜は持ち帰りが増えること</td></tr><tr><td>洋菓子・パン</td><td>暑い日、寒い日</td><td>暑い日に焼き菓子が余り、冷たい菓子が早く売り切れること</td></tr><tr><td>小売・食料品</td><td>雨、台風の前日</td><td>台風の前日に飲み物と保存のきく品物がまとめて売れること</td></tr><tr><td>美容・整体</td><td>雨、雪</td><td>雨の日に当日の取り消しが重なる時間帯があること</td></tr><tr><td>花・植物</td><td>暑い日、雨</td><td>雨の週末に店頭の鉢物が余り、切り花はあまり変わらないこと</td></tr><tr><td>クリーニング</td><td>晴れが続く日、雨の続く日</td><td>雨が続いた後の晴れの日に、持ち込みが重なること</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>過去の天気が分かりません</h3>
+<p>店のある地域の過去の天気と気温は、公に出ている記録から日ごとに調べられます。最初は直近の三か月分だけを書き写せば十分です。Claude Code に頼むのは、書き写した天気と締めの紙を、日ごとの一覧にそろえることです。調べても分からない日は「記録なし」として残しておきます。</p>
+<h3>雨の日に客数が少なかったら、天気のせいと考えてよいですか</h3>
+<p>一覧の印だけで決めることはおすすめしません。まず、その日のほかの出来事と、同じ曜日のほかの雨の日を確かめます。何度も同じ傾向が出ていれば天気の影響と考えやすくなりますが、一日だけで決めず、社長が店の様子と合わせて判断します。</p>
+<h3>予報を見て仕込みを決めるのに使えますか</h3>
+<p>使えます。ただし、明日の予報に近い天気の過去の日を並べて見せてもらうところまでにします。仕込みの量を決めるのは社長です。並べた過去の日の、用意した量と余った量を見比べると、決めるときの材料が増えます。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>三か月分の締めの紙と天気の書き写しがそろっていれば、一覧の下書きまでは一時間ほどが目安です。天気の書き写しに、別に三十分ほど見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、週に一度の確かめだけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>天気と客数の記録が見えないのは、その日の天気を誰も書かず、客数と売上と用意した量が別々の紙にあり、天気以外の出来事が混ざっているという構造の問題</li>
+<li>仕込みの量を決めるのも、人の手配を決めるのも人。集めて、日ごとにそろえて、同じ曜日の平均と比べ、気になる日に印をつけるのは機械の仕事</li>
+<li>実務は、手がかりと期間の洗い出し、日ごとのまとめ直しと種類と根拠づけ、曜日の向きと天気の向きで並べる、社長と確かめて四つの表に分ける、決まりを三つつくって週に一度確かめる、の五つ</li>
+<li>一覧に入れる項目と種類の分け方をこちらから指定し、明日の仕込みの量を機械に決めさせず、中身を元の紙と見比べて確かめる</li>
+<li>締めの紙に天気の欄を足す。ほかの出来事を一言書く。閉店前に余った量を書くところから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-stamp-point-card-records.html"><img src="../images/blog-claude-code-stamp-point-card-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeでお客様のスタンプカードとポイントの記録を整える</span></a><a class="seo-related-card" href="claude-code-fridge-temperature-records.html"><img src="../images/blog-claude-code-fridge-temperature-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで冷蔵庫と冷凍庫の温度の記録を整える</span></a><a class="seo-related-card" href="claude-code-security-camera-footage-records.html"><img src="../images/blog-claude-code-security-camera-footage-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで防犯カメラの映像の記録を整える</span></a></div>
+<p class="seo-related-more"><a href="category-ai-basics.html">「AI導入の基礎」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自分の店の天気と客数の記録を、この記事の手順で一覧にしてみたい」「締めの紙と過去の天気を一緒に並べたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の日ごとの一覧づくりまでを一緒に進めます</li>
+<li>明日の仕込みの量を機械に決めさせず、集めた記録にあることだけを根拠つきで並べさせるための頼み方の言葉を、その場で整理します</li>
+<li>週に一度、平均から離れた日と天気の抜けだけを見直す運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

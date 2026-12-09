@@ -73,7 +73,7 @@
   "claude-code-hotpepper-beauty-integration": "2026-09-10",
   "claude-code-hubspot-integration": "2026-09-10",
   "claude-code-indeed-integration": "2026-09-10",
-  "claude-code-instagram-integration": "2026-09-10",
+  "claude-code-instagram-integration": "2026-11-18",
   "claude-code-invoice-amount-reconciliation": "2026-09-10",
   "claude-code-invoice-registration-check": "2026-09-10",
   "claude-code-jalan-integration": "2026-09-10",
@@ -171,5 +171,6 @@
   "claude-code-shipping-cost-records": "2026-09-25",
   "claude-code-payment-fee-records": "2026-09-26",
   "claude-code-insurance-coverage-records": "2026-09-27",
-  "claude-code-device-inventory-records": "2026-09-28"
+  "claude-code-device-inventory-records": "2026-09-28",
+  "ai-training-subsidy-guide": "2026-11-18"
 }

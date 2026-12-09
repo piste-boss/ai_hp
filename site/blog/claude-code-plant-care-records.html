@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで店先の植木と観葉植物の手入れの記録を整える</title>
+<meta name="description" content="店先の植木や観葉植物の手入れの記録が水をやった人の記憶や鉢の札や業者の控えに分かれている中小企業向けに、Claude Codeで鉢ごとの水をやった日と置き場所と様子の一覧をそろえ、元気な鉢と弱ってきた鉢を見分ける手順を解説します。">
+<meta name="keywords" content="Claude Code,観葉植物,植木の手入れ,水やり,店舗運営,中小企業,業務効率化,記録の整理">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-plant-care-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで店先の植木と観葉植物の手入れの記録を整える">
+  <meta property="og:description" content="店先の植木や観葉植物の手入れの記録が水をやった人の記憶や鉢の札や業者の控えに分かれている中小企業向けに、Claude Codeで鉢ごとの水をやった日と置き場所と様子の一覧をそろえ、元気な鉢と弱ってきた鉢を見分ける手順を解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-plant-care-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-plant-care-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-12-01T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="業務記録・現場改善">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで店先の植木と観葉植物の手入れの記録を整える">
+  <meta name="twitter:description" content="店先の植木や観葉植物の手入れの記録が水をやった人の記憶や鉢の札や業者の控えに分かれている中小企業向けに、Claude Codeで鉢ごとの水をやった日と置き場所と様子の一覧をそろえ、元気な鉢と弱ってきた鉢を見分ける手順を解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-plant-care-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-plant-care-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-plant-care-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-plant-care-records.html","headline":"Claude Codeで店先の植木と観葉植物の手入れの記録を整える！中小企業のための鉢ごとの水をやった日と置き場所と様子の一覧づくりと元気な鉢・弱ってきた鉢を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで店先の植木と観葉植物の手入れの記録を整える","description":"店先の植木や観葉植物の手入れの記録が水をやった人の記憶や鉢の札や業者の控えに分かれている中小企業向けに、Claude Codeで鉢ごとの水をやった日と置き場所と様子の一覧をそろえ、元気な鉢と弱ってきた鉢を見分ける手順を解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-plant-care-records-og.jpg","width":1200,"height":800},"datePublished":"2026-12-01T09:00:00+09:00","dateModified":"2026-12-01T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","観葉植物","植木の手入れ","水やり","店舗運営","中小企業","業務効率化","記録の整理"],"wordCount":6187,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで店先の植木と観葉植物の手入れの記録を整える","item":"https://www.piste-ai.com/blog/claude-code-plant-care-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-plant-care-records.html#faq","mainEntity":[{"@type":"Question","name":"鉢が二つか三つしかない店でも、一覧は要りますか","acceptedAnswer":{"@type":"Answer","text":"鉢の数が少ない店ほど、一つの鉢が弱ると店の入口の印象が大きく変わります。鉢が三つなら、一覧も三つの鉢の分だけで済みます。小さな店こそ、書く手間が軽く、見返したときの手がかりが大きくなります。"}},{"@type":"Question","name":"植物を業者から借りている場合も、店で記録を付けるべきですか","acceptedAnswer":{"@type":"Answer","text":"業者は交換や手入れに来た日のことは控えに残しますが、そのあいだに店がどう世話をしていたかは分かりません。店で水をやる約束になっている鉢は、店の記録として残しておくと、交換が早まったときに業者と同じ紙を見ながら話せます。取り決めの中身は、先に社長が確かめておきます。"}},{"@type":"Question","name":"鉢の写真を機械に渡しても大丈夫ですか","acceptedAnswer":{"@type":"Answer","text":"鉢の写真に、お客様や従業員の顔、伝票や名札が写り込んでいないかを先に見ます。写っている写真は渡さず、鉢だけを撮り直すか、様子を言葉で書いて渡します。写真から植物の名前や傷み具合を機械に当てさせることはしません。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"鉢の札の走り書きと申し送りの紙が二か月分ほどそろっていれば、一覧の下書きまでは一時間ほどが目安です。札の写真を読み取りやすく撮り直す時間を、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の見直しだけで済みます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで店先の植木と観葉植物の手入れの記録を整える！中小企業のための鉢ごとの水をやった日と置き場所と様子の一覧づくりと元気な鉢・弱ってきた鉢を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-operations.html">業務記録・現場改善</a></nav>
+<p class="seo-postmeta"><time datetime="2026-12-01">公開日：2026年12月1日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-plant-care-records.webp" alt="Claude Codeで店先の植木と観葉植物の手入れの記録を整える！中小企業のための鉢ごとの水をやった日と置き場所と様子の一覧づくりと元気な鉢・弱ってきた鉢を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>店先の植木や観葉植物の手入れの記録が水をやった人の記憶・鉢の札の走り書き・業者の交換の控え・申し送りの紙に分かれ、どの鉢にいつ水をやりどこに置きどんな様子だったのかを答えられない、飲食店・美容室・治療院・事務所の受付・旅館・小売の店などお客様を迎える場所を持つ中小企業の経営者・店長・担当</li><li><strong>できるようになること：</strong>鉢の札と申し送りの紙と業者の控えを鉢ごとの一覧にそろえ、元気な鉢・弱ってきた鉢・書き漏れのある鉢・確かめが要る鉢を分ける判断材料を見られる状態にする</li><li><strong>必要なもの：</strong>Claude Code と、水をやった日を書き添えた鉢の札、置き場所を動かした記録の帳面、申し送りの紙、業者の交換の控え。水をやるかどうかと置き場所の判断、鉢の様子の確かめは人が行う</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年12月1日 ・ 読了目安 約9分</strong></p>
+<p>「入口の鉢に、今週だれが水をやったのか分からない」「受付の観葉植物が急に葉を落としたが、いつから弱っていたのか誰も答えられない」「冬になるたびに同じ鉢を枯らしている気がする」。飲食店、美容室、治療院、事務所の受付、旅館、小売の店など、お客様を迎える場所を持つ中小企業では、店先の植木や観葉植物の手入れの記録が、水をやった人の記憶、鉢に差した札の走り書き、植物を借りている業者の交換の控え、休みの前の申し送りの紙に分かれています。鉢ごとに、いつ水をやり、どこに置き、どんな様子だったのかを一行に並べた一覧は、ほとんどの会社にありません。</p>
+<p>その結果、何が起きるか。二人が同じ日に水をやり、別の鉢はだれも触らないまま一週間が過ぎる。葉の色が変わってから慌てて置き場所を動かす。枯れた鉢を買い替えても、なぜ枯れたのかが分からないまま、同じ場所に同じ鉢を置く。<strong>植木の手入れの本当の問題は、育て方の上手下手ではなく、水をやった日と置き場所と様子の記録が別々のところにあり、元気な鉢と、弱ってきた鉢を早めに分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、鉢の札の走り書き、申し送りの紙、業者の交換の控え、スマートフォンで撮った鉢の写真を、鉢ごとの一覧にそろえ、元気な鉢と弱ってきた鉢を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>水をやるのも、置き場所を決めるのも、葉や土の様子を自分の目で見るのも人であり、水をやるかどうかや植物の傷み具合を機械に決めさせない</strong>ということです。この記事で扱うのは、その手前の「うちの店では、どの鉢にいつ水をやり、どこに置き、どんな様子だったのか」を並べる作業までです。</p>
+<p>なお、店内の清掃と当番の記録や、設備と備品の点検の記録は、以前の別の記事で扱いました。今回は、<strong>鉢ごとの、水をやった日と置き場所と、その鉢の様子の記録</strong>に絞ります。掃除の当番や、空調の点検の話は、同じ時期に重なっていたかどうかを書き添えるだけにとどめます。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">植木の手入れの記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">植木の手入れの記録が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-plant-care-records-01.webp" alt="植木の手入れの記録が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>1. 水をやった日が、やった人の記憶にしか残らない</h3>
+<p>水やりは、朝の開店の準備の合間に、手の空いた人がさっと済ませます。終わったときには次の仕事に気が向いていて、何月何日にどの鉢へ水をやったのかを書き留める人がいません。あとから分かるのは「たしか週の初めにやった」というおおよその覚えだけです。</p>
+<h3>2. 置き場所を動かしたことが、どこにも書かれない</h3>
+<p>日の当たる窓ぎわへ寄せた、冷える入口から奥へ移した、催しの日だけ脇へよけた。鉢は思ったより頻繁に動きます。けれども、動かした日と元の場所は残りません。葉の色が変わったときに、置き場所のせいなのか、水のせいなのかを見分ける手がかりがありません。</p>
+<h3>3. 業者の交換の控えと、店の覚えがつながっていない</h3>
+<p>植物を業者から借りている店では、交換に来た日と入れ替えた鉢の名前が、業者の控えに残ります。けれども、そのあいだに店の人がどれだけ水をやり、どこに置いていたのかは、控えには書かれていません。交換が早まった鉢があっても、店の手入れのどこに理由があったのかを確かめられません。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>鉢の札の走り書き、申し送りの紙、業者の交換の控え、鉢の写真を一つの場所に集める</td></tr><tr><td>水やりと置き場所の判断</td><td>人</td><td>土の乾き具合を指で確かめ、水をやるかどうか、どこに置くかを決める</td></tr><tr><td>鉢の様子の確かめ</td><td>人</td><td>葉の色、張り、落ちた葉の数、土のにおいを、その場で自分の目で見る</td></tr><tr><td>鉢ごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、手入れ一回につき一行にそろえ、鉢ごとに並べる</td></tr><tr><td>気になる行の洗い出し</td><td>機械</td><td>水をやった日が分からない行、間のあいた行、置き場所を動かした直後の行に印をつける</td></tr><tr><td>買い替えや置き場所の見直し</td><td>人</td><td>続ける、置き場所を変える、業者に相談するは、社長や店の責任者が決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を並べ直し、抜けている行と、間のあいた行に印をつけるところまでです。水をやるかどうかは、機械の答えで決めません。分からないときは、その鉢の世話をしている人に聞きます。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-plant-care-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：鉢の呼び名と手がかりを洗い出す</h3>
+<p>まず、店にある鉢に呼び名をつけます。「入口の右の大きな鉢」「受付の台の小さな鉢」「待合の窓ぎわの鉢」のように、誰が聞いても同じ鉢を思い浮かべる呼び名にします。鉢に番号の札を差しておくと、書くときに迷いません。あわせて、手がかりになるものを集めます。鉢の札の走り書き、申し送りの紙、業者の交換の控え、鉢の写真、店の休みの予定です。この段階では、誰の世話がよかったかは考えず、事実だけを集めます。</p>
+<h3>ステップ2：手入れごとにまとめ、根拠をつける</h3>
+<p>集めた記録を Claude Code に渡し、手入れ一回を一行にした一覧にまとめてもらいます。項目は、鉢の呼び名、置き場所、手入れした日、手入れした人、水の量の目安、肥料のあるなし、葉を拭いたか、置き場所を動かしたか、動かした先、葉や土の様子、業者の交換の日、気づいたことの十二個です。あわせて、一行ごとに次の四つの種類をつけてもらいます。</p>
+<ul>
+<li>手入れした日と様子が、どちらもそろっている行</li>
+<li>手入れした日は分かるが、様子が書かれていない行</li>
+<li>手入れした時期がおおよそしか分からない行</li>
+<li>置き場所を動かした直後や、店の休みの前後にあたる行</li>
+</ul>
+<p>一行ごとに、どの札や紙や写真から書いたのかを添えてもらいます。記録から分からない項目は、推測で埋めずに「不明」と印をつけます。手入れした日が書いていない行も、機械に写真の様子から当てさせず、「日付なし」と、分かっているままで残します。</p>
+<h3>ステップ3：鉢の向きと、時期の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは鉢の向きです。鉢ごとに手入れを古い順に並べると、こまめに世話されている鉢と、十日以上だれも触っていない鉢が分かれます。もう一つは時期の向きです。週ごとに並べると、店の休みが続いた週や、寒くなり始めた週に、手入れの間がどれだけあいたのかが見えます。去年の同じ月の行を隣に置くと、冬に弱った鉢がどこに置かれていたのかを思い出す手がかりになります。</p>
+<h3>ステップ4：責任者と確かめて、四つの表に分ける</h3>
+<p>並べた一覧を社長や店の責任者と一緒に見て、鉢ごとに四つの表に分けます。</p>
+<ul>
+<li><strong>元気な鉢</strong>：手入れの間が決めた日数に収まり、葉の様子も変わりがない</li>
+<li><strong>弱ってきた鉢</strong>：葉の色が変わった、葉が落ち始めたと書かれた行が続いている</li>
+<li><strong>書き漏れのある鉢</strong>：手入れした日や様子が抜けている行が多く、今の状態を言えない</li>
+<li><strong>確かめが要る鉢</strong>：置き場所を動かしたばかり、業者の交換の直後などで、様子の変わった理由が言えない</li>
+</ul>
+<p>表に分けたら、弱ってきた鉢ごとに、実物を見に行きます。日当たりなのか、入口から入る冷たい風なのか、水のやりすぎなのかで、手当ての仕方が変わります。機械の印だけで、鉢を捨てたり、だれかの世話の仕方を直させたりすることはしません。</p>
+<h3>ステップ5：決まりを三つつくり、月に一度見直す</h3>
+<p>最後に、続けるための決まりを三つだけ決めます。</p>
+<ul>
+<li>水をやったら、鉢の札に日付と自分の名前を書き添える</li>
+<li>鉢を動かしたら、元の場所と動かした先と日を、店の帳面に一行書く</li>
+<li>店の休みの前の日に、全部の鉢の様子を見て、申し送りの紙に一言書く</li>
+</ul>
+<p>月に一度、一覧を見直します。Claude Code には、弱ってきた鉢と書き漏れのある鉢だけを抜き出してもらい、次の月の置き場所や手入れの分担を考える手がかりとして使います。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">店先の植木と観葉植物の手入れの記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：項目と種類の分け方をこちらから指定する</h3>
+<p>「植木の手入れの記録をまとめて」とだけ頼むと、毎回違う形の表が出てきます。十二個の項目と四つの種類を、言葉でそのまま渡します。形が決まっていれば、去年の冬と今年の冬を並べて、同じ鉢がどう変わったかを比べられます。</p>
+<h3>原則2：水をやるかどうかを機械に決めさせない</h3>
+<p>「この鉢には今日水をやるべきか」を機械に決めさせてはいけません。機械は土の乾き具合も、店の中の冷え込みも、葉の張りも見ていません。植物の名前や病気の名前も、写真から当てさせません。頼むのは、札や紙にあることだけを根拠つきで並べ、書いていないところと間のあいたところに印をつけるところまでです。</p>
+<h3>原則3：一覧の中身を、札と申し送りの紙と見比べて確かめる</h3>
+<p>一覧ができたら、手入れの行の数を、札の書き込みの数と比べます。手入れした日は札と、様子は申し送りの紙と、一行ずつ照らし合わせます。合わないときは、どの行で食い違っているかを示してもらいます。日付は、月と日だけで書かれていると年をまたいで取り違えやすいので、年の変わり目の行は特に念入りに見ます。機械がまとめた一覧を、そのまま正しい記録として使わないことが大切です。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>水をやった日を書かない</td><td>二人が同じ日にやり、別の鉢が抜ける</td><td>やったその場で鉢の札に書き添える</td></tr><tr><td>置き場所を動かしても書かない</td><td>弱った理由を見分けられない</td><td>動かした日と元の場所を帳面に一行書く</td></tr><tr><td>休みの前に様子を見ない</td><td>休み明けに急に弱った鉢が見つかる</td><td>休みの前の日に全部の鉢を見て一言書く</td></tr><tr><td>業者の控えを店に残さない</td><td>交換が早まった理由を確かめられない</td><td>交換の控えを帳面と同じ場所にとじる</td></tr><tr><td>一覧を見て終わる</td><td>次の冬も同じ鉢を同じ場所で弱らせる</td><td>月に一度、決まりを一つ見直す</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>よくある場面</th><th>一覧で見えてくること</th></tr></thead><tbody><tr><td>飲食店</td><td>入口と客席の鉢の水やり</td><td>開店前に急いだ日ほど、奥の席の鉢が抜けていたこと</td></tr><tr><td>美容室・理容室</td><td>鏡の横の小さな鉢の手入れ</td><td>暖房の風が当たる席の鉢だけ、葉が落ちるのが早かったこと</td></tr><tr><td>治療院</td><td>待合の窓ぎわの鉢</td><td>連休明けに弱っていた鉢が、毎回同じ窓ぎわの鉢だったこと</td></tr><tr><td>事務所の受付</td><td>借りている観葉植物の交換</td><td>交換が早まった鉢が、入口の扉のすぐ脇に置かれていたこと</td></tr><tr><td>旅館・宿</td><td>玄関と廊下の植木</td><td>冬の朝に玄関を開け放つ時間が長い週に、玄関の鉢が弱っていたこと</td></tr><tr><td>小売の店</td><td>店先に出す鉢の出し入れ</td><td>店先に出しっぱなしにした夜の翌日に、葉の色が変わっていたこと</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>鉢が二つか三つしかない店でも、一覧は要りますか</h3>
+<p>鉢の数が少ない店ほど、一つの鉢が弱ると店の入口の印象が大きく変わります。鉢が三つなら、一覧も三つの鉢の分だけで済みます。小さな店こそ、書く手間が軽く、見返したときの手がかりが大きくなります。</p>
+<h3>植物を業者から借りている場合も、店で記録を付けるべきですか</h3>
+<p>業者は交換や手入れに来た日のことは控えに残しますが、そのあいだに店がどう世話をしていたかは分かりません。店で水をやる約束になっている鉢は、店の記録として残しておくと、交換が早まったときに業者と同じ紙を見ながら話せます。取り決めの中身は、先に社長が確かめておきます。</p>
+<h3>鉢の写真を機械に渡しても大丈夫ですか</h3>
+<p>鉢の写真に、お客様や従業員の顔、伝票や名札が写り込んでいないかを先に見ます。写っている写真は渡さず、鉢だけを撮り直すか、様子を言葉で書いて渡します。写真から植物の名前や傷み具合を機械に当てさせることはしません。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>鉢の札の走り書きと申し送りの紙が二か月分ほどそろっていれば、一覧の下書きまでは一時間ほどが目安です。札の写真を読み取りやすく撮り直す時間を、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の見直しだけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>植木の手入れの記録が見えないのは、水をやった日がやった人の記憶にしか残らず、置き場所を動かしたことが書かれず、業者の交換の控えと店の覚えがつながっていないという構造の問題</li>
+<li>水をやるのも、置き場所を決めるのも、葉や土の様子を自分の目で見るのも人。集めて、手入れごとにそろえ、抜けている行と間のあいた行に印をつけるのは機械の仕事</li>
+<li>実務は、鉢の呼び名と手がかりの洗い出し、手入れごとのまとめ直しと根拠づけ、鉢の向きと時期の向きで並べる、責任者と確かめて四つの表に分ける、決まりを三つつくって月に一度見直す、の五つ</li>
+<li>一覧に入れる項目と種類の分け方をこちらから指定し、水をやるかどうかを機械に決めさせず、中身を札と申し送りの紙と見比べて確かめる</li>
+<li>水をやったら札に書き添える。動かしたら帳面に一行書く。休みの前の日に全部の鉢を見るところから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-towel-laundry-records.html"><img src="../images/blog-claude-code-towel-laundry-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで店で使うタオルとおしぼりの洗い替えの記録を整える</span></a><a class="seo-related-card" href="claude-code-year-end-cleaning-records.html"><img src="../images/blog-claude-code-year-end-cleaning-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで年末の大掃除の記録を整える</span></a><a class="seo-related-card" href="claude-code-light-bulb-replacement-records.html"><img src="../images/blog-claude-code-light-bulb-replacement-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで店の照明の球切れと交換の記録を整える</span></a></div>
+<p class="seo-related-more"><a href="category-operations.html">「業務記録・現場改善」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自分の店の植木の手入れの記録を、この記事の手順で一覧にしてみたい」「鉢の札と申し送りの紙を一緒に並べたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の鉢ごとの一覧づくりまでを一緒に進めます</li>
+<li>水をやるかどうかを機械に決めさせず、札や紙にあることだけを根拠つきで並べさせるための頼み方の言葉を、その場で整理します</li>
+<li>月に一度、弱ってきた鉢と書き漏れのある鉢だけを見直す運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

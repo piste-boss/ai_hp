@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeでお客様の採寸とお直しの記録を整える</title>
+<meta name="description" content="お客様の採寸とお直しの記録が預かり伝票や品物に留めた紙や職人の手帳に分かれている中小企業向けに、Claude Codeで品物ごとの測った日と寸法と仕上げた日の一覧をそろえ、受けたとおりに仕上がった品とやり直しになった品を見分ける手順を解説します。">
+<meta name="keywords" content="Claude Code,採寸,お直し,寸法の記録,仕立て,中小企業,業務効率化,記録の整理">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-measurement-alteration-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeでお客様の採寸とお直しの記録を整える">
+  <meta property="og:description" content="お客様の採寸とお直しの記録が預かり伝票や品物に留めた紙や職人の手帳に分かれている中小企業向けに、Claude Codeで品物ごとの測った日と寸法と仕上げた日の一覧をそろえ、受けたとおりに仕上がった品とやり直しになった品を見分ける手順を解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-measurement-alteration-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-measurement-alteration-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-11-28T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="AI導入の基礎">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeでお客様の採寸とお直しの記録を整える">
+  <meta name="twitter:description" content="お客様の採寸とお直しの記録が預かり伝票や品物に留めた紙や職人の手帳に分かれている中小企業向けに、Claude Codeで品物ごとの測った日と寸法と仕上げた日の一覧をそろえ、受けたとおりに仕上がった品とやり直しになった品を見分ける手順を解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-measurement-alteration-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-measurement-alteration-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-measurement-alteration-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-measurement-alteration-records.html","headline":"Claude Codeでお客様の採寸とお直しの記録を整える！中小企業のための品物ごとの測った日と寸法と仕上げた日の一覧づくりと受けたとおりに仕上がった品・やり直しになった品を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeでお客様の採寸とお直しの記録を整える","description":"お客様の採寸とお直しの記録が預かり伝票や品物に留めた紙や職人の手帳に分かれている中小企業向けに、Claude Codeで品物ごとの測った日と寸法と仕上げた日の一覧をそろえ、受けたとおりに仕上がった品とやり直しになった品を見分ける手順を解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-measurement-alteration-records-og.jpg","width":1200,"height":800},"datePublished":"2026-11-28T09:00:00+09:00","dateModified":"2026-11-28T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"AI導入の基礎","keywords":["Claude Code","採寸","お直し","寸法の記録","仕立て","中小企業","業務効率化","記録の整理"],"wordCount":6024,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"AI導入の基礎","item":"https://www.piste-ai.com/blog/category-ai-basics.html"},{"@type":"ListItem","position":4,"name":"Claude Codeでお客様の採寸とお直しの記録を整える","item":"https://www.piste-ai.com/blog/claude-code-measurement-alteration-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-measurement-alteration-records.html#faq","mainEntity":[{"@type":"Question","name":"測る人が一人しかいない店でも、一覧は要りますか","acceptedAnswer":{"@type":"Answer","text":"一人の店ほど、数字と測り方が本人の頭の中にしかありません。一行でも残っていれば、同じお客様が次に来られたときに、前の数字を見ながら話ができます。本人が休んだ日に、代わりの人が受けるときの手がかりにもなります。"}},{"@type":"Question","name":"お客様の体の数字を機械に渡しても大丈夫ですか","acceptedAnswer":{"@type":"Answer","text":"お名前や住所は渡さず、呼び名や番号に置き換えてから渡します。数字と品物と日付だけでも、一覧づくりには足ります。置き換えの対応表は紙か別の場所で人が持ち、機械には渡しません。店としてお客様の情報をどう扱うかの決まりは、先に社長が決めておきます。"}},{"@type":"Question","name":"手書きの伝票の写真から、数字を読み取ってもらえますか","acceptedAnswer":{"@type":"Answer","text":"写真から文字と数字を読み取る手伝いはできます。ただし、手書きの数字は読み違いが起きます。読み取った数字は必ず元の紙と見比べ、読めない字は「読めない」と印をつけてもらいます。読み取った数字を、確かめずに次の仕立てに使うことはおすすめしません。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"預かり伝票と職人の控えが三か月分ほどそろっていれば、一覧の下書きまでは一時間ほどが目安です。紙の字を読み取りやすくするために、写真を撮るか打ち直す時間を、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の見直しだけで済みます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeでお客様の採寸とお直しの記録を整える！中小企業のための品物ごとの測った日と寸法と仕上げた日の一覧づくりと受けたとおりに仕上がった品・やり直しになった品を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-ai-basics.html">AI導入の基礎</a></nav>
+<p class="seo-postmeta"><time datetime="2026-11-28">公開日：2026年11月28日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-measurement-alteration-records.webp" alt="Claude Codeでお客様の採寸とお直しの記録を整える！中小企業のための品物ごとの測った日と寸法と仕上げた日の一覧づくりと受けたとおりに仕上がった品・やり直しになった品を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>お客様の採寸とお直しの記録が預かり伝票の余白・品物に留めた紙・職人の手帳・測った人の記憶に分かれ、どの品物でいつどこを何センチと測りどう仕上げたのかを答えられない、洋服・制服・カーテン・建具などを扱う中小企業の経営者・店長・受付の担当</li><li><strong>できるようになること：</strong>預かり伝票と品物に留めた紙と職人の控えを品物ごとの一覧にそろえ、受けたとおりに仕上がった品・書き漏れのある品・やり直しになった品・確かめが要る品を分ける判断材料を見られる状態にする</li><li><strong>必要なもの：</strong>Claude Code と、預かり伝票、品物に留めた紙、職人の手帳、渡した日の控え。採寸と直し方の決定、やり直しに応じるかどうかの判断は人が行う</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年11月28日 ・ 読了目安 約9分</strong></p>
+<p>「前に同じお客様の裾を上げたとき、何センチだったかが伝票に残っていない」「測った人と縫った人が別で、紙に書いた数字が内側なのか外側なのか分からない」「仕上がりを渡したあとで短いと言われたが、受けたときの数字を誰も覚えていない」。洋服の店、制服や作業着を扱う店、カーテンや建具を扱う中小企業では、お客様の採寸とお直しの記録が、預かり伝票の余白、品物に留めた紙、職人の手帳、測った人の記憶に分かれています。品物ごとに、いつ、誰が、どこを測り、どう直し、いつ渡したのかを一行に並べた一覧は、ほとんどの会社にありません。</p>
+<p>その結果、何が起きるか。同じお客様の二回目のご注文で、また一から測り直す。やり直しになった品が月に何件あったのかを、誰も数えていない。測り方が人によって違うのに、違いに気づくきっかけがない。<strong>採寸とお直しの本当の問題は、腕の良し悪しではなく、測った数字と直した中身と渡した後の様子が別々のところにあり、受けたとおりに仕上がった品と、やり直しになった品を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、預かり伝票、品物に留めた紙、職人の手帳、渡した日の控えを、品物ごとの一覧にそろえ、受けたとおりに仕上がった品とやり直しになった品を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>測るのも、直し方を決めるのも、お客様に仕上がりを確かめていただくのも人であり、何センチにするかを機械に決めさせない</strong>ということです。この記事で扱うのは、その手前の「うちの店では、どの品物で、いつ、どこを何センチと測り、どう仕上げたのか」を並べる作業までです。</p>
+<p>なお、お客様からの預かり品の記録や、取り置きと取り寄せの記録は、以前の別の記事で扱いました。今回は、<strong>品物ごとに測った数字と、直した中身と、渡した後にどうなったかの記録</strong>に絞ります。お客様のお名前は、機械に渡す前に呼び名や番号に置き換えてください。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">採寸とお直しの記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">採寸とお直しの記録が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-measurement-alteration-records-01.webp" alt="採寸とお直しの記録が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>1. 測った数字が、どこをどう測ったかと一緒に残らない</h3>
+<p>伝票には「裾 68」とだけ書かれます。股下なのか、脇の丈なのか、靴を履いて測ったのか、裸足で測ったのかは書かれません。書いた本人には分かっていても、縫う人や、次に受ける人には伝わりません。</p>
+<h3>2. 受けた紙と、仕上げた人の手帳がつながらない</h3>
+<p>店の人が受けた伝票と、職人が自分の手帳に書いた控えは、別々に残ります。途中で電話で数字を変えたとき、どちらか片方だけが直されます。渡すときになって、二つの数字が違っていることに気づきます。</p>
+<h3>3. 渡した後のことを、誰も書いていない</h3>
+<p>渡して終わりで、その場で着ていただいたのか、持ち帰ってから合わなかったのかは残りません。やり直しをした日は覚えていても、何が原因だったのかは書かれません。同じ食い違いが、次の品でも起こります。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>預かり伝票、品物に留めた紙、職人の手帳、渡した日の控えを一つの場所に集める</td></tr><tr><td>採寸</td><td>人</td><td>決めた測り方で、お客様の前で、自分の手で測る</td></tr><tr><td>直し方の決め方</td><td>人</td><td>詰める、出す、上げる、作り直すを、お客様と話して決める</td></tr><tr><td>品物ごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、品物ごとの一覧にそろえる</td></tr><tr><td>気になる行の洗い出し</td><td>機械</td><td>測った場所が書いていない行、受けた数字と仕上げた数字が違う行に印をつける</td></tr><tr><td>やり直しに応じるかどうかの判断</td><td>人</td><td>直す、作り直す、代金をどうするかは、社長や店の責任者が決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を並べ直し、抜けている行と食い違っている行に印をつけるところまでです。何センチが似合うか、どこまで詰められるかは、機械の答えで決めません。分からないときは、お客様にもう一度来ていただいて測ります。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-measurement-alteration-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：測る場所の呼び名と手がかりを洗い出す</h3>
+<p>まず、店で測る場所を書き出します。肩の幅、袖の丈、胴のまわり、股下、裾の幅、窓の幅と高さ、戸の高さ。それぞれに「股下・内側・靴なし」「窓の幅・枠の内側・上で測る」のように、誰が読んでも同じ測り方になる呼び名をつけます。あわせて、手がかりになるものを集めます。預かり伝票、品物に留めた紙、職人の手帳、渡した日の控え、やり直しのときのメモです。この段階では、誰が測り間違えたかは考えず、事実だけを集めます。</p>
+<h3>ステップ2：品物ごとにまとめ、根拠をつける</h3>
+<p>集めた記録を Claude Code に渡し、品物ごとの一覧にまとめてもらいます。項目は、受けた日、お客様の呼び名、品物、測った場所、測った数字、測り方の決まり、測った人、直しの中身、仕上げた人、仕上げた数字、渡した日、渡した後の様子の十二個です。あわせて、一行ごとに次の四つの種類をつけてもらいます。</p>
+<ul>
+<li>受けてから渡した後までの記録が、そろっている品</li>
+<li>仕上げて渡したが、渡した後の様子が抜けている品</li>
+<li>測った数字はあるが、どこをどう測ったかが書いていない品</li>
+<li>受けた数字と仕上げた数字が違う、またはやり直しになった品</li>
+</ul>
+<p>一行ごとに、どの紙から書いたのかを添えてもらいます。記録から分からない項目は、推測で埋めずに「不明」と印をつけます。単位が書いていない数字も、機械にセンチか寸かを当てさせず、「単位なし」と、紙に書いてあるままで残します。</p>
+<h3>ステップ3：品物の向きと、人の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは品物の向きです。ズボンの裾、上着の袖、カーテンの丈と並べると、やり直しの多い品物と、ほとんどない品物が分かれます。もう一つは人の向きです。測った人と仕上げた人の組み合わせで並べると、数字の書き方が合っている組み合わせと、合っていない組み合わせが見えます。誰かを責めるためではなく、書き方の決まりをそろえる場所を見つけるために並べます。</p>
+<h3>ステップ4：責任者と確かめて、四つの表に分ける</h3>
+<p>並べた一覧を社長や店の責任者と一緒に見て、四つの表に分けます。</p>
+<ul>
+<li><strong>受けたとおりに仕上がった品</strong>：測った数字と仕上げた数字が合い、渡した後も申し出がない</li>
+<li><strong>書き漏れのある品</strong>：仕上げて渡したが、渡した後の様子の記録がない</li>
+<li><strong>やり直しになった品</strong>：渡した後に合わず、もう一度お預かりした</li>
+<li><strong>確かめが要る品</strong>：数字だけが書いてあり、どこをどう測ったのかが分からない</li>
+</ul>
+<p>表に分けたら、やり直しになった品ごとに、受けたときの紙と仕上げたときの控えを見比べます。測り方が違ったのか、途中の変更が伝わらなかったのか、お客様の思っていた形と違ったのかで、次の手が変わります。機械の印だけで、担当を替えたり、誰かに注意したりすることはしません。</p>
+<h3>ステップ5：決まりを三つつくり、季節の変わり目に見直す</h3>
+<p>最後に、続けるための決まりを三つだけ決めます。</p>
+<ul>
+<li>数字を書くときは、測った場所の呼び名と単位を、必ず一緒に書く</li>
+<li>途中で数字が変わったら、古い数字を消さずに線を引き、変えた日と受けた人を書き添える</li>
+<li>渡すときに、その場で確かめていただいたかどうかを、伝票に一言書く</li>
+</ul>
+<p>衣替えの前と、入学や入社の時期の前に、一覧を見直します。Claude Code には、やり直しになった品だけを抜き出してもらい、測り方の呼び名を直す場所の一覧として使います。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">お客様の採寸とお直しの記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：項目と種類の分け方をこちらから指定する</h3>
+<p>「採寸の記録をまとめて」とだけ頼むと、毎回違う形の表が出てきます。十二個の項目と四つの種類を、言葉でそのまま渡します。形が決まっていれば、去年と今年を並べて、やり直しになった品が減ったかどうかを比べられます。</p>
+<h3>原則2：何センチにするかを機械に決めさせない</h3>
+<p>「このお客様には何センチがよいか」を機械に決めさせてはいけません。機械はお客様の体つきも、立ち方も、好みの丈も見ていません。頼むのは、紙にあることだけを根拠つきで並べ、書いていないところと食い違っているところに印をつけるところまでです。</p>
+<h3>原則3：一覧の中身を、伝票と手帳と見比べて確かめる</h3>
+<p>一覧ができたら、品物の数を、預かり伝票の枚数と比べます。測った数字と渡した日は、元の紙と一行ずつ照らし合わせます。合わないときは、どの行で食い違っているかを示してもらいます。手書きの「1」と「7」、「6」と「0」は読み違いが起きやすいので、数字の列は特に念入りに見ます。機械がまとめた一覧を、そのまま正しい記録として使わないことが大切です。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>数字だけを書く</td><td>どこをどう測ったかが伝わらない</td><td>測った場所の呼び名と単位を一緒に書く</td></tr><tr><td>途中の変更を口で伝える</td><td>伝票と手帳の数字が食い違う</td><td>古い数字に線を引き、変えた日を書き添える</td></tr><tr><td>測り方が人で違う</td><td>同じお客様で数字が変わる</td><td>測り方を図にして、受付に置く</td></tr><tr><td>渡した後を書かない</td><td>やり直しの件数が数えられない</td><td>渡すときの確かめを伝票に一言書く</td></tr><tr><td>一覧を見て終わる</td><td>次の季節に同じ食い違いが出る</td><td>季節の変わり目に、決まりを一つ見直す</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>よくある場面</th><th>一覧で見えてくること</th></tr></thead><tbody><tr><td>洋服のお直し</td><td>裾上げ、袖の丈、胴の詰め</td><td>靴を履いて測ったかどうかが、紙によって書いてあったりなかったりすること</td></tr><tr><td>制服・学生服</td><td>入学前の採寸、成長に合わせた出し</td><td>入学の時期の採寸で、測った人ごとに袖の数字の取り方が違っていること</td></tr><tr><td>作業着・ユニフォーム</td><td>会社ごとのまとめての採寸</td><td>名前の入れ方と大きさの控えが、別々の紙に残っていること</td></tr><tr><td>カーテン・敷物</td><td>窓の幅と高さ、床の広さ</td><td>枠の内側で測った窓と外側で測った窓が、同じ書き方になっていること</td></tr><tr><td>建具・家具</td><td>戸の高さ、棚の奥行き</td><td>現場で測った数字と、工場に渡した数字が違っていたこと</td></tr><tr><td>貸衣装・着付け</td><td>丈、裄、足の大きさ</td><td>前に借りていただいたときの数字が、次の受付で使われていないこと</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>測る人が一人しかいない店でも、一覧は要りますか</h3>
+<p>一人の店ほど、数字と測り方が本人の頭の中にしかありません。一行でも残っていれば、同じお客様が次に来られたときに、前の数字を見ながら話ができます。本人が休んだ日に、代わりの人が受けるときの手がかりにもなります。</p>
+<h3>お客様の体の数字を機械に渡しても大丈夫ですか</h3>
+<p>お名前や住所は渡さず、呼び名や番号に置き換えてから渡します。数字と品物と日付だけでも、一覧づくりには足ります。置き換えの対応表は紙か別の場所で人が持ち、機械には渡しません。店としてお客様の情報をどう扱うかの決まりは、先に社長が決めておきます。</p>
+<h3>手書きの伝票の写真から、数字を読み取ってもらえますか</h3>
+<p>写真から文字と数字を読み取る手伝いはできます。ただし、手書きの数字は読み違いが起きます。読み取った数字は必ず元の紙と見比べ、読めない字は「読めない」と印をつけてもらいます。読み取った数字を、確かめずに次の仕立てに使うことはおすすめしません。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>預かり伝票と職人の控えが三か月分ほどそろっていれば、一覧の下書きまでは一時間ほどが目安です。紙の字を読み取りやすくするために、写真を撮るか打ち直す時間を、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、月に一度の見直しだけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>採寸とお直しの記録が見えないのは、測った数字がどこをどう測ったかと一緒に残らず、受けた紙と仕上げた人の手帳がつながらず、渡した後のことを誰も書いていないという構造の問題</li>
+<li>測るのも、直し方を決めるのも、お客様に仕上がりを確かめていただくのも人。集めて、品物ごとにそろえ、抜けている行と食い違っている行に印をつけるのは機械の仕事</li>
+<li>実務は、測る場所の呼び名と手がかりの洗い出し、品物ごとのまとめ直しと根拠づけ、品物の向きと人の向きで並べる、責任者と確かめて四つの表に分ける、決まりを三つつくって季節の変わり目に見直す、の五つ</li>
+<li>一覧に入れる項目と種類の分け方をこちらから指定し、何センチにするかを機械に決めさせず、中身を伝票と手帳と見比べて確かめる</li>
+<li>数字には測った場所の呼び名と単位を添える。途中の変更は線を引いて書き添える。渡すときの確かめを一言書くところから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-stamp-point-card-records.html"><img src="../images/blog-claude-code-stamp-point-card-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeでお客様のスタンプカードとポイントの記録を整える</span></a><a class="seo-related-card" href="claude-code-fridge-temperature-records.html"><img src="../images/blog-claude-code-fridge-temperature-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで冷蔵庫と冷凍庫の温度の記録を整える</span></a><a class="seo-related-card" href="claude-code-weather-customer-count-records.html"><img src="../images/blog-claude-code-weather-customer-count-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">AI導入の基礎</span><span class="seo-related-title">Claude Codeで天気と客数の記録を整える</span></a></div>
+<p class="seo-related-more"><a href="category-ai-basics.html">「AI導入の基礎」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自分の店の採寸とお直しの記録を、この記事の手順で一覧にしてみたい」「預かり伝票と職人の控えを一緒に並べたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の品物ごとの一覧づくりまでを一緒に進めます</li>
+<li>何センチにするかを機械に決めさせず、紙にあることだけを根拠つきで並べさせるための頼み方の言葉を、その場で整理します</li>
+<li>衣替えの前と入学や入社の時期の前に、やり直しになった品だけを見直す運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

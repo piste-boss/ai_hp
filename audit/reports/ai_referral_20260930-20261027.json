@@ -1,0 +1,363 @@
+{
+ "start": "2026-09-30",
+ "end": "2026-10-27",
+ "ga4": {
+  "error": {
+   "error": 403,
+   "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permissions for this property. To learn more about Property ID, see https://developers.google.com/analytics/devguides/reporting/data/v1/property-id.\",\n    \"status\": \"PERMISSION_DENIED\"\n  }\n}\n"
+  },
+  "ai_sessions": [],
+  "ai_pages": [],
+  "total_sessions": null,
+  "sources": []
+ },
+ "gsc": {
+  "https://www.piste-ai.com/": {
+   "total": {
+    "clicks": 259,
+    "impressions": 4022,
+    "ctr": 0.06439582297364495,
+    "position": 8.217056190949776
+   },
+   "searchAppearance": [],
+   "top_pages": [
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-instagram-integration"
+     ],
+     "clicks": 37,
+     "impressions": 823,
+     "ctr": 0.04495747266099635,
+     "position": 8.487241798298907
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-smarthr-integration"
+     ],
+     "clicks": 16,
+     "impressions": 83,
+     "ctr": 0.1927710843373494,
+     "position": 7.891566265060241
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-youtube-integration"
+     ],
+     "clicks": 14,
+     "impressions": 197,
+     "ctr": 0.07106598984771574,
+     "position": 8.350253807106599
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/about"
+     ],
+     "clicks": 12,
+     "impressions": 104,
+     "ctr": 0.11538461538461539,
+     "position": 8.153846153846153
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-base-integration"
+     ],
+     "clicks": 11,
+     "impressions": 27,
+     "ctr": 0.4074074074074074,
+     "position": 3.4074074074074074
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-paypay-integration"
+     ],
+     "clicks": 11,
+     "impressions": 456,
+     "ctr": 0.02412280701754386,
+     "position": 5.407894736842105
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-andpad-integration"
+     ],
+     "clicks": 10,
+     "impressions": 29,
+     "ctr": 0.3448275862068966,
+     "position": 3.206896551724138
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-rakuraku-seisan-integration"
+     ],
+     "clicks": 10,
+     "impressions": 92,
+     "ctr": 0.10869565217391304,
+     "position": 7.1521739130434785
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-yayoi-integration"
+     ],
+     "clicks": 10,
+     "impressions": 215,
+     "ctr": 0.046511627906976744,
+     "position": 7.897674418604651
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-googleform-integration"
+     ],
+     "clicks": 9,
+     "impressions": 110,
+     "ctr": 0.08181818181818182,
+     "position": 6.363636363636363
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-indeed-integration"
+     ],
+     "clicks": 9,
+     "impressions": 28,
+     "ctr": 0.32142857142857145,
+     "position": 4.392857142857142
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-lineworks-integration"
+     ],
+     "clicks": 8,
+     "impressions": 76,
+     "ctr": 0.10526315789473684,
+     "position": 5.842105263157895
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-peraichi-integration"
+     ],
+     "clicks": 7,
+     "impressions": 14,
+     "ctr": 0.5,
+     "position": 2.571428571428571
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/blog/claude-code-jobcan-integration"
+     ],
+     "clicks": 6,
+     "impressions": 48,
+     "ctr": 0.125,
+     "position": 5.854166666666667
+    },
+    {
+     "keys": [
+      "https://www.piste-ai.com/"
+     ],
+     "clicks": 5,
+     "impressions": 34,
+     "ctr": 0.14705882352941177,
+     "position": 4.529411764705882
+    }
+   ],
+   "top_queries": [
+    {
+     "keys": [
+      "claude paypay"
+     ],
+     "clicks": 4,
+     "impressions": 57,
+     "ctr": 0.07017543859649122,
+     "position": 3.6666666666666665
+    },
+    {
+     "keys": [
+      "claude 弥生会計"
+     ],
+     "clicks": 3,
+     "impressions": 23,
+     "ctr": 0.13043478260869565,
+     "position": 9.130434782608695
+    },
+    {
+     "keys": [
+      "claude instagram 連携"
+     ],
+     "clicks": 2,
+     "impressions": 57,
+     "ctr": 0.03508771929824561,
+     "position": 8.31578947368421
+    },
+    {
+     "keys": [
+      "claude youtube 連携"
+     ],
+     "clicks": 2,
+     "impressions": 12,
+     "ctr": 0.16666666666666666,
+     "position": 4.333333333333334
+    },
+    {
+     "keys": [
+      "instagram claude 連携"
+     ],
+     "clicks": 2,
+     "impressions": 31,
+     "ctr": 0.06451612903225806,
+     "position": 8.419354838709676
+    },
+    {
+     "keys": [
+      "claude code instagram"
+     ],
+     "clicks": 1,
+     "impressions": 8,
+     "ctr": 0.125,
+     "position": 8.125
+    },
+    {
+     "keys": [
+      "claude インスタ 分析"
+     ],
+     "clicks": 1,
+     "impressions": 6,
+     "ctr": 0.16666666666666666,
+     "position": 10.5
+    },
+    {
+     "keys": [
+      "弥生会計 claude"
+     ],
+     "clicks": 1,
+     "impressions": 8,
+     "ctr": 0.125,
+     "position": 8.5
+    },
+    {
+     "keys": [
+      "石川 卓"
+     ],
+     "clicks": 1,
+     "impressions": 15,
+     "ctr": 0.06666666666666667,
+     "position": 6.066666666666666
+    },
+    {
+     "keys": [
+      "\"交通費 請求書\""
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 28
+    },
+    {
+     "keys": [
+      "ai 売上向上 方法"
+     ],
+     "clicks": 0,
+     "impressions": 9,
+     "ctr": 0,
+     "position": 13.777777777777779
+    },
+    {
+     "keys": [
+      "ai 業務効率化 事例 セールス"
+     ],
+     "clicks": 0,
+     "impressions": 2,
+     "ctr": 0,
+     "position": 22
+    },
+    {
+     "keys": [
+      "aiはデータから自動的にチャートを生成できますか？"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 4
+    },
+    {
+     "keys": [
+      "anthropic claude"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 9
+    },
+    {
+     "keys": [
+      "claude ai youtube"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 11
+    },
+    {
+     "keys": [
+      "claude code freee会計"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 13
+    },
+    {
+     "keys": [
+      "claude code insta"
+     ],
+     "clicks": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 7
+    },
+    {
+     "keys": [
+      "claude code insta;;"
+     ],
+     "clicks": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 8.666666666666668
+    },
+    {
+     "keys": [
+      "claude code websearch"
+     ],
+     "clicks": 0,
+     "impressions": 1,
+     "ctr": 0,
+     "position": 21
+    },
+    {
+     "keys": [
+      "claude code youtube"
+     ],
+     "clicks": 0,
+     "impressions": 3,
+     "ctr": 0,
+     "position": 10.333333333333334
+    }
+   ],
+   "sitemaps": [
+    {
+     "path": "https://www.piste-ai.com/sitemap.xml",
+     "lastDownloaded": "2026-10-29",
+     "errors": "0",
+     "submitted": [
+      "219"
+     ],
+     "indexed": [
+      "0"
+     ]
+    }
+   ]
+  },
+  "sc-domain:piste-ai.com": {
+   "error": {
+    "error": 403,
+    "body": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"User does not have sufficient permission for site 'sc-domain:piste-ai.com'. See also: https://support.google.com/webmasters/answer/2451999.\",\n    \"errors\": [\n      {\n        \"message\": \"User does not have sufficient permission for site 'sc-domain:piste"
+   }
+  }
+ }
+}

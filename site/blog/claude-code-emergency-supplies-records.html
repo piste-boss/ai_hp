@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで防災用品と備蓄品の記録を整える｜中小企業向け</title>
+<meta name="description" content="納品書・購入履歴・総務の手帳・段ボールの貼り紙・棚の写真に散らばった防災用品と備蓄品の記録を品目ごとの一覧にそろえ、期限が切れた物・一年以内に切れる物・人数に足りない物・組み合わせが欠けた物に印をつけ、入れ替えが要る備蓄とそのままでよい備蓄を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。">
+<meta name="keywords" content="Claude Code,防災用品,備蓄品,非常食,賞味期限,中小企業,業務自動化,AI">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-emergency-supplies-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで防災用品と備蓄品の記録を整える｜中小企業向け">
+  <meta property="og:description" content="納品書・購入履歴・総務の手帳・段ボールの貼り紙・棚の写真に散らばった防災用品と備蓄品の記録を品目ごとの一覧にそろえ、期限が切れた物・一年以内に切れる物・人数に足りない物・組み合わせが欠けた物に印をつけ、入れ替えが要る備蓄とそのままでよい備蓄を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-emergency-supplies-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-emergency-supplies-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-10-20T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="業務記録・現場改善">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで防災用品と備蓄品の記録を整える｜中小企業向け">
+  <meta name="twitter:description" content="納品書・購入履歴・総務の手帳・段ボールの貼り紙・棚の写真に散らばった防災用品と備蓄品の記録を品目ごとの一覧にそろえ、期限が切れた物・一年以内に切れる物・人数に足りない物・組み合わせが欠けた物に印をつけ、入れ替えが要る備蓄とそのままでよい備蓄を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-emergency-supplies-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-emergency-supplies-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-emergency-supplies-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-emergency-supplies-records.html","headline":"Claude Codeで防災用品と備蓄品の記録を整える！中小企業のための品目ごとの数量と期限と置き場所の一覧づくりと入れ替えが要る備蓄・そのままでよい備蓄を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで防災用品と備蓄品の記録を整える｜中小企業向け","description":"納品書・購入履歴・総務の手帳・段ボールの貼り紙・棚の写真に散らばった防災用品と備蓄品の記録を品目ごとの一覧にそろえ、期限が切れた物・一年以内に切れる物・人数に足りない物・組み合わせが欠けた物に印をつけ、入れ替えが要る備蓄とそのままでよい備蓄を分ける判断材料を整える手順を、Claude Codeで非エンジニア向けに解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-emergency-supplies-records-og.jpg","width":1200,"height":800},"datePublished":"2026-10-20T09:00:00+09:00","dateModified":"2026-10-20T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","防災用品","備蓄品","非常食","賞味期限","中小企業","業務自動化","AI"],"wordCount":6016,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで防災用品と備蓄品の記録を整える｜中小企業向け","item":"https://www.piste-ai.com/blog/claude-code-emergency-supplies-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-emergency-supplies-records.html#faq","mainEntity":[{"@type":"Question","name":"従業員が十人ほどなので、一覧をつくるほどではありません","acceptedAnswer":{"@type":"Answer","text":"人数が少ないほど、備蓄は一か所にまとめて置かれ、担当も一人になりがちです。その一人が休んでいる日に何かがあれば、どこに何があるか誰も分かりません。一覧は、人数のためではなく、担当者がいない日のためにつくります。"}},{"@type":"Question","name":"何をどれだけ備えればよいかも、機械に決めてもらえますか","acceptedAnswer":{"@type":"Answer","text":"目安の計算や、自治体の案内に書かれた量との比べは手伝えます。ただし、建物の場所、働く人の数と時間、近くの避難の場所などで、必要な量は変わります。最終的に何をどれだけ備えるかは、案内や専門の業者と確かめて、社内で決めてください。"}},{"@type":"Question","name":"期限が切れた食料は、捨てるしかないのでしょうか","acceptedAnswer":{"@type":"Answer","text":"期限の一年ほど前に一覧で気づければ、社内で配って食べる、試しに使ってみる訓練にあてる、といった選び方ができます。期限の向きの表は、捨てる物を減らすための予定表でもあります。どう扱うかは、社内で決めてください。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"拠点が一つで、記録と写真がそろっていれば、一覧の下書きまでは一時間ほどが目安です。置き場所を回って確かめる時間は、拠点の数と箱の数によって変わります。翌年からは、一覧と頼み方の言葉を使い回せるので、確認だけで済みます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで防災用品と備蓄品の記録を整える！中小企業のための品目ごとの数量と期限と置き場所の一覧づくりと入れ替えが要る備蓄・そのままでよい備蓄を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-operations.html">業務記録・現場改善</a></nav>
+<p class="seo-postmeta"><time datetime="2026-10-20">公開日：2026年10月20日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+<img src="../images/blog-claude-code-emergency-supplies-records.webp" alt="Claude Codeで防災用品と備蓄品の記録を整える！中小企業のための品目ごとの数量と期限と置き場所の一覧づくりと入れ替えが要る備蓄・そのままでよい備蓄を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事でわかること</p><ul><li>防災用品と備蓄品が「見えない」3つの理由</li><li>機械に任せる範囲と、人が決める範囲</li><li>実務5ステップ</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年10月20日 ・ 読了目安 約9分</strong></p>
+<p>「水と非常食を買ったのは確かだが、いつ買って、いつまで持つのか誰も覚えていない」「倉庫の奥の段ボールを開けたら、賞味期限が二年前に切れた乾パンが出てきた」「従業員が増えたのに、備蓄の数は五年前の人数のまま」。中小企業では、防災用品と備蓄品の記録が、買ったときの納品書や領収書、通販の購入履歴、総務の手帳の書き込み、倉庫の段ボールに貼った手書きの紙、各階の棚、社用車のトランク、現場事務所の物置、そして前の担当者の記憶に分かれて残ります。品目ごとに、何が、いくつ、どこにあって、いつまで使えるのかを、一枚に並べて見たことがある会社は、ほとんどありません。</p>
+<p>その結果、何が起きるか。期限が切れた水や食料を、まとめて捨てて買い直す。同じ物を二か所で買って、別の物が一つもない。懐中電灯はあるのに、合う乾電池がどこにもない。いざというときに、置き場所を知っている人がその日は休んでいる。<strong>防災用品と備蓄品の本当の問題は、総務の気配りや予算の多い少ないではなく、品目ごとの数と期限と置き場所を一度も並べたことがないため、入れ替えが要る備蓄と、そのままでよい備蓄を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、納品書、購入履歴、手帳、段ボールの貼り紙、棚の写真に散らばった防災用品と備蓄品の記録を一つの一覧にそろえ、品目の向きと期限の向きで並べ、入れ替えが要る備蓄とそのままでよい備蓄を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>何をどれだけ備えるか、どの物を捨てて買い直すか、消火器などの設備の点検をどう受けるかの判断は、自治体の案内や専門の業者、社内で決める人と確かめること</strong>です。この記事で扱うのは、その手前の「何が、いくつ、どこに、いつまで」を並べる作業までです。</p>
+<p>なお、緊急時に誰が何をするかの段取りは以前の記事「BCPの下地づくり」で、日ごろ使う消耗品の買いすぎ・切らしは「消耗品の購入記録」で、設備の故障予防は「設備・備品の点検記録」で扱いました。今回は、<strong>ふだんは使わず、期限が来るまで眠っている物</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">防災用品と備蓄品が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">頼み方3原則</a></li><li><a href="#s5">つまずきやすい5つの型</a></li><li><a href="#s6">業種別の効きどころ</a></li><li><a href="#s7">よくあるご質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">防災用品と備蓄品が「見えない」3つの理由</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+<img src="../images/blog-claude-code-emergency-supplies-records-01.webp" alt="防災用品と備蓄品が「見えない」3つの理由" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>1. 買った日と使う日が、何年も離れている</h3>
+<p>ふだんの消耗品は、使えば減り、減れば気づきます。ところが備蓄品は、買ってから一度も開けないまま何年も置かれます。水は五年、非常食は三年から七年、乾電池は十年と、持つ期間も品目ごとに違います。買った人の記憶は、期限が来るころには残っていません。担当が替われば、なおさらです。</p>
+<h3>2. 置き場所が散らばり、数が人の増減に追いつかない</h3>
+<p>本社の倉庫、各階の棚、社用車、現場事務所、店舗のバックヤード。備蓄は「人がいる場所の近く」に分けて置くほど役に立ちますが、そのぶん記録は散らばります。そして従業員が増えたり、拠点が増えたりしても、備蓄の数はそのままになりがちです。人数と備蓄の数を突き合わせる場面が、ふだんの仕事の中にないからです。</p>
+<h3>3. 期限は箱の中にあり、外からは見えない</h3>
+<p>賞味期限や使用期限は、段ボールの中の一つ一つに印字されています。段ボールの外に書いてあっても、それが買ったときの手書きで、中身と合っているかは開けるまで分かりません。期限を確かめるには開ける必要があり、開けるのが面倒だから確かめない。この繰り返しで、期限切れが積み上がります。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>納品書、購入履歴、手帳、段ボールの貼り紙、棚と箱の写真を一つの場所に集める</td></tr><tr><td>品目ごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、品目・数量・期限・置き場所・買った日の一覧にそろえる</td></tr><tr><td>根拠づけ</td><td>機械</td><td>一行ごとに、どの書類や写真から書いたかを添える。書いていない値は空欄のままにする</td></tr><tr><td>期限の並べ直し</td><td>機械</td><td>期限の近い順に並べ、切れている物・一年以内に切れる物に印をつける</td></tr><tr><td>人数との突き合わせ</td><td>機械</td><td>拠点ごとの人数と、水や食料の数を並べ、何日分になるかの目安を出す</td></tr><tr><td>入れ替えの判断</td><td>人</td><td>何を捨て、何を買い直し、何を配って使い切るかを決める</td></tr><tr><td>備える量の判断</td><td>人</td><td>何日分を備えるか、どの品目を足すかを、自治体の案内や業者と確かめて決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を並べ直し、印をつけるところまでです。何をどれだけ備えるかは、会社の場所や建物、働き方によって変わります。そこは人が決めます。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+<img src="../images/blog-claude-code-emergency-supplies-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：防災用品と備蓄品の記録を全部洗い出す</h3>
+<p>まず、記録のありかを書き出します。納品書と領収書、通販の購入履歴、総務の手帳、倉庫の段ボールの貼り紙、各階の棚、社用車、現場事務所。記録がない場所は、棚と箱の写真を撮ります。期限が印字された面を一枚、置き場所が分かる引きの写真を一枚。この段階では、きれいに整える必要はありません。集めることだけに集中します。</p>
+<h3>ステップ2：品目ごとにまとめ、種類と根拠をつける</h3>
+<p>集めた記録と写真を Claude Code に渡し、品目ごとの一覧にまとめてもらいます。項目は、品目、数量、単位、期限、置き場所、買った日、根拠の七つから始めます。あわせて、次の五つの種類に分けます。</p>
+<ul>
+<li>期限が切れている</li>
+<li>一年以内に切れる</li>
+<li>期限はまだ先</li>
+<li>期限の書かれていない道具類（懐中電灯、ラジオ、救急箱、ヘルメットなど）</li>
+<li>記録はあるが現物が見つからない、または現物はあるが記録がない</li>
+</ul>
+<p>一行ごとに、どの書類や写真から書いたのかを添えてもらいます。期限が読み取れない物は、推測で埋めずに空欄にします。</p>
+<h3>ステップ3：品目の向きと、期限の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは品目の向きです。水、食料、トイレ、明かり、電池、救急用品、寝具、道具と、品目ごとに拠点ごとの数を並べると、どこに何が足りないかが見えます。もう一つは期限の向きです。期限の近い順に並べると、来年どの月に何を入れ替えるかの予定表になります。</p>
+<h3>ステップ4：歩いて確かめ、四つの表に分ける</h3>
+<p>一覧を印刷して、実際に置き場所を回ります。箱を開けて期限を確かめ、一覧に書き込みます。そのうえで、次の四つの表に分けます。</p>
+<ul>
+<li>入れ替えが近い物の表（切れている物と一年以内に切れる物）</li>
+<li>人数に足りない物の表（拠点ごとの人数で割ると、目安の日数に届かない物）</li>
+<li>組み合わせが欠けている物の表（懐中電灯に合う電池がない、簡易トイレの袋だけがない等）</li>
+<li>見つからない物と記録のない物の表</li>
+</ul>
+<p>この四つの表が、入れ替えが要る備蓄と、そのままでよい備蓄を分ける材料になります。どれを捨て、どれを買い直し、どれを期限前に配って使い切るかは、この表を見て人が決めます。</p>
+<h3>ステップ5：決まりを三つつくり、年に一度の確認に使い回す</h3>
+<p>最後に、決まりを三つだけ決めます。</p>
+<ul>
+<li>備蓄品を買ったら、その日のうちに一覧に一行足す</li>
+<li>箱の外側に、品目と期限と数を大きく書いた紙を貼る</li>
+<li>年に一度、決まった月に一覧と現物を突き合わせる</li>
+</ul>
+<p>確認の月は、九月の防災の日の前後など、思い出しやすい時期にします。一度つくった一覧と頼み方の言葉は、翌年もそのまま使えます。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">防災用品と備蓄品の記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">頼み方3原則</h2>
+<h3>原則1：一覧に入れる項目を、こちらから指定する</h3>
+<p>「備蓄品の一覧をつくって」とだけ頼むと、項目は毎回変わります。品目、数量、単位、期限、置き場所、買った日、根拠と、欄をこちらから決めて渡します。拠点が複数ある会社は、拠点の欄を最初の列に置きます。</p>
+<h3>原則2：数と期限は、書類と写真にある言葉で書かせ、推測させない</h3>
+<p>期限が読み取れない物を「おそらく五年」と埋めさせてはいけません。読み取れなければ空欄、読み取った値には、どの写真のどの面から読んだかを添えてもらいます。何日分になるかの目安を出すときも、計算に使った人数と、一人一日あたりの量を書かせます。</p>
+<h3>原則3：一覧の数を、納品書と現物の両方と突き合わせる</h3>
+<p>一覧の数量の合計を、納品書の数と、歩いて数えた現物の数の両方と並べます。三つが合わない品目は、使った、配った、どこかに移した、のどれかです。合わない理由を書き込む欄を一つ設けておくと、翌年の確認がずっと楽になります。</p>
+<h2 id="s5">つまずきやすい5つの型</h2>
+<h3>型1：一覧をつくって、現物を見に行かない</h3>
+<p>書類から作った一覧は、あくまで「買った記録」です。現物がそこにあるとは限りません。必ず一度は置き場所を回り、箱を開けて確かめます。</p>
+<h3>型2：全部の箱を開けるまで始めない</h3>
+<p>倉庫の奥まで全部確かめてから一覧にしようとすると、いつまでも始まりません。まず書類と写真で一覧をつくり、空欄の多い場所から順に確かめていきます。</p>
+<h3>型3：段ボールの外の手書きを、そのまま信じる</h3>
+<p>外の貼り紙は買ったときの記録で、中身が入れ替わっていることがあります。一部を使って、別の物を詰め直していることもあります。外の紙と中身が合っているかを、一箱ずつ確かめます。</p>
+<h3>型4：道具の電池と消耗する部分を見落とす</h3>
+<p>懐中電灯やラジオそのものに期限はありませんが、中の電池は液が漏れて使えなくなります。救急箱の中身、簡易トイレの袋、ヘルメットのあご紐なども同じです。道具は「本体」と「中身」を分けて一覧に載せます。</p>
+<h3>型5：一覧をつくって、決まりを一つも変えない</h3>
+<p>一覧は、つくった日から古くなります。買ったら一行足す、箱に貼る、年に一度確かめる。この三つのうち、一つからでも始めないと、数年後にまた同じ状態に戻ります。</p>
+<h2 id="s6">業種別の効きどころ</h2>
+<table><thead><tr><th>業種</th><th>効きどころ</th></tr></thead><tbody><tr><td>製造業・加工業</td><td>工場と事務所で人数も置き場所も違う。棟ごとに人数と備蓄の数を並べ、夜勤のある棟に足りない物を先に見つける</td></tr><tr><td>建設業・工務店</td><td>現場事務所と社用車に分けて置いた備蓄が、現場が終わるたびに散らばる。車ごと・現場ごとの一覧にして、引き上げのときに戻す</td></tr><tr><td>飲食業・小売業</td><td>店舗ごとの人数とお客様の数を考えて備える。食材と備蓄を分けて置き、期限の近い備蓄を店で使い切る段取りをつける</td></tr><tr><td>運送業・物流</td><td>車両ごとの非常用の袋と、営業所の備蓄を分けて管理する。点検の日に車両の袋の中身もあわせて確かめる</td></tr><tr><td>医療・介護・福祉</td><td>利用者の分まで含めた数が要る。食事の形態や必要な物が人によって違うので、品目の向きの表を細かく分ける</td></tr><tr><td>事務所中心の会社</td><td>階ごとの棚に分けて置き、在宅の日が多い人と出社の多い人を考えて数を決める。置き場所の地図を一覧に添える</td></tr></tbody></table>
+<h2 id="s7">よくあるご質問</h2>
+<h3>従業員が十人ほどなので、一覧をつくるほどではありません</h3>
+<p>人数が少ないほど、備蓄は一か所にまとめて置かれ、担当も一人になりがちです。その一人が休んでいる日に何かがあれば、どこに何があるか誰も分かりません。一覧は、人数のためではなく、担当者がいない日のためにつくります。</p>
+<h3>何をどれだけ備えればよいかも、機械に決めてもらえますか</h3>
+<p>目安の計算や、自治体の案内に書かれた量との比べは手伝えます。ただし、建物の場所、働く人の数と時間、近くの避難の場所などで、必要な量は変わります。最終的に何をどれだけ備えるかは、案内や専門の業者と確かめて、社内で決めてください。</p>
+<h3>期限が切れた食料は、捨てるしかないのでしょうか</h3>
+<p>期限の一年ほど前に一覧で気づければ、社内で配って食べる、試しに使ってみる訓練にあてる、といった選び方ができます。期限の向きの表は、捨てる物を減らすための予定表でもあります。どう扱うかは、社内で決めてください。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>拠点が一つで、記録と写真がそろっていれば、一覧の下書きまでは一時間ほどが目安です。置き場所を回って確かめる時間は、拠点の数と箱の数によって変わります。翌年からは、一覧と頼み方の言葉を使い回せるので、確認だけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>防災用品と備蓄品が見えないのは、買った日と使う日が何年も離れ、置き場所が散らばって数が人の増減に追いつかず、期限が箱の中にあって外から見えないという構造の問題</li>
+<li>何をどれだけ備えるか、何を捨てて買い直すかは、自治体の案内や業者と確かめて人が決めること。集めて、品目ごとにそろえて、期限と人数と並べ、印をつけるのは機械の仕事</li>
+<li>実務は、記録の洗い出し、品目ごとのまとめ直しと種類と根拠づけ、品目の向きと期限の向きで並べる、歩いて確かめて四つの表に分ける、決まりを三つつくって年に一度使い回す、の五つ</li>
+<li>一覧に入れる項目をこちらから指定し、数と期限は書類と写真にある言葉で書かせ、一覧の数を納品書と現物の両方と突き合わせる</li>
+<li>現物を見に行く。全部そろうまで待たない。外の貼り紙を鵜呑みにしない。道具の中身を見落とさない。決まりは一つから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-key-holder-records.html"><img src="../images/blog-claude-code-key-holder-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで会社の鍵と合鍵の記録を整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-new-year-card-list-records.html"><img src="../images/blog-claude-code-new-year-card-list-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで年賀状の送り先と喪中の記録を整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-brochure-catalog-records.html"><img src="../images/blog-claude-code-brochure-catalog-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeでカタログとパンフレットの版と在庫を整える｜中小企業向け</span></a></div>
+<p class="seo-related-more"><a href="category-operations.html">「業務記録・現場改善」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の防災用品と備蓄品を、この記事の手順で一覧にしてみたい」「写真からどこまで読み取らせてよいか分からない」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の品目ごと・拠点ごとの一覧づくりまでを一緒に進めます</li>
+<li>期限を推測で埋めさせないための頼み方の言葉と、写真の撮り方をその場で整理します</li>
+<li>買うたびに一行足し、期限の近い物を年に一度出す運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+<p>これまで多くの中小企業や一人社長の方の業務自動化をお手伝いしてきた経験をもとに、防災用品と備蓄品に限らず、日々の事務の中で「並べていないから見えない」「見えないから決められない」仕事を減らすお手伝いをしています。</p>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

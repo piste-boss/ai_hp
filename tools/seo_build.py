@@ -9,6 +9,9 @@
  4. ブログ一覧にカテゴリナビを追加し、カテゴリ別一覧ページを生成
  5. トップページ・ブログ一覧のカード画像を軽量 WebP に差し替え
  6. sitemap.xml / feed.xml / llms.txt を再生成
+ 7. 導入サポートへの導線（2026-11-23）: 記事中盤の案内枠（seo:midcta）、末尾相談枠の
+    「導入サポートの内容と料金を見る」リンク（seo:ctasub）、自社フォーム行き相談枠の料金表記を
+    「1時間 ¥10,000（税込）」に統一、claude-code-support.html の連携ツール一覧（seo:toollist）
 
 使い方: python3 tools/seo_build.py   （tools/optimize_images.py を先に実行しておく）
 """
@@ -77,7 +80,7 @@ CAT_RULES = {
     "finance": [
         "cashflow", "gross-margin", "fixed-cost", "loan-repayment", "receivables", "invoice-amount",
         "invoice-registration", "denshi-chobo", "price-revision", "quote-comparison", "subsidy",
-        "new-client-credit", "ai-accounting-automation", "ai-cost-roi", "discount-records", "purchase-price", "consumables", "vehicle-cost", "utility-usage", "business-trip", "entertainment-expense", "revenue-stamp", "shipping-cost", "payment-fee", "insurance-coverage", "membership-sponsorship", "reimbursement",
+        "new-client-credit", "ai-accounting-automation", "ai-cost-roi", "discount-records", "purchase-price", "consumables", "vehicle-cost", "utility-usage", "business-trip", "entertainment-expense", "revenue-stamp", "shipping-cost", "payment-fee", "insurance-coverage", "membership-sponsorship", "reimbursement", "fixed-asset", "lease-asset", "year-end-adjustment", "unbilled-work", "payment-terms", "deposit-records", "company-card", "foreign-currency", "postage-giftcard",
     ],
     "sales-customer": [
         "lost-deal", "dormant-customer", "complaint-first", "complaint-records", "customer-list", "survey-freetext",
@@ -85,9 +88,9 @@ CAT_RULES = {
         "ai-competitor", "promotion-campaign", "acquisition-channels", "sample-records", "customer-deposit", "prepaid-ticket",
     ],
     "operations": [
-        "near-miss", "returns-defect", "equipment-inspection", "spec-change", "subcontractor", "license-expiry", "waste-loss",
-        "delivery-delay", "paper-document", "bcp-", "ai-inventory", "lending-checkout", "job-hours", "paid-leave", "overtime-records", "device-inventory", "training-seminar", "ai-meeting-minutes", "ai-knowledge",
-        "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment",
+        "change-fund", "year-end-cleaning", "near-miss", "returns-defect", "equipment-inspection", "spec-change", "subcontractor", "license-expiry", "waste-loss",
+        "delivery-delay", "paper-document", "bcp-", "ai-inventory", "lending-checkout", "job-hours", "paid-leave", "overtime-records", "device-inventory", "training-seminar", "ai-meeting-minutes", "ai-knowledge", "emergency-supplies", "key-holder", "new-year-card", "brochure-catalog", "document-retention",
+        "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment", "condolence-celebration", "approval-records", "shareholder-board", "domain-server", "incoming-mail", "visitor-records", "supplier-delivery", "corporate-certificate", "industrial-waste", "parking-lot", "signboard", "trademark", "lost-property", "temporary-closure", "photo-permission", "message-callback", "cleaning-duty", "plant-care", "towel-laundry", "item-hold", "price-tag", "light-bulb", "heater-kerosene", "humidifier-humidity", "snow-removal-icing", "new-year-decoration", "year-end-party-booking",
     ],
     "ai-basics": ["ai-adoption-mistakes", "ai-automation-one-person", "ai-prompt-techniques", "ai-tools-for-business"],
 }
@@ -103,6 +106,38 @@ def categorize(slug: str) -> str:
 # ---------------------------------------------------------------- 短縮タイトル
 TITLE_OVERRIDES = {
     # 自動短縮で意味が落ちるものは手で指定
+    "ai-training-subsidy-guide": "中小企業のAI研修に使える助成金｜助成率・要件・申請の流れ",
+    "claude-code-change-fund-exchange-records": "Claude Codeで釣り銭と両替の記録を整える｜中小企業向け",
+    "claude-code-price-tag-display-records": "Claude Codeで値札と値段の表示の記録を整える｜中小企業向け",
+    "claude-code-item-hold-order-records": "Claude Codeで取り置きと取り寄せの記録を整える｜中小企業向け",
+    "claude-code-cleaning-duty-records": "Claude Codeで店内の清掃と当番の記録を整える｜中小企業向け",
+    "claude-code-message-callback-records": "Claude Codeで伝言と折り返しの記録を整える｜中小企業向け",
+    "claude-code-photo-permission-records": "Claude Codeでお客様の写真と掲載許可の記録を整える｜中小企業向け",
+    "claude-code-temporary-closure-records": "Claude Codeで臨時休業と営業時間変更の記録を整える｜中小企業向け",
+    "claude-code-lost-property-records": "Claude Codeで忘れ物と落とし物の記録を整える｜中小企業向け",
+    "claude-code-trademark-records": "Claude Codeで商標とロゴの登録の記録を整える｜中小企業向け",
+    "claude-code-signboard-records": "Claude Codeで看板と広告物の記録を整える｜中小企業向け",
+    "claude-code-parking-lot-records": "Claude Codeで駐車場の契約と利用の記録を整える｜中小企業向け",
+    "claude-code-postage-giftcard-records": "Claude Codeで切手と商品券などの金券の記録を整える｜中小企業向け",
+    "claude-code-company-card-records": "Claude Codeで会社カードの利用の記録を整える｜中小企業向け",
+    "claude-code-shareholder-board-records": "Claude Codeで株主総会と取締役会の記録を整える｜中小企業向け",
+    "claude-code-domain-server-records": "Claude Codeでドメインとサーバーの記録を整える｜中小企業向け",
+    "claude-code-foreign-currency-records": "Claude Codeで外貨建ての取引の記録を整える｜中小企業向け",
+    "claude-code-industrial-waste-records": "Claude Codeで産業廃棄物の処理委託の記録を整える｜中小企業向け",
+    "claude-code-corporate-certificate-records": "Claude Codeで会社の証明書類の記録を整える｜中小企業向け",
+    "claude-code-deposit-records": "Claude Codeで敷金・保証金・前払金の記録を整える｜中小企業向け",
+    "claude-code-supplier-delivery-records": "Claude Codeで仕入先からの入荷の記録を整える｜中小企業向け",
+    "claude-code-visitor-records": "Claude Codeで来客の記録を整える｜中小企業向け",
+    "claude-code-incoming-mail-records": "Claude Codeで届いた郵便物の受け取り記録を整える｜中小企業向け",
+    "claude-code-payment-terms-records": "Claude Codeで取引先ごとの支払条件を整える｜中小企業向け",
+    "claude-code-approval-records": "Claude Codeで社内の決裁の記録を整える｜中小企業向け",
+    "claude-code-unbilled-work-records": "Claude Codeで納品と請求の記録を整える｜中小企業向け",
+    "claude-code-key-holder-records": "Claude Codeで会社の鍵と合鍵の記録を整える｜中小企業向け",
+    "claude-code-new-year-card-list-records": "Claude Codeで年賀状の送り先と喪中の記録を整える｜中小企業向け",
+    "claude-code-brochure-catalog-records": "Claude Codeでカタログとパンフレットの版と在庫を整える｜中小企業向け",
+    "claude-code-document-retention-records": "Claude Codeで書類の保存期限と廃棄を整える｜中小企業向け",
+    "claude-code-emergency-supplies-records": "Claude Codeで防災用品と備蓄品の記録を整える｜中小企業向け",
+    "claude-code-year-end-adjustment-records": "Claude Codeで年末調整の書類集めを整える｜中小企業向け",
     "claude-code-prepaid-ticket-records": "Claude Codeで回数券と前払いの記録を整える｜中小企業向け",
     "claude-code-customer-deposit-items-records": "Claude Codeでお客様の預かり品の記録を整える｜中小企業向け",
     "claude-code-revenue-stamp-records": "Claude Codeで収入印紙の記録を整える｜中小企業向け",
@@ -285,6 +320,13 @@ body > footer{color:#a9a9a9}
 .seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
 .seo-related-more{margin:14px 0 0;font-size:14px}
 .seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
 </style>"""
 
 # ---------------------------------------------------------------- 記事の読み込み
@@ -327,6 +369,8 @@ class Article:
         else:
             self.thumb_base = "ogp"
         body = s.split("<body", 1)[1] if "<body" in s else s
+        # 生成した導線ブロックは本文の文字数・見出しに数えない（実行のたびに wordCount が変わらないように）
+        body = re.sub(r"<!-- seo:(midcta|ctasub|floatcta) -->.*?<!-- /seo:\1 -->", "", body, flags=re.S)
         self.h2s = [strip_tags(x) for x in re.findall(r"<h2[^>]*>(.*?)</h2>", body, re.S)]
         self.points = [h for h in self.h2s if h and not re.search(r"目次|よくある|まとめ|導入サポート|関連記事|相談", h)][:3]
         self.faq = self._faq(body)
@@ -500,7 +544,7 @@ def normalize_head(a: Article, rel: list[Article]) -> str:
     head, rest = s.split("</head>", 1)
     for pat in HEAD_STRIP:
         head = re.sub(pat, "", head, flags=re.S | re.I)
-    head = re.sub(r"\n{3,}", "\n\n", head)
+    head = re.sub(r"\n(?:[ \t]*\n){2,}", "\n\n", head)  # 空白だけの行も詰める（実行のたびに空行が増えていた）
     head = re.sub(r"<title>.*?</title>", f"<title>{esc(a.short)}</title>", head, count=1, flags=re.S)
     head = re.sub(r'(<meta charset="UTF-8">)', r"\1" + TRACKING.replace("\\", "\\\\"), head, count=1, flags=re.I)
     head = head.rstrip() + "\n" + build_head(a, rel) + "\n"
@@ -632,18 +676,170 @@ def link_toc(body: str) -> str:
     toc = re.sub(r"<li>(.*?)</li>", li, m.group(0), flags=re.S)
     return body[:m.start()] + toc + "".join(out)
 
+# ---------------------------------------------------------------- 導入サポートへの導線（2026-11-23）
+# Clarity（10/26〜11/22）で記事流入 618 セッションに対し /claude-code-support への到達が 2 週で 0。
+# 記事から同ページへのリンクが 1 本もなく、相談ボタンは末尾（本文の 93〜96% 地点）の /#contact だけだった。
+SUPPORT_HREF = "../claude-code-support.html"
+SUPPORT_PRICE = "1時間 ¥10,000（税込）"
+CTA_OPEN_RE = re.compile(r'<(div|section) class="(?:cta|article-cta)(?:\s[^"]*)?"[^>]*>')
+SKIP_H2_RE = re.compile(r"目次|よくある|FAQ|まとめ|導入サポート|関連記事|相談|お問い合わせ|おわりに")
+
+
+def cta_span(body: str):
+    """記事末尾の相談枠（div.cta / section.cta / div.article-cta）の開始・終了位置。入れ子の div を数える。"""
+    m = CTA_OPEN_RE.search(body)
+    if not m:
+        return None
+    tag, depth = m.group(1), 0
+    for t in re.finditer(rf"<(/?){tag}\b[^>]*>", body[m.start():]):
+        depth += -1 if t.group(1) else 1
+        if depth == 0:
+            return m.start(), m.start() + t.end()
+    return None
+
+
+def cta_kind(body: str) -> str:
+    """相談枠の遷移先: coconala / training / contact"""
+    sp = cta_span(body)
+    seg = body[sp[0]:sp[1]] if sp else ""
+    if "coconala.com" in seg:
+        return "coconala"
+    if "training" in seg:  # 助成金記事は AI 研修ページへ送る
+        return "training"
+    return "contact"
+
+
+def cta_topic(a: Article):
+    """案内文に入れる話題。ツール連携記事はツール名、「〜を整える」記事はその対象。なければ None。"""
+    if re.search(r"integration|notification", a.slug):
+        m = re.search(r"×\s*(.+?)\s*(?:連携|×|で|を|の|と|API|MCP)", a.title)
+        if m:
+            return "tool", m.group(1).strip()
+    m = re.search(r"Claude Code\s*で\s*(.+?)を整える", a.title)
+    if m and len(m.group(1)) <= 24:
+        return "records", m.group(1).strip()
+    return None, None
+
+
+def normalize_cta_price(body: str) -> str:
+    """自社フォーム行きの相談枠に残っていた旧料金（ココナラ出品の ¥3,000）を、サイトの表記
+    「1時間 ¥10,000（税込）」にそろえる。ココナラへ送る相談枠はココナラの料金なので触らない。"""
+    sp = cta_span(body)
+    if not sp or cta_kind(body) != "contact":
+        return body
+    seg = body[sp[0]:sp[1]]
+    seg = re.sub(r"税込\s?3,000円|¥\s?3,000〜?", SUPPORT_PRICE, seg)
+    return body[:sp[0]] + seg + body[sp[1]:]
+
+
+def cta_sub_block() -> str:
+    return (f'<!-- seo:ctasub --><p class="seo-cta-sub"><a href="{SUPPORT_HREF}" data-cta="end">'
+            "導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->")
+
+
+def add_cta_sub(body: str) -> str:
+    """末尾の相談枠の中に、サービスページへの2つ目の導線を足す（料金を知らないまま問い合わせへ送らない）。"""
+    sp = cta_span(body)
+    if not sp or cta_kind(body) == "training":
+        return body
+    seg = body[sp[0]:sp[1]]
+    close = seg.rfind("</")
+    seg = seg[:close].rstrip() + "\n" + cta_sub_block() + "\n" + seg[close:]
+    return body[:sp[0]] + seg + body[sp[1]:]
+
+
+def midcta_block(a: Article, kind: str) -> str:
+    """記事中盤の案内枠。1時間でできる範囲はサービスページの FAQ に合わせる
+    （インストール・認証・最初の指示・安全な設定まで。業務への組み込みは継続プラン）。"""
+    t, topic = cta_topic(a)
+    price = "" if kind == "coconala" else "（1時間 ¥10,000・税込）"
+    if t == "tool":
+        lead = f"{topic}との連携は、まず Claude Code のセットアップから"
+        text = (f"{topic}とつなぐ前に必要なインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます{price}。"
+                "業務への組み込みは継続プランで伴走します。")
+    elif t == "records":
+        lead = f"{topic}の整理を、Claude Code で始めるなら"
+        text = (f"最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます{price}。"
+                "非エンジニアの方が前提です。")
+    else:
+        lead = "Claude Code を自社の業務で使い始めるなら"
+        text = (f"インストール・認証・最初の指示の出し方・安全な設定を、画面共有でマンツーマンで一緒に進めます{price}。"
+                "非エンジニアの方が前提です。")
+    return ("<!-- seo:midcta -->\n"
+            f'<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内">'
+            f'<p class="seo-midcta-lead">{esc(lead)}</p><p>{esc(text)}</p>'
+            f'<a class="seo-midcta-btn" href="{SUPPORT_HREF}" data-cta="mid">導入サポートの内容と料金を見る</a></aside>\n'
+            "<!-- /seo:midcta -->\n")
+
+
+def add_midcta(body: str, a: Article) -> str:
+    """本文の 40% 地点を過ぎた最初の見出し（目次・FAQ・まとめ等を除く 2 本目以降の H2）の直前に案内枠を置く。
+    読者の半数が末尾まで読まない（Clarity の平均スクロール 50% 前後）ため、末尾の相談枠だけでは届かない。"""
+    kind = cta_kind(body)
+    if kind == "training":
+        return body
+    h1 = re.search(r"</h1>", body)
+    sp = cta_span(body)
+    start = h1.end() if h1 else 0
+    end = sp[0] if sp else len(body)
+    def textlen(s):
+        return len(re.sub(r"\s", "", strip_tags(re.sub(r"<(script|style)[^>]*>.*?</\1>", "", s, flags=re.S))))
+    total = textlen(body[start:end])
+    if total == 0:
+        return body
+    cands = [m for m in re.finditer(r"<h2\b[^>]*>(.*?)</h2>", body[start:end], re.S)
+             if not SKIP_H2_RE.search(strip_tags(m.group(1)))]
+    target = None
+    for i, m in enumerate(cands):
+        if i >= 1 and textlen(body[start:start + m.start()]) >= total * 0.4:
+            target = start + m.start()
+            break
+    if target is None:  # 見出しが少ない記事は FAQ の直前、それもなければ相談枠の直前
+        faq = re.search(r"<h2\b[^>]*>[^<]*(?:よくある|FAQ)", body[start:end])
+        target = start + faq.start() if faq else end
+    return body[:target] + midcta_block(a, kind) + body[target:]
+
+
+def build_support_toollist(arts: list[Article]):
+    """claude-code-support.html に「連携の解説記事があるツール」一覧を生成する（記事が増えると自動で増える）。"""
+    page = ROOT / "claude-code-support.html"
+    if not page.exists():
+        return 0
+    s = page.read_text(encoding="utf-8")
+    s = re.sub(r"\s*<!-- seo:toollist -->.*?<!-- /seo:toollist -->", "", s, flags=re.S)
+    tools = sorted({(cta_topic(a)[1], a.slug) for a in arts if cta_topic(a)[0] == "tool"}, key=lambda x: x[0].lower())
+    if not tools:
+        return 0
+    chips = "".join(f'<li><a href="blog/{slug}.html">{esc(name)}</a></li>' for name, slug in tools)
+    block = (
+        "\n      <!-- seo:toollist -->\n"
+        '      <h2 id="tools">連携の解説記事があるツール</h2>\n'
+        f"      <p>導入サポートで Claude Code が動く状態になったあと、次のような業務ツールとつないで使えます。ツール名から、できることと進め方の解説記事を読めます（{len(tools)}ツール）。</p>\n"
+        '      <ul class="seo-toollist" style="list-style:none;padding:0;margin:0 0 8px;display:flex;flex-wrap:wrap;gap:8px">'
+        + chips.replace("<li>", '<li style="margin:0">').replace('<a href', '<a style="display:inline-block;padding:6px 14px;border:1px solid #c4a24e;border-radius:999px;background:#fff;color:#1a1a1a;text-decoration:none;font-size:14px" href')
+        + "</ul>\n"
+        '      <p style="font-size:14px"><a href="blog/category-tool-integration.html">「ツール連携」カテゴリの記事一覧</a></p>\n'
+        "      <!-- /seo:toollist -->"
+    )
+    anchor = re.search(r"\n\s*<h2>まず読んでおくと理解が早い記事</h2>", s)
+    if not anchor:
+        return 0
+    s = s[:anchor.start()] + block + s[anchor.start():]
+    page.write_text(s, encoding="utf-8")
+    return len(tools)
+
+
 def float_cta_block(body: str) -> str:
     """スマホだけ画面下に常時出す相談ボタン。遷移先と文言は記事末尾の相談枠に合わせる（ココナラ記事はココナラへ）。
     表示・非表示は css/blog-accessibility.css。末尾の相談枠が見えている間は重ならないよう隠す。"""
-    cta = re.search(r'<(div|section) class="cta[^"]*"[^>]*>(.*?)</\1>', body, re.S)
-    if cta and "coconala.com" in cta.group(2):
+    if cta_kind(body) == "coconala":
         href, label = "https://coconala.com/users/2208051", "ココナラで相談する"
     else:
         href, label = "../#contact", "導入サポートを相談する"
     return (
         "<!-- seo:floatcta -->\n"
         f'<div class="float-cta" data-float-cta><a href="{href}">{label}</a></div>\n'
-        "<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta');"
+        "<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');"
         "if(!f||!c||!('IntersectionObserver' in window))return;"
         "new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>\n"
         "<!-- /seo:floatcta -->\n"
@@ -653,7 +849,8 @@ def process_article(a: Article, arts: list[Article]) -> str:
     rel = related(a, arts)
     s = normalize_head(a, rel)
     head, body = s.split("</head>", 1)
-    for pat in (r"<!-- seo:meta -->.*?<!-- /seo:meta -->\n?", r"<!-- seo:points -->.*?<!-- /seo:points -->\n?", r"<!-- seo:related -->.*?<!-- /seo:related -->\n?", r"<!-- seo:floatcta -->.*?<!-- /seo:floatcta -->\n?"):
+    for pat in (r"<!-- seo:meta -->.*?<!-- /seo:meta -->\n?", r"<!-- seo:points -->.*?<!-- /seo:points -->\n?", r"<!-- seo:related -->.*?<!-- /seo:related -->\n?", r"<!-- seo:floatcta -->.*?<!-- /seo:floatcta -->\n?",
+                r"<!-- seo:midcta -->.*?<!-- /seo:midcta -->\n?", r"\n?<!-- seo:ctasub -->.*?<!-- /seo:ctasub -->"):
         body = re.sub(pat, "", body, flags=re.S)
     # メタ（h1 直後）
     body = re.sub(r"(</h1>)", r"\1\n" + meta_block(a).replace("\\", "\\\\"), body, count=1)
@@ -683,6 +880,10 @@ def process_article(a: Article, arts: list[Article]) -> str:
         elif '<article class="article-body">' in body:
             body = body.replace('<article class="article-body">', '<article class="article-body" role="main">', 1)
     body = link_toc(body)
+    # 導入サポートへの導線（料金表記の統一 → 末尾枠の2つ目のリンク → 中盤の案内枠）
+    body = normalize_cta_price(body)
+    body = add_cta_sub(body)
+    body = add_midcta(body, a)
     body = body.replace("</body>", float_cta_block(body) + "</body>", 1)
     # 画像
     body = swap_images(body, "../images/", first_eager=True)
@@ -906,6 +1107,7 @@ def main():
         out = process_article(a, arts)
         a.path.write_text(out, encoding="utf-8")
     counts = build_blog_index(arts, by_slug)
+    n_tools = build_support_toollist(arts)
     swap_top_images()
     n = build_sitemap(arts)
     build_feed(arts)
@@ -914,6 +1116,8 @@ def main():
     apply_theme()
     faq = sum(1 for a in arts if a.faq)
     print(f"articles: {len(arts)} / with FAQ schema: {faq} / sitemap urls: {n}")
+    mid = sum(1 for a in arts if "<!-- seo:midcta -->" in a.path.read_text(encoding="utf-8"))
+    print(f"support links: midcta {mid} / support page tools {n_tools}")
     print("categories:", {CAT_BY_SLUG[k][1]: v for k, v in counts.items()})
     long_titles = [(a.slug, disp_w(a.short)) for a in arts if disp_w(a.short) > MAX_W + 1]
     if long_titles:

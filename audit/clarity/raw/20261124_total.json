@@ -1,0 +1,285 @@
+[
+  {
+    "metricName": "DeadClickCount",
+    "information": [
+      {
+        "sessionsCount": 20,
+        "sessionsWithMetricPercentage": 15,
+        "sessionsWithoutMetricPercentage": 85,
+        "pagesViews": 3,
+        "subTotal": 19
+      }
+    ]
+  },
+  {
+    "metricName": "ExcessiveScroll",
+    "information": [
+      {
+        "sessionsCount": 20,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "RageClickCount",
+    "information": [
+      {
+        "sessionsCount": 20,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "QuickbackClick",
+    "information": [
+      {
+        "sessionsCount": 20,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ScriptErrorCount",
+    "information": [
+      {
+        "sessionsCount": 20,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ErrorClickCount",
+    "information": [
+      {
+        "sessionsCount": 20,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ScrollDepth",
+    "information": [
+      {
+        "averageScrollDepth": 45.26
+      }
+    ]
+  },
+  {
+    "metricName": "Traffic",
+    "information": [
+      {
+        "totalSessionCount": 20,
+        "totalBotSessionCount": 6,
+        "distinctUserCount": 19,
+        "pagesPerSessionPercentage": 1.15
+      }
+    ]
+  },
+  {
+    "metricName": "EngagementTime",
+    "information": [
+      {
+        "totalTime": 231,
+        "activeTime": 87
+      }
+    ]
+  },
+  {
+    "metricName": "Browser",
+    "information": [
+      {
+        "name": "MobileSafari",
+        "sessionsCount": 8
+      },
+      {
+        "name": "Chrome",
+        "sessionsCount": 8
+      },
+      {
+        "name": "ChromeMobile",
+        "sessionsCount": 4
+      }
+    ]
+  },
+  {
+    "metricName": "Device",
+    "information": [
+      {
+        "name": "Mobile",
+        "sessionsCount": 12
+      },
+      {
+        "name": "PC",
+        "sessionsCount": 8
+      }
+    ]
+  },
+  {
+    "metricName": "OS",
+    "information": [
+      {
+        "name": "IOS",
+        "sessionsCount": 10
+      },
+      {
+        "name": "Windows",
+        "sessionsCount": 5
+      },
+      {
+        "name": "MacOSX",
+        "sessionsCount": 3
+      },
+      {
+        "name": "Android",
+        "sessionsCount": 2
+      }
+    ]
+  },
+  {
+    "metricName": "Country",
+    "information": [
+      {
+        "name": "Japan",
+        "sessionsCount": 17
+      },
+      {
+        "name": "India",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Viet Nam",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Brazil",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "PageTitle",
+    "information": [
+      {
+        "name": "AI導入コンサルティング | Piste AI EVANGELISTS",
+        "sessionsCount": 5
+      },
+      {
+        "name": "Claude Code × サイボウズ Office連携で申請・掲示板を自動化",
+        "sessionsCount": 3
+      },
+      {
+        "name": "Claude Code × SmartHR連携で人事労務をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × 楽楽精算連携で経費精算をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × BASE連携でネットショップ運営をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × PayPay連携で売上集計・キャッシュレス対応をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × TikTok連携でショート動画の企画・台本・分析をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × YouTube連携で動画運用をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × Zoom連携でオンライン会議・録画・議事録をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × freee連携で経理業務をAI自動化",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "ReferrerUrl",
+    "information": [
+      {
+        "name": "www.google.com",
+        "sessionsCount": 9
+      },
+      {
+        "name": "search.yahoo.co.jp",
+        "sessionsCount": 4
+      },
+      {
+        "name": "www.bing.com",
+        "sessionsCount": 2
+      },
+      {
+        "name": "www.piste-ai.com",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "PopularPages",
+    "information": [
+      {
+        "url": "https://www.piste-ai.com/",
+        "visitsCount": 5
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-cybozu-office-integration",
+        "visitsCount": 3
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-rakuraku-seisan-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-smarthr-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-base-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-freee-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-hotpepper-beauty-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-paypay-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-tiktok-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-yayoi-integration",
+        "visitsCount": 1
+      }
+    ]
+  }
+]

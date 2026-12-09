@@ -1,0 +1,289 @@
+[
+  {
+    "metricName": "DeadClickCount",
+    "information": [
+      {
+        "sessionsCount": 30,
+        "sessionsWithMetricPercentage": 16.67,
+        "sessionsWithoutMetricPercentage": 83.33,
+        "pagesViews": 5,
+        "subTotal": 5
+      }
+    ]
+  },
+  {
+    "metricName": "ExcessiveScroll",
+    "information": [
+      {
+        "sessionsCount": 30,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "RageClickCount",
+    "information": [
+      {
+        "sessionsCount": 30,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "QuickbackClick",
+    "information": [
+      {
+        "sessionsCount": 30,
+        "sessionsWithMetricPercentage": 3.33,
+        "sessionsWithoutMetricPercentage": 96.67,
+        "pagesViews": 1,
+        "subTotal": 1
+      }
+    ]
+  },
+  {
+    "metricName": "ScriptErrorCount",
+    "information": [
+      {
+        "sessionsCount": 30,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ErrorClickCount",
+    "information": [
+      {
+        "sessionsCount": 30,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ScrollDepth",
+    "information": [
+      {
+        "averageScrollDepth": 55.97
+      }
+    ]
+  },
+  {
+    "metricName": "Traffic",
+    "information": [
+      {
+        "totalSessionCount": 30,
+        "totalBotSessionCount": 1,
+        "distinctUserCount": 28,
+        "pagesPerSessionPercentage": 1.2666666666666666
+      }
+    ]
+  },
+  {
+    "metricName": "EngagementTime",
+    "information": [
+      {
+        "totalTime": 196,
+        "activeTime": 76
+      }
+    ]
+  },
+  {
+    "metricName": "Browser",
+    "information": [
+      {
+        "name": "Chrome",
+        "sessionsCount": 14
+      },
+      {
+        "name": "Edge",
+        "sessionsCount": 9
+      },
+      {
+        "name": "ChromeMobile",
+        "sessionsCount": 5
+      },
+      {
+        "name": "MobileSafari",
+        "sessionsCount": 2
+      }
+    ]
+  },
+  {
+    "metricName": "Device",
+    "information": [
+      {
+        "name": "PC",
+        "sessionsCount": 23
+      },
+      {
+        "name": "Mobile",
+        "sessionsCount": 7
+      }
+    ]
+  },
+  {
+    "metricName": "OS",
+    "information": [
+      {
+        "name": "Windows",
+        "sessionsCount": 18
+      },
+      {
+        "name": "MacOSX",
+        "sessionsCount": 5
+      },
+      {
+        "name": "Android",
+        "sessionsCount": 4
+      },
+      {
+        "name": "IOS",
+        "sessionsCount": 3
+      }
+    ]
+  },
+  {
+    "metricName": "Country",
+    "information": [
+      {
+        "name": "Japan",
+        "sessionsCount": 25
+      },
+      {
+        "name": "France",
+        "sessionsCount": 3
+      },
+      {
+        "name": "Turkey",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Canada",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "PageTitle",
+    "information": [
+      {
+        "name": "Claude Code × ANDPAD連携で工事日報・写真整理を自動化",
+        "sessionsCount": 3
+      },
+      {
+        "name": "Claude Code × Google広告連携で広告運用・レポート作成をAI自動化",
+        "sessionsCount": 3
+      },
+      {
+        "name": "Claude Code × LINE WORKS連携で社内チャットを自動化",
+        "sessionsCount": 3
+      },
+      {
+        "name": "AI導入コンサルティング | Piste AI EVANGELISTS",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × DeepL連携で翻訳・多言語対応をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × Slack連携で社内コミュニケーションをAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × 弥生会計連携で記帳・仕訳・月次決算をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × 楽楽精算連携で経費精算をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × Amazonセラーセントラル連携で出品・注文をAI自動化",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × BASE連携でネットショップ運営をAI自動化",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "ReferrerUrl",
+    "information": [
+      {
+        "name": "www.google.com",
+        "sessionsCount": 16
+      },
+      {
+        "name": "www.bing.com",
+        "sessionsCount": 9
+      },
+      {
+        "name": "www.piste-ai.com",
+        "sessionsCount": 2
+      },
+      {
+        "name": "search.yahoo.co.jp",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "PopularPages",
+    "information": [
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-andpad-integration",
+        "visitsCount": 3
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-google-ads-integration",
+        "visitsCount": 3
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-lineworks-integration",
+        "visitsCount": 3
+      },
+      {
+        "url": "https://www.piste-ai.com/",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-deepl-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-rakuraku-seisan-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-slack-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-yayoi-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-amazon-seller-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-base-integration",
+        "visitsCount": 1
+      }
+    ]
+  }
+]

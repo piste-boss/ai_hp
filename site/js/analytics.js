@@ -21,11 +21,12 @@
   heatmap.async = true;
   heatmap.src = 'https://www.clarity.ms/tag/w54yutjekb';
   document.head.append(heatmap);
-  const allowed = new Set(['generate_lead', 'line_click', 'coconala_click', 'begin_checkout']);
+  const allowed = new Set(['generate_lead', 'line_click', 'coconala_click', 'begin_checkout', 'support_page_click']);
   window.pisteTrack = (name, parameters = {}) => {
     if (!allowed.has(name)) return;
     const safe = { page_location: cleanLocation };
     if (parameters.method === 'contact_form') safe.method = 'contact_form';
+    if (['mid', 'end'].includes(parameters.cta_position)) safe.cta_position = parameters.cta_position;
     window.gtag('event', name, safe);
     window.clarity('event', name);
   };
@@ -37,5 +38,8 @@
     if (['lin.ee', 'line.me'].includes(url.hostname)) window.pisteTrack('line_click');
     else if (url.hostname === 'coconala.com') window.pisteTrack('coconala_click');
     else if (url.hostname === 'buy.stripe.com') window.pisteTrack('begin_checkout');
+    // 記事の案内枠（data-cta="mid" / "end"）から導入サポートのページへ進んだクリック
+    else if (url.hostname === location.hostname && /^\/claude-code-support(\.html)?$/.test(url.pathname) && location.pathname !== url.pathname)
+      window.pisteTrack('support_page_click', { cta_position: anchor.getAttribute?.('data-cta') });
   });
 })();

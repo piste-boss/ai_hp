@@ -1,0 +1,277 @@
+[
+  {
+    "metricName": "DeadClickCount",
+    "information": [
+      {
+        "sessionsCount": 33,
+        "sessionsWithMetricPercentage": 18.18,
+        "sessionsWithoutMetricPercentage": 81.82,
+        "pagesViews": 6,
+        "subTotal": 14
+      }
+    ]
+  },
+  {
+    "metricName": "ExcessiveScroll",
+    "information": [
+      {
+        "sessionsCount": 33,
+        "sessionsWithMetricPercentage": 3.03,
+        "sessionsWithoutMetricPercentage": 96.97,
+        "pagesViews": 1,
+        "subTotal": 1
+      }
+    ]
+  },
+  {
+    "metricName": "RageClickCount",
+    "information": [
+      {
+        "sessionsCount": 33,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "QuickbackClick",
+    "information": [
+      {
+        "sessionsCount": 33,
+        "sessionsWithMetricPercentage": 6.06,
+        "sessionsWithoutMetricPercentage": 93.94,
+        "pagesViews": 2,
+        "subTotal": 3
+      }
+    ]
+  },
+  {
+    "metricName": "ScriptErrorCount",
+    "information": [
+      {
+        "sessionsCount": 33,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ErrorClickCount",
+    "information": [
+      {
+        "sessionsCount": 33,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ScrollDepth",
+    "information": [
+      {
+        "averageScrollDepth": 61.96
+      }
+    ]
+  },
+  {
+    "metricName": "Traffic",
+    "information": [
+      {
+        "totalSessionCount": 33,
+        "totalBotSessionCount": 3,
+        "distinctUserCount": 24,
+        "pagesPerSessionPercentage": 1.3333333333333333
+      }
+    ]
+  },
+  {
+    "metricName": "EngagementTime",
+    "information": [
+      {
+        "totalTime": 296,
+        "activeTime": 80
+      }
+    ]
+  },
+  {
+    "metricName": "Browser",
+    "information": [
+      {
+        "name": "Chrome",
+        "sessionsCount": 22
+      },
+      {
+        "name": "Edge",
+        "sessionsCount": 9
+      },
+      {
+        "name": "MobileSafari",
+        "sessionsCount": 2
+      }
+    ]
+  },
+  {
+    "metricName": "Device",
+    "information": [
+      {
+        "name": "PC",
+        "sessionsCount": 31
+      },
+      {
+        "name": "Mobile",
+        "sessionsCount": 2
+      }
+    ]
+  },
+  {
+    "metricName": "OS",
+    "information": [
+      {
+        "name": "Windows",
+        "sessionsCount": 23
+      },
+      {
+        "name": "MacOSX",
+        "sessionsCount": 8
+      },
+      {
+        "name": "IOS",
+        "sessionsCount": 2
+      }
+    ]
+  },
+  {
+    "metricName": "Country",
+    "information": [
+      {
+        "name": "Japan",
+        "sessionsCount": 30
+      },
+      {
+        "name": "Germany",
+        "sessionsCount": 3
+      }
+    ]
+  },
+  {
+    "metricName": "PageTitle",
+    "information": [
+      {
+        "name": "AI導入コンサルティング | Piste AI EVANGELISTS",
+        "sessionsCount": 5
+      },
+      {
+        "name": "Claude Code × 弥生会計連携で記帳・仕訳・月次決算をAI自動化",
+        "sessionsCount": 5
+      },
+      {
+        "name": "Claude Code × Googleフォーム連携でアンケート・問い合わせをAI自動化",
+        "sessionsCount": 3
+      },
+      {
+        "name": "Claude Code × X（旧Twitter）連携で投稿・返信・分析をAI自動化",
+        "sessionsCount": 3
+      },
+      {
+        "name": "Claude Code × LINE WORKS連携で社内チャットを自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × SmartHR連携で人事労務をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × board連携で見積書・請求書作成・入金管理をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Codeで作業が長引くと精度が落ちる原因とコンテキスト管理",
+        "sessionsCount": 2
+      },
+      {
+        "name": "AI研修プログラム（人材開発支援助成金 活用可能・全12コマ） | Piste AI EVANGELISTS",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Claude Code × BASE連携でネットショップ運営をAI自動化",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "ReferrerUrl",
+    "information": [
+      {
+        "name": "www.google.com",
+        "sessionsCount": 19
+      },
+      {
+        "name": "www.bing.com",
+        "sessionsCount": 8
+      },
+      {
+        "name": "notify.bluecoat.com",
+        "sessionsCount": 2
+      },
+      {
+        "name": "www.piste-ai.com",
+        "sessionsCount": 2
+      },
+      {
+        "name": "search.yahoo.co.jp",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "PopularPages",
+    "information": [
+      {
+        "url": "https://www.piste-ai.com/",
+        "visitsCount": 5
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-yayoi-integration",
+        "visitsCount": 5
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-googleform-integration",
+        "visitsCount": 3
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-x-twitter-integration",
+        "visitsCount": 3
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-board-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-context-management",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-lineworks-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-smarthr-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-base-integration",
+        "visitsCount": 1
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-brochure-catalog-records",
+        "visitsCount": 1
+      }
+    ]
+  }
+]

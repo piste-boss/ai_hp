@@ -1,0 +1,289 @@
+[
+  {
+    "metricName": "DeadClickCount",
+    "information": [
+      {
+        "sessionsCount": 34,
+        "sessionsWithMetricPercentage": 17.65,
+        "sessionsWithoutMetricPercentage": 82.35,
+        "pagesViews": 10,
+        "subTotal": 48
+      }
+    ]
+  },
+  {
+    "metricName": "ExcessiveScroll",
+    "information": [
+      {
+        "sessionsCount": 34,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "RageClickCount",
+    "information": [
+      {
+        "sessionsCount": 34,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "QuickbackClick",
+    "information": [
+      {
+        "sessionsCount": 34,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ScriptErrorCount",
+    "information": [
+      {
+        "sessionsCount": 34,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ErrorClickCount",
+    "information": [
+      {
+        "sessionsCount": 34,
+        "sessionsWithMetricPercentage": 0,
+        "sessionsWithoutMetricPercentage": 100,
+        "pagesViews": 0,
+        "subTotal": 0
+      }
+    ]
+  },
+  {
+    "metricName": "ScrollDepth",
+    "information": [
+      {
+        "averageScrollDepth": 51.67
+      }
+    ]
+  },
+  {
+    "metricName": "Traffic",
+    "information": [
+      {
+        "totalSessionCount": 34,
+        "totalBotSessionCount": 0,
+        "distinctUserCount": 30,
+        "pagesPerSessionPercentage": 1.588235294117647
+      }
+    ]
+  },
+  {
+    "metricName": "EngagementTime",
+    "information": [
+      {
+        "totalTime": 382,
+        "activeTime": 104
+      }
+    ]
+  },
+  {
+    "metricName": "Browser",
+    "information": [
+      {
+        "name": "Chrome",
+        "sessionsCount": 19
+      },
+      {
+        "name": "Edge",
+        "sessionsCount": 9
+      },
+      {
+        "name": "MobileSafari",
+        "sessionsCount": 4
+      },
+      {
+        "name": "ChromeMobile",
+        "sessionsCount": 1
+      },
+      {
+        "name": "Firefox",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "Device",
+    "information": [
+      {
+        "name": "PC",
+        "sessionsCount": 29
+      },
+      {
+        "name": "Mobile",
+        "sessionsCount": 5
+      }
+    ]
+  },
+  {
+    "metricName": "OS",
+    "information": [
+      {
+        "name": "Windows",
+        "sessionsCount": 21
+      },
+      {
+        "name": "MacOSX",
+        "sessionsCount": 8
+      },
+      {
+        "name": "IOS",
+        "sessionsCount": 4
+      },
+      {
+        "name": "Android",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "Country",
+    "information": [
+      {
+        "name": "Japan",
+        "sessionsCount": 30
+      },
+      {
+        "name": "India",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Argentina",
+        "sessionsCount": 1
+      },
+      {
+        "name": "United States",
+        "sessionsCount": 1
+      }
+    ]
+  },
+  {
+    "metricName": "PageTitle",
+    "information": [
+      {
+        "name": "AI導入コンサルティング | Piste AI EVANGELISTS",
+        "sessionsCount": 8
+      },
+      {
+        "name": "Claude Code × ジョブカン連携で勤怠管理・シフトをAI自動化",
+        "sessionsCount": 6
+      },
+      {
+        "name": "Claude Code × Miro連携でブレスト・業務図解をAI自動化",
+        "sessionsCount": 3
+      },
+      {
+        "name": "Claude Code × ANDPAD連携で工事日報・写真整理を自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × Instagram連携で投稿・コメント・分析をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × LINE WORKS連携で社内チャットを自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × Microsoft 365連携でExcel・Word・PowerPointをAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "Claude Code × 弥生会計連携で記帳・仕訳・月次決算をAI自動化",
+        "sessionsCount": 2
+      },
+      {
+        "name": "代表プロフィール・会社概要 石川 卓 | Piste AI EVANGELISTS",
+        "sessionsCount": 2
+      },
+      {
+        "name": "特定商取引法に基づく表記 | Piste AI EVANGELISTS",
+        "sessionsCount": 2
+      }
+    ]
+  },
+  {
+    "metricName": "ReferrerUrl",
+    "information": [
+      {
+        "name": "www.google.com",
+        "sessionsCount": 19
+      },
+      {
+        "name": "www.bing.com",
+        "sessionsCount": 7
+      },
+      {
+        "name": "www.piste-ai.com",
+        "sessionsCount": 4
+      }
+    ]
+  },
+  {
+    "metricName": "PopularPages",
+    "information": [
+      {
+        "url": "https://www.piste-ai.com/",
+        "visitsCount": 8
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-jobcan-integration",
+        "visitsCount": 6
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-miro-integration",
+        "visitsCount": 3
+      },
+      {
+        "url": "https://www.piste-ai.com/about",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-andpad-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-instagram-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-lineworks-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-microsoft365-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/blog/claude-code-yayoi-integration",
+        "visitsCount": 2
+      },
+      {
+        "url": "https://www.piste-ai.com/tokushoho",
+        "visitsCount": 2
+      }
+    ]
+  }
+]

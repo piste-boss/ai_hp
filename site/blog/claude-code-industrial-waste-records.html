@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで産業廃棄物の処理委託の記録を整える｜中小企業向け</title>
+<meta name="description" content="産業廃棄物の処理委託で、管理票（マニフェスト）の写しが戻ったか、業者の許可や契約の期限は大丈夫かを、Claude Codeで引き渡しごとの一覧に整える手順を中小企業向けに解説します。">
+<meta name="keywords" content="Claude Code,産業廃棄物,マニフェスト,管理票,処理委託,中小企業,業務効率化">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-industrial-waste-records.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで産業廃棄物の処理委託の記録を整える｜中小企業向け">
+  <meta property="og:description" content="産業廃棄物の処理委託で、管理票（マニフェスト）の写しが戻ったか、業者の許可や契約の期限は大丈夫かを、Claude Codeで引き渡しごとの一覧に整える手順を中小企業向けに解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-industrial-waste-records.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-industrial-waste-records-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-11-03T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="業務記録・現場改善">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで産業廃棄物の処理委託の記録を整える｜中小企業向け">
+  <meta name="twitter:description" content="産業廃棄物の処理委託で、管理票（マニフェスト）の写しが戻ったか、業者の許可や契約の期限は大丈夫かを、Claude Codeで引き渡しごとの一覧に整える手順を中小企業向けに解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-industrial-waste-records-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-industrial-waste-records.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-industrial-waste-records.html"},"url":"https://www.piste-ai.com/blog/claude-code-industrial-waste-records.html","headline":"Claude Codeで産業廃棄物の処理委託の記録を整える！中小企業のための出した日と量と管理票の戻りの一覧づくりと処理の終わりを確かめられた分・確かめられていない分を分ける判断材料整理ガイド","alternativeHeadline":"Claude Codeで産業廃棄物の処理委託の記録を整える｜中小企業向け","description":"産業廃棄物の処理委託で、管理票（マニフェスト）の写しが戻ったか、業者の許可や契約の期限は大丈夫かを、Claude Codeで引き渡しごとの一覧に整える手順を中小企業向けに解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-industrial-waste-records-og.jpg","width":1200,"height":800},"datePublished":"2026-11-03T09:00:00+09:00","dateModified":"2026-11-03T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","産業廃棄物","マニフェスト","管理票","処理委託","中小企業","業務効率化"],"wordCount":8167,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで産業廃棄物の処理委託の記録を整える｜中小企業向け","item":"https://www.piste-ai.com/blog/claude-code-industrial-waste-records.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-industrial-waste-records.html#faq","mainEntity":[{"@type":"Question","name":"届け出が要るかどうかの判断を、Claude Code にさせてよいですか","acceptedAnswer":{"@type":"Answer","text":"交付した日から今日までの日数を数えて、戻っていない写しを並べることはできますが、届け出が要るかどうかは決めさせません。期限の数え方や届け出の方法は、廃棄物の種類や自治体によって違うことがあります。この記事の手順で一覧をつくり、交付した日と戻った日を根拠つきで並べ、人が自治体の決まりを確かめて一件ずつ判断するのが、いちばん確かです。"}},{"@type":"Question","name":"管理票の写真を、Claude Code に渡してよいですか","acceptedAnswer":{"@type":"Answer","text":"交付した日と番号と種類と量を一覧に写すためなら、使って構いません。管理票には、会社の名前や所在地、担当者の氏名、業者の情報が書かれています。一覧に必要な部分だけを写し、担当者の氏名などは必要に応じて隠してから渡します。会社としてどこまで渡すかを、渡す前に決めておきます。"}},{"@type":"Question","name":"電子の管理票を使っていれば、この一覧は要りませんか","acceptedAnswer":{"@type":"Answer","text":"電子の管理票を使っていると、写しの戻りは画面で確かめられます。けれども、画面に残るのは管理票の動きだけで、業者の請求書の量や、契約書と許可証の期限、現場の搬出の記録は残りません。画面の一覧を材料の一つとして渡し、請求書と契約の情報を同じ行に並べることに意味があります。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"ここ一年に交付した管理票が五十枚ほどで、控えと写しと請求書の写真がそろっていれば、一覧の下書きまでは一時間半ほどが目安です。社長や現場の責任者と一緒に印のついた行を確かめる時間は、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、新しく交付した分の追加と月に一度の抜き出しだけで済みます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" loading="eager" fetchpriority="high" width="240" height="240"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで産業廃棄物の処理委託の記録を整える！中小企業のための出した日と量と管理票の戻りの一覧づくりと処理の終わりを確かめられた分・確かめられていない分を分ける判断材料整理ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-operations.html">業務記録・現場改善</a></nav>
+<p class="seo-postmeta"><time datetime="2026-11-03">公開日：2026年11月3日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-industrial-waste-records.webp" alt="Claude Codeで産業廃棄物の処理委託の記録を整える！中小企業のための出した日と量と管理票の戻りの一覧づくりと処理の終わりを確かめられた分・確かめられていない分を分ける判断材料整理ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>産業廃棄物の処理を業者に頼んでいるが、管理票（マニフェスト）の写しが戻ったかどうか、業者の許可や委託契約の期限が切れていないかを、控えの引き出しや契約書の綴りを探さないと答えられず困ったことがある中小企業の経営者・総務や現場の担当</li><li><strong>できるようになること：</strong>委託契約書・許可証の写し・管理票の控えと戻ってきた写し・業者の請求書に散らばった記録を引き渡しごとの一覧にそろえ、交付した日からの日数・戻った写し・量の食い違い・業者の許可と契約の期限を並べて、処理の終わりを確かめられた分と確かめられていない分を分ける判断材料を定期的に確かめられる状態にする</li><li><strong>必要なもの：</strong>Claude Code と、ここ一年分の管理票の控えと戻ってきた写し（電子の管理票を使っている場合はその画面の一覧）、運搬と処分の業者との委託契約書と許可証の写し、業者からの請求書（会社名や担当者名など個人の情報は隠して撮った写真）</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年11月3日 ・ 読了目安 約9分</strong></p>
+<p>「先月工場から出した廃油の管理票の写しが、処理の業者から戻ってきたのか誰も分からない」「委託契約書の束はあるが、運搬を頼んでいる業者の許可がいつまで有効なのか確かめた人がいない」「年に一度の報告の時期になって、去年一年に何枚の管理票を出したのかを数え直している」。中小企業では、産業廃棄物の処理を頼んだ記録が、業者と交わした委託契約書の綴り、許可証の写し、引き渡しのときに書く管理票（マニフェスト）の控え、戻ってきた写しを入れた封筒、業者からの請求書、現場の担当者の記憶に分かれて残ります。いつ、何を、どれだけ、どの業者に渡し、処理が終わったと確かめられたのかを一行に並べた一覧は、ほとんどの会社にありません。</p>
+<p>その結果、何が起きるか。戻ってくるはずの写しが戻っていないことに、期限を過ぎてから気づく。運搬の業者の許可が切れていたのに、そのまま半年頼み続けていた。請求書の量と管理票に書いた量が合わないのに、誰も突き合わせていない。年に一度の報告のたびに、担当者が丸二日かけて控えを数え直す。<strong>産業廃棄物の記録の本当の問題は、担当者の不注意ではなく、渡した事実と処理が終わった事実と業者の資格が別々の紙に残り、処理の終わりを確かめられた分と、確かめられていない分を分けられないことです</strong>。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、委託契約書、許可証の写し、管理票の控えと戻ってきた写し、請求書に散らばった産業廃棄物の記録を、引き渡しごとの一覧にそろえ、処理の終わりを確かめられた分と、確かめられていない分を見分ける材料を整えるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>どの業者に頼むか、戻らない写しにどう対応し役所へどう届けるか、出したものがどの種類の廃棄物に当たるかは、法律と自治体の決まりに沿って人が決め、迷うときは自治体の窓口や専門家に確かめる</strong>ということです。この記事で扱うのは、その手前の「会社は今、いつ何をどれだけ誰に渡し、処理が終わったと確かめられたのか」を並べる作業までです。</p>
+<p>なお、売れ残りや傷んだ商品を捨てた記録は、以前の記事「廃棄・ロスの記録」で扱いました。書類をいつまで残しいつ捨てるかは「書類の保存期限と廃棄の記録」で、会社が受けている許可の期限は「会社の許認可と届出の記録」で、外部の協力会社に頼んだ仕事の記録は「外注先・協力会社の依頼記録」で扱いました。今回は、<strong>それらの間にある、事業で出た産業廃棄物を処理の業者に渡し、処理が終わるまでを確かめる記録</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">産業廃棄物の記録が「見えない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">頼み方3原則</a></li><li><a href="#s5">つまずきやすい5つの型</a></li><li><a href="#s6">業種別の効きどころ</a></li><li><a href="#s7">よくあるご質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">産業廃棄物の記録が「見えない」3つの理由</h2>
+<h3>1. 渡した事実と、処理が終わった事実が、別々の紙に残る</h3>
+<p>産業廃棄物を業者に渡すとき、会社は管理票を書いて渡し、控えを手元に残します。処理が進むと、運搬が終わった写し、処分が終わった写し、最後の処分が終わった写しが、時期をずらして業者から戻ってきます。控えは現場の引き出しに、戻ってきた写しは総務の封筒にと、別々の場所に入ることがよくあります。一枚の控えに対して、どの写しが戻り、どの写しがまだ戻っていないのかを並べて見る場は、どこにもありません。</p>
+<h3>2. 写しが戻る期限があるのに、誰も日付を数えていない</h3>
+<p>管理票の写しには、戻ってくるまでの期限が法律で決められています。一般には、運搬と処分が終わった写しは交付の日から九十日以内、最後の処分が終わった写しは百八十日以内が目安とされ、扱いに特に注意が要る廃棄物では期限がもっと短くなります。期限を過ぎても戻らないときは、出した会社が処理の状況を確かめ、決められた期間のうちに役所へ届け出る必要があります。ところが、交付した日から数えて今日が何日目かを数えている会社はまれで、戻っていない写しは、誰かが気づくまで静かに積み残されます。</p>
+<h3>3. 業者の許可と契約の期限が、契約書の束に埋もれている</h3>
+<p>処理を頼む業者は、運搬と処分のそれぞれについて許可を持っている必要があり、許可には有効期限があります。頼む会社は、運搬と処分の業者と、それぞれ書面で委託契約を交わし、許可証の写しを添えて残すことが求められています。けれども、契約書は一度交わすと綴りにしまわれ、許可が更新されたか、取り扱える廃棄物の種類が今も合っているかを、誰も読み返しません。業者の許可が切れたまま頼み続けると、出した会社の側も責任を問われるおそれがあります。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-industrial-waste-records-01.webp" alt="機械に任せる範囲と、人が決める範囲" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>記録の収集</td><td>人</td><td>委託契約書、許可証の写し、管理票の控え、戻ってきた写し、業者からの請求書、電子の管理票を使っている場合はその画面の一覧を一つの場所に集める</td></tr><tr><td>引き渡しごとのまとめ直し</td><td>機械</td><td>ばらばらの記録を、交付した日・管理票の番号・廃棄物の種類・量・出した場所・運搬の業者・処分の業者・戻った写しとその日付・根拠の一覧にそろえる</td></tr><tr><td>戻りの日数の数え上げ</td><td>機械</td><td>交付した日から今日までの日数を数え、写しごとに戻った日と並べ、戻っていない行に印をつける</td></tr><tr><td>量の突き合わせ</td><td>機械</td><td>管理票に書いた量と、業者の請求書の量を並べ、合わない行に印をつける</td></tr><tr><td>業者の許可と契約の期限の抜き出し</td><td>機械</td><td>契約書と許可証の写しから、有効期限と取り扱える種類を一覧に写し、期限の近い業者、頼んでいる種類が許可の範囲に見当たらない業者に印をつける</td></tr><tr><td>戻らない写しへの対応</td><td>人</td><td>業者に処理の状況を確かめ、必要な届け出をするかどうかを、自治体の決まりに沿って決める</td></tr><tr><td>業者と種類の判断</td><td>人</td><td>どの業者に頼み続けるか、出したものがどの種類の廃棄物に当たるかを、自治体の窓口や専門家に確かめて決める</td></tr></tbody></table>
+<p>機械に任せるのは、集めた記録を引き渡しごとに並べ直し、戻りの日数を数え、量と業者の期限を突き合わせて印をつけるところまでです。戻らない写しにどう対応するか、どの業者に頼むか、どの種類に当たるかは、法律と自治体の決まりに沿って人が決めます。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-industrial-waste-records-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<h3>ステップ1：産業廃棄物の記録が残っている場所を全部洗い出す</h3>
+<p>まず、記録のありかを書き出します。委託契約書の綴り、許可証の写し、管理票の控えを入れている引き出し、戻ってきた写しを入れている封筒、業者からの請求書、現場の担当者が付けている搬出の記録、電子の管理票を使っている場合はその画面の一覧です。紙の記録は、交付した日と番号と種類と量が分かる部分を写真に撮ります。この段階では、そろっていなくてよいので、集めることだけに集中します。範囲は、ここ一年に交付した管理票と、今有効な契約書の全部から始めます。</p>
+<h3>ステップ2：引き渡しごとにまとめ、種類と根拠をつける</h3>
+<p>集めた写真と記録を Claude Code に渡し、引き渡しごとの一覧にまとめてもらいます。項目は、交付した日、管理票の番号、廃棄物の種類、量、出した場所、運搬の業者、処分の業者、運搬が終わった写しの日付、処分が終わった写しの日付、最後の処分が終わった写しの日付、根拠の十一から始めます。あわせて、一行ごとに次の四つの種類をつけます。</p>
+<ul>
+<li>戻るべき写しが全部戻っている</li>
+<li>一部の写しが戻っていて、残りはまだ期限の内にある</li>
+<li>期限を過ぎても戻っていない写しがある</li>
+<li>控えが見当たらない、または交付した日が読み取れない</li>
+</ul>
+<p>一行ごとに、どの控え、どの写し、どの請求書から書いたのかを添えてもらいます。日付が読み取れない控えは、推測で埋めずに「交付日の記録なし」と印をつけます。</p>
+<h3>ステップ3：業者の向きと、日数の向きで並べる</h3>
+<p>同じ一覧を、二つの向きで並べ直します。一つは業者の向きです。運搬の業者と処分の業者ごとにまとめると、写しの戻りがいつも遅い業者や、請求書の量と管理票の量がたびたび合わない業者が、一目で見えてきます。契約書と許可証の写しから写した有効期限と取り扱える種類も、同じ業者の行に並べます。もう一つは日数の向きです。交付した日の古い順に、戻っていない写しのある行を並べると、期限の近い行と、すでに過ぎた行が上に集まります。</p>
+<h3>ステップ4：社長と一緒に確かめ、四つの表に分ける</h3>
+<p>一覧を印刷して、社長と現場の責任者と総務の担当者と一緒に、一行ずつ確かめます。そのうえで、次の四つの表に分けます。</p>
+<ul>
+<li>処理の終わりを確かめられた表（戻るべき写しが全部戻り、量も請求書と合っている）</li>
+<li>戻りを待つ表（期限の内にあり、まだ戻っていない写しがある）</li>
+<li>期限を過ぎて確かめる表（期限を過ぎても戻っていない写しがある、控えが見当たらない）</li>
+<li>業者を確かめる表（許可や契約の期限が近い、頼んでいる種類が許可の範囲に見当たらない、量がたびたび合わない）</li>
+</ul>
+<p>この四つの表が、処理の終わりを確かめられた分と、確かめられていない分を分ける材料になります。三つ目の表は、業者に処理の状況を確かめ、届け出が要るかどうかを自治体の決まりに沿って判断する行であり、先送りにしないことが何より大切です。四つ目の表は、契約の更新や業者の見直しを考える入口です。</p>
+<h3>ステップ5：決まりを三つつくり、月に一度確かめる</h3>
+<p>最後に、決まりを三つだけ決めます。</p>
+<ul>
+<li>管理票を交付した人は、その日のうちに一覧に一行書き、控えの写真を添える</li>
+<li>写しが戻ってきたら、受け取った人が同じ行に戻った日を書き込み、写しの写真を添える</li>
+<li>月に一度、戻りを待つ表と期限を過ぎて確かめる表と業者の期限を抜き出し、社長に見せる場を設ける</li>
+</ul>
+<p>一覧を直してよい人を一人か二人に決めておくと、書き違いが減ります。年に一度の報告の時期には、この一覧から一年分の交付の数と量をそのまま数えられるようになります。</p>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">産業廃棄物の処理委託の記録の整理を、Claude Code で始めるなら</p><p>最初につまずきやすいインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">頼み方3原則</h2>
+<h3>原則1：一覧に入れる項目と、種類の分け方を、こちらから指定する</h3>
+<p>「管理票をまとめて」とだけ頼むと、項目も粒も毎回変わります。交付した日、管理票の番号、廃棄物の種類、量、出した場所、運搬の業者、処分の業者、三種類の写しの戻った日、根拠と、欄をこちらから決めて渡します。四つの種類の分け方も決めて渡します。分け方が混ざった一覧は、期限を過ぎた行を数えられません。</p>
+<h3>原則2：「対応が要るか」「どの種類か」を機械に決めさせず、日付と記載だけを並べさせる</h3>
+<p>機械は、交付した日から今日までの日数を数えることはできますが、その写しについて役所へ届け出が要るか、出したものがどの種類の廃棄物に当たるかは、決められません。期限の数え方や届け出の方法は、廃棄物の種類や自治体によって違うことがあります。一覧に書くのは、交付した日と戻った日と、控えや契約書に書かれた種類だけにします。判断は必ず人が、自治体の決まりを確かめたうえで行います。機械に「届け出が必要」「この種類で問題なし」と書かせると、その言葉が一人歩きします。</p>
+<h3>原則3：管理票の量を、業者の請求書の量と突き合わせる</h3>
+<p>管理票には、渡した量が書かれています。業者の請求書にも、引き取った量や処分した量が書かれています。二つを並べて、合わない行に印をつけてもらいます。量が合わない理由は、単位の書き違いのこともあれば、別の現場の分が混ざっていることもあります。合わない理由を書き込む欄を一つ設けておくと、次の引き渡しで同じずれが起きにくくなります。</p>
+<h2 id="s5">つまずきやすい5つの型</h2>
+<h3>型1：戻ってきた写しだけを並べる</h3>
+<p>戻ってきた写しは手元にあるので、それだけを並べたくなります。けれども、本当に知りたいのは、戻っていない写しです。必ず交付した控えから出発し、控え一枚ごとに、どの写しが戻ったかを並べます。戻った写しだけの一覧では、戻っていないものが一行も現れません。</p>
+<h3>型2：期限を一律の日数で埋める</h3>
+<p>よく聞く「九十日」で全部の行の期限を埋めると、扱いに特に注意が要る廃棄物や、最後の処分の写しのように期限が違うものを読み違えます。廃棄物の種類と写しの種類ごとに期限を分け、分からない行は「期限の確認なし」のまま残して、自治体の窓口や専門家に確かめて埋めます。一律に埋めた一行は、空欄より危険です。</p>
+<h3>型3：契約書と許可証の写しを、一度確かめて終わりにする</h3>
+<p>契約書と許可証の写しは、交わした日に一度だけ見て、あとは綴りにしまわれがちです。けれども、業者の許可は更新され、取り扱える種類が変わることもあります。業者の行に有効期限を写しておき、期限の近い業者には、更新された許可証の写しをもらうことを決まりにします。</p>
+<h3>型4：現場の搬出の記録と、管理票を別々に扱う</h3>
+<p>現場では、いつ何をトラックに積んだかを独自に記録していることがあります。この記録と管理票を突き合わせないと、管理票を書かずに出してしまった引き渡しに気づけません。現場の搬出の記録も一覧の材料に入れ、管理票の番号がない搬出の行に印をつけてもらいます。</p>
+<h3>型5：一覧をつくって、交付した日と戻った日に書く決まりをつくらない</h3>
+<p>産業廃棄物の記録が見えなくなる原因は、交付した日に一行書かれず、写しが戻った日に書き足されないことです。交付した日に一行書く、戻った日に書き足す、月に一度抜き出す。この三つのうち一つからでも始めないと、また同じ一覧をつくり直すことになります。</p>
+<h2 id="s6">業種別の効きどころ</h2>
+<table><thead><tr><th>業種</th><th>効きどころ</th></tr></thead><tbody><tr><td>建設業・工務店</td><td>現場ごとに廃材を出し、元請と下請のどちらが出した会社に当たるかで記録が混ざりやすい。現場の名前を欄に残し、現場ごとの交付と戻りを一覧で見えるようにする</td></tr><tr><td>製造業・加工業</td><td>廃油や廃酸、金属くずを定期的に出し、交付の数が多い。日数の向きの表で、戻りを待つ行を月に一度まとめて確かめる</td></tr><tr><td>飲食業・食品加工業</td><td>廃食用油や動植物性の残さを出す。業者の向きの表で、許可の範囲に頼んでいる種類が入っているかを契約の更新の前に確かめる</td></tr><tr><td>自動車整備業・運送業</td><td>廃タイヤや廃バッテリー、廃油を出す。量の突き合わせで、請求書と管理票の単位のずれを早めに見つける</td></tr><tr><td>医療・介護</td><td>扱いに特に注意が要る廃棄物を出し、写しの戻りの期限が短い。期限を種類ごとに分けて欄に残し、戻りを待つ表を週に一度確かめる</td></tr><tr><td>小売業・卸売業</td><td>店舗の改装や什器の入れ替えで、年に数回だけまとめて出す。回数が少ないぶん担当者の記憶に頼りがちなので、交付した日に一行書く決まりを先に決める</td></tr></tbody></table>
+<h2 id="s7">よくあるご質問</h2>
+<h3>届け出が要るかどうかの判断を、Claude Code にさせてよいですか</h3>
+<p>交付した日から今日までの日数を数えて、戻っていない写しを並べることはできますが、届け出が要るかどうかは決めさせません。期限の数え方や届け出の方法は、廃棄物の種類や自治体によって違うことがあります。この記事の手順で一覧をつくり、交付した日と戻った日を根拠つきで並べ、人が自治体の決まりを確かめて一件ずつ判断するのが、いちばん確かです。</p>
+<h3>管理票の写真を、Claude Code に渡してよいですか</h3>
+<p>交付した日と番号と種類と量を一覧に写すためなら、使って構いません。管理票には、会社の名前や所在地、担当者の氏名、業者の情報が書かれています。一覧に必要な部分だけを写し、担当者の氏名などは必要に応じて隠してから渡します。会社としてどこまで渡すかを、渡す前に決めておきます。</p>
+<h3>電子の管理票を使っていれば、この一覧は要りませんか</h3>
+<p>電子の管理票を使っていると、写しの戻りは画面で確かめられます。けれども、画面に残るのは管理票の動きだけで、業者の請求書の量や、契約書と許可証の期限、現場の搬出の記録は残りません。画面の一覧を材料の一つとして渡し、請求書と契約の情報を同じ行に並べることに意味があります。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>ここ一年に交付した管理票が五十枚ほどで、控えと写しと請求書の写真がそろっていれば、一覧の下書きまでは一時間半ほどが目安です。社長や現場の責任者と一緒に印のついた行を確かめる時間は、別に見ておきます。次からは、一覧と頼み方の言葉を使い回せるので、新しく交付した分の追加と月に一度の抜き出しだけで済みます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>産業廃棄物の記録が見えないのは、渡した事実と処理が終わった事実が別々の紙に残り、写しが戻る期限があるのに誰も日付を数えず、業者の許可と契約の期限が契約書の束に埋もれているという構造の問題</li>
+<li>戻らない写しへの対応、業者の選び方、廃棄物の種類の判断は、法律と自治体の決まりに沿って人が決めること。集めて、引き渡しごとにそろえて、戻りの日数を数え、量と業者の期限を突き合わせて印をつけるのは機械の仕事</li>
+<li>実務は、記録のありかの洗い出し、引き渡しごとのまとめ直しと種類と根拠づけ、業者の向きと日数の向きで並べる、社長と確かめて四つの表に分ける、決まりを三つつくって月に一度確かめる、の五つ</li>
+<li>一覧に入れる項目と種類の分け方をこちらから指定し、対応が要るかやどの種類かを機械に決めさせず日付と記載だけを並べさせ、管理票の量を業者の請求書の量と突き合わせる</li>
+<li>戻った写しだけを並べない。期限を一律の日数で埋めない。契約書と許可証の写しを一度で終わりにしない。現場の搬出の記録と管理票を別々に扱わない。交付した日と戻った日に書く決まりから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-equipment-inspection-records.html"><img src="../images/blog-claude-code-equipment-inspection-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで設備・備品の点検記録を整える</span></a><a class="seo-related-card" href="claude-code-bcp-emergency-preparedness.html"><img src="../images/blog-claude-code-bcp-emergency-preparedness-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude CodeでBCP（事業継続計画）の下地をつくる</span></a><a class="seo-related-card" href="claude-code-spec-change-log.html"><img src="../images/blog-claude-code-spec-change-log-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで仕様変更の記録を残す</span></a></div>
+<p class="seo-related-more"><a href="category-operations.html">「業務記録・現場改善」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の産業廃棄物の記録を、この記事の手順で一覧にしてみたい」「管理票や契約書を、どこまで読み取らせてよいか分からない」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の引き渡しごとの一覧づくりまでを一緒に進めます</li>
+<li>対応が要るかを決めさせず、交付した日と戻った日だけを根拠つきで並べさせるための頼み方の言葉を、その場で整理します</li>
+<li>交付した日に一行書き、戻った日に書き足し、月に一度戻りを待つ行を抜き出す運用を回すための、簡単な形をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+<p>これまで多くの中小企業や一人社長の方の業務自動化をお手伝いしてきた経験をもとに、産業廃棄物の記録に限らず、日々の事務の中で「並べていないから見えない」「見えないから決められない」仕事を減らすお手伝いをしています。</p>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>
