@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Fri, 11 Dec 2026 09:10:14 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 12 Dec 2026 07:28:48 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで取引先の年末年始の休みと最終の受付日の記録を整える！中小企業のための取引先ごとの休みの期間と最後に頼める日と年明けの初日の一覧づくりと間に合う注文・間に合わない注文を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-supplier-year-end-holiday-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-supplier-year-end-holiday-records.html</guid>
+    <pubDate>Sat, 12 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>取引先の年末年始の休みの知らせが、ファクスやメールの添付、お知らせのページ、電話の覚え書きに分かれている中小企業向けに、Claude Codeで取引先ごとの休みの期間と最後に頼める日と年明けの初日の一覧をそろえ、間に合う注文と間に合わない注文を見分ける手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-supplier-year-end-holiday-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで店の年末に配るカレンダーと粗品の記録を整える！中小企業のための品ごとの作った数と配った先と残った数の一覧づくりと足りた品・余った品を分ける判断材料整理ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-year-end-calendar-gift-records.html</link>
@@ -267,15 +276,6 @@
     <category>業務記録・現場改善</category>
     <description>臨時休業と営業時間の変更の記録を、Claude Codeで変更ごとの一覧に整える手順を解説。期間・理由・知らせた先・戻した日をそろえ、戻し終えた変更と直し残しのある変更を分ける判断材料を中小企業向けに整理します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-temporary-closure-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeでお客様の忘れ物と落とし物の記録を整える！中小企業のための品物ごとの見つけた日と場所と保管先の一覧づくりと返せる忘れ物・扱いを決める忘れ物を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-lost-property-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-lost-property-records.html</guid>
-    <pubDate>Thu, 12 Nov 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeでお客様の忘れ物と落とし物の記録を整える手順を中小企業向けに解説。付せん・日報・箱に貼った紙・受け渡しの控えを品物ごとの一覧にそろえ、すぐ返せる忘れ物と扱いを決める忘れ物を見分ける材料を整えます。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-lost-property-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
