@@ -9,7 +9,7 @@
 - [AI研修プログラム](https://www.piste-ai.com/training.html): 従業員向け Claude Code 実践研修（全12コマ）。厚生労働省「人材開発支援助成金」の対象
 - [愛知県・西三河の中小企業向けAI導入支援](https://www.piste-ai.com/aichi.html): 地域の事業者向けの案内
 - [代表プロフィール](https://www.piste-ai.com/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））
-- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。246記事
+- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。248記事
 - [RSS](https://www.piste-ai.com/feed.xml) / [サイトマップ](https://www.piste-ai.com/sitemap.xml)
 
 ## 料金（税込）
@@ -210,6 +210,8 @@ CLAUDE.md・権限・スキル・サブエージェントなど、Claude Code �
 
 ヒヤリハット・不良品・点検・納期・外注先・仕様変更など、現場の記録を一覧にして改善につなげる方法。一覧: https://www.piste-ai.com/blog/category-operations.html
 
+- [Claude Codeで店の年末に配るカレンダーと粗品の記録を整える！中小企業のための品ごとの作った数と配った先と残った数の一覧づくりと足りた品・余った品を分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-year-end-calendar-gift-records.html) (2026-12-11): 年末に配るカレンダーや粗品の記録が、注文の控えや納品の紙、配った人の覚え書きに分かれている中小企業向けに、Claude Codeで品ごとの作った数と配った先と残った数の一覧をそろえ、足りた品と余った品を見分ける手順を解説します。
+- [Claude Codeで店の初売りの福袋の記録を整える！中小企業のための袋ごとの中身と値段と作った数と売れた数の一覧づくりと売り切れた袋・売れ残った袋を分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-lucky-bag-records.html) (2026-12-10): 初売りの福袋の記録が、作った人の覚え書きや仕入れの伝票、レジの売上の控えに分かれている中小企業向けに、Claude Codeで袋ごとの中身と値段と作った数と売れた数の一覧をそろえ、売り切れた袋と売れ残った袋を見分ける手順を解説します。
 - [Claude Codeで店の忘年会と新年会の団体予約の記録を整える！中小企業のための予約ごとの受けた日と人数とコースと前日の確かめの一覧づくりと当日どおりに済んだ予約・人数の変わった予約を分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-year-end-party-booking-records.html) (2026-12-09): 忘年会と新年会の団体予約の記録が、予約台帳や受けた人の手帳、予約サイトの控えに分かれている中小企業向けに、Claude Codeで予約ごとの受けた日と人数とコースと前日の確かめの一覧をそろえ、人数の変わった予約を見分ける手順を解説します。
 - [Claude Codeで店の正月飾りの出し入れの記録を整える！中小企業のための飾りごとの出した日と片づけた日としまった場所の一覧づくりと来年も使える飾り・買い替える飾りを分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-new-year-decoration-records.html) (2026-12-08): 店の正月飾りの出し入れの記録が、去年飾った人の記憶や買ったときのレシート、箱の走り書きに分かれている中小企業向けに、Claude Codeで飾りごとの出した日と片づけた日としまった場所の一覧をそろえ、来年も使える飾りを見分ける手順を解説します。
 - [Claude Codeで店先の雪かきと凍結の手当ての記録を整える！中小企業のための日ごとの積もった量と雪かきした時刻と融雪剤をまいた場所の一覧づくりと手当ての済んだ場所・凍りやすい場所を分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-snow-removal-icing-records.html) (2026-12-07): 店先の雪かきと凍結の手当ての記録が、やった人の記憶や融雪剤のレシート、申し送りの紙に分かれている中小企業向けに、Claude Codeで場所ごとの雪かきした時刻と融雪剤をまいた場所の一覧をそろえ、凍りやすい場所を見分ける手順を解説します。

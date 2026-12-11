@@ -6,7 +6,25 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Wed, 09 Dec 2026 07:24:02 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 09:10:14 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで店の年末に配るカレンダーと粗品の記録を整える！中小企業のための品ごとの作った数と配った先と残った数の一覧づくりと足りた品・余った品を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-year-end-calendar-gift-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-year-end-calendar-gift-records.html</guid>
+    <pubDate>Fri, 11 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>年末に配るカレンダーや粗品の記録が、注文の控えや納品の紙、配った人の覚え書きに分かれている中小企業向けに、Claude Codeで品ごとの作った数と配った先と残った数の一覧をそろえ、足りた品と余った品を見分ける手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-year-end-calendar-gift-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで店の初売りの福袋の記録を整える！中小企業のための袋ごとの中身と値段と作った数と売れた数の一覧づくりと売り切れた袋・売れ残った袋を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-lucky-bag-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-lucky-bag-records.html</guid>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>初売りの福袋の記録が、作った人の覚え書きや仕入れの伝票、レジの売上の控えに分かれている中小企業向けに、Claude Codeで袋ごとの中身と値段と作った数と売れた数の一覧をそろえ、売り切れた袋と売れ残った袋を見分ける手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-lucky-bag-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで店の忘年会と新年会の団体予約の記録を整える！中小企業のための予約ごとの受けた日と人数とコースと前日の確かめの一覧づくりと当日どおりに済んだ予約・人数の変わった予約を分ける判断材料整理ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-year-end-party-booking-records.html</link>
@@ -258,24 +276,6 @@
     <category>業務記録・現場改善</category>
     <description>Claude Codeでお客様の忘れ物と落とし物の記録を整える手順を中小企業向けに解説。付せん・日報・箱に貼った紙・受け渡しの控えを品物ごとの一覧にそろえ、すぐ返せる忘れ物と扱いを決める忘れ物を見分ける材料を整えます。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-lost-property-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで商標とロゴの登録の記録を整える！中小企業のための商標ごとの登録番号と区分と更新期限の一覧づくりと更新を急ぐ商標・確かめが要る名前を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-trademark-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-trademark-records.html</guid>
-    <pubDate>Wed, 11 Nov 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>Claude Codeで商標とロゴの登録の記録を整える手順を中小企業向けに解説。登録証・弁理士からの案内・支払いの控え・実際に使っている名前を商標ごとの一覧にそろえ、更新を急ぐ商標と確かめが要る名前を見分ける材料を整えます。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-trademark-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで看板と広告物の記録を整える！中小企業のための看板ごとの設置場所と許可の期限と費用の一覧づくりと続ける看板・見直してよい看板を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-signboard-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-signboard-records.html</guid>
-    <pubDate>Tue, 10 Nov 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>店舗の看板、道路沿いの野立て看板、屋外広告物の許可の期限と年間の費用を、Claude Codeで看板ごとの一覧にそろえ、続ける看板と見直してよい看板を分ける材料を整える手順を中小企業向けに解説。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-signboard-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

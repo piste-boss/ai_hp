@@ -88,9 +88,9 @@ CAT_RULES = {
         "ai-competitor", "promotion-campaign", "acquisition-channels", "sample-records", "customer-deposit", "prepaid-ticket",
     ],
     "operations": [
-        "change-fund", "year-end-cleaning", "near-miss", "returns-defect", "equipment-inspection", "spec-change", "subcontractor", "license-expiry", "waste-loss",
+        "change-fund", "year-end-calendar-gift", "year-end-cleaning", "near-miss", "returns-defect", "equipment-inspection", "spec-change", "subcontractor", "license-expiry", "waste-loss",
         "delivery-delay", "paper-document", "bcp-", "ai-inventory", "lending-checkout", "job-hours", "paid-leave", "overtime-records", "device-inventory", "training-seminar", "ai-meeting-minutes", "ai-knowledge", "emergency-supplies", "key-holder", "new-year-card", "brochure-catalog", "document-retention",
-        "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment", "condolence-celebration", "approval-records", "shareholder-board", "domain-server", "incoming-mail", "visitor-records", "supplier-delivery", "corporate-certificate", "industrial-waste", "parking-lot", "signboard", "trademark", "lost-property", "temporary-closure", "photo-permission", "message-callback", "cleaning-duty", "plant-care", "towel-laundry", "item-hold", "price-tag", "light-bulb", "heater-kerosene", "humidifier-humidity", "snow-removal-icing", "new-year-decoration", "year-end-party-booking",
+        "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment", "condolence-celebration", "approval-records", "shareholder-board", "domain-server", "incoming-mail", "visitor-records", "supplier-delivery", "corporate-certificate", "industrial-waste", "parking-lot", "signboard", "trademark", "lost-property", "temporary-closure", "photo-permission", "message-callback", "cleaning-duty", "plant-care", "towel-laundry", "item-hold", "price-tag", "light-bulb", "heater-kerosene", "humidifier-humidity", "snow-removal-icing", "new-year-decoration", "year-end-party-booking", "lucky-bag",
     ],
     "ai-basics": ["ai-adoption-mistakes", "ai-automation-one-person", "ai-prompt-techniques", "ai-tools-for-business"],
 }
