@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで一年の記録から振り返りと来年の計画を下書きする</title>
+<meta name="description" content="一年分の売上の表と日報とお客様の声が別々の場所にある中小企業向けに、Claude Codeで月ごとの表に並べ直し、大きく動いた月と繰り返す声を拾い出して、来年やることを三つに絞った計画の下書きをつくる手順を解説します。">
+<meta name="keywords" content="Claude Code,年末の振り返り,来年の計画,事業計画,売上分析,日報,お客様の声,中小企業">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+pre{background:#000;padding:20px;border-radius:5px;overflow-x:auto;margin:20px 0;color:#e2e2e2;font-size:14px;line-height:1.7;}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで一年の記録から振り返りと来年の計画を下書きする">
+  <meta property="og:description" content="一年分の売上の表と日報とお客様の声が別々の場所にある中小企業向けに、Claude Codeで月ごとの表に並べ直し、大きく動いた月と繰り返す声を拾い出して、来年やることを三つに絞った計画の下書きをつくる手順を解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-year-end-review-next-year-plan-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-12-14T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="業務記録・現場改善">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで一年の記録から振り返りと来年の計画を下書きする">
+  <meta name="twitter:description" content="一年分の売上の表と日報とお客様の声が別々の場所にある中小企業向けに、Claude Codeで月ごとの表に並べ直し、大きく動いた月と繰り返す声を拾い出して、来年やることを三つに絞った計画の下書きをつくる手順を解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-year-end-review-next-year-plan-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html"},"url":"https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html","headline":"Claude Codeで一年の記録から「今年の振り返り」と「来年の計画」の下書きをつくる！中小企業のための売上・日報・お客様の声を並べて、年末の一日で来年やることを決めるガイド","alternativeHeadline":"Claude Codeで一年の記録から振り返りと来年の計画を下書きする","description":"一年分の売上の表と日報とお客様の声が別々の場所にある中小企業向けに、Claude Codeで月ごとの表に並べ直し、大きく動いた月と繰り返す声を拾い出して、来年やることを三つに絞った計画の下書きをつくる手順を解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-year-end-review-next-year-plan-og.jpg","width":1200,"height":800},"datePublished":"2026-12-14T09:00:00+09:00","dateModified":"2026-12-14T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","年末の振り返り","来年の計画","事業計画","売上分析","日報","お客様の声","中小企業"],"wordCount":5443,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで一年の記録から振り返りと来年の計画を下書きする","item":"https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html#faq","mainEntity":[{"@type":"Question","name":"会計ソフトの数字をそのまま渡しても大丈夫ですか","acceptedAnswer":{"@type":"Answer","text":"振り返りに要るのは、月ごとの売上や件数の合計です。取引先ごとの細かい金額や、お客様の名前が入った明細は、渡す前に外しておくか、月ごとの合計だけを書き出してから渡します。気になる場合は、社内の取り決めに合わせて、渡してよいものを先に決めておきます。"}},{"@type":"Question","name":"日報をつけていなかった月があります","acceptedAnswer":{"@type":"Answer","text":"その月は、手帳やカレンダーの予定、メッセージのやり取りを見て、思い出せることを三行ほど書いてから渡してください。思い出せない月は、空欄のまま「記録がない」と印をつけてもらい、来年は毎月三行だけ書く決まりにします。"}},{"@type":"Question","name":"一人で事業をしているので、現場と一緒に見る人がいません","acceptedAnswer":{"@type":"Answer","text":"一人の場合は、印のついたところを一日おいてから見直すのがおすすめです。下書きができた日と、次の日の朝とで、自分の書き足した理由を読み返すと、思い込みに気づきやすくなります。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"材料を集めるのに一時間から二時間、表と拾い出しの下書きづくりは数分、印のついたところに理由を書き足すのに一時間から二時間、来年の計画の下書きを整えるのに一時間ほどが目安です。年末の一日で、振り返りから来年やることの三つまでを決められます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" width="240" height="240" loading="eager" fetchpriority="high"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで一年の記録から「今年の振り返り」と「来年の計画」の下書きをつくる！中小企業のための売上・日報・お客様の声を並べて、年末の一日で来年やることを決めるガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-operations.html">業務記録・現場改善</a></nav>
+<p class="seo-postmeta"><time datetime="2026-12-14">公開日：2026年12月14日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-year-end-review-next-year-plan.webp" alt="Claude Codeで一年の記録から「今年の振り返り」と「来年の計画」の下書きをつくる！中小企業のための売上・日報・お客様の声を並べて、年末の一日で来年やることを決めるガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>一年分の売上の表と日報やメモとお客様の声が別々の場所にあり、年末の振り返りが感想で終わったり、来年の計画が去年の書き写しになったりしている、飲食店・小売店・美容室・工務店・町工場・事務所などの中小企業の経営者・一人社長</li><li><strong>できるようになること：</strong>一年分の記録を月ごとの一つの表に並べ直し、大きく動いた月と繰り返し出てくるお客様の声を拾い出して、確かめが要るところに印をつけ、来年続けること・やめること・始めることを三つに絞った計画の下書きをつくれる状態にする</li><li><strong>必要なもの：</strong>Claude Code と、月ごとの売上や件数の表、日報や業務メモ、お客様の声をまとめたもの。数字の理由の書き足しと、来年力を入れること・やめること・使うお金の決定は経営者が行う</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年12月14日 ・ 読了目安 約9分</strong></p>
+<p>「今年もあっという間に終わった。何がうまくいって、何がだめだったのか、きちんと振り返る時間がない」「来年の計画を立てようと思っても、結局は去年の計画を少し書き換えるだけになってしまう」「振り返りをしたいが、売上の表と日報とお客様からの声が別々の場所にあって、集めるだけで疲れてしまう」。年末になると、多くの中小企業の経営者や一人社長の方が、こうした悩みを抱えます。</p>
+<p>振り返りが続かない理由は、やる気の問題ではありません。<strong>一年分の材料がばらばらの場所にあり、それを並べて見比べる作業に時間がかかりすぎること、そして並べた結果から「来年やること」に落とす形が決まっていないこと</strong>が、本当の原因です。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、一年分の売上の表、日報やメモ、お客様からの声を一つの振り返りの下書きにまとめ、そこから来年の計画の下書きをつくるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>来年どこに力を入れるか、何をやめるか、いくら使うかを決めるのは経営者であり、それを機械に決めさせない</strong>ということです。機械が受け持つのは、材料を集めて並べ、数字の動きと書かれていることを整理し、確かめが要るところに印をつけるところまでです。</p>
+<p>なお、粗利の分析や固定費の見直し、資金繰りの見通しについては、以前の別の記事で扱いました。今回は、<strong>一年の終わりに、ばらばらの記録を一つの振り返りにまとめ、来年やることを三つに絞るまで</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">年末の振り返りが「できない・続かない」3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">年末の振り返りが「できない・続かない」3つの理由</h2>
+<h3>1. 材料が別々の場所にあり、集めるだけで一日が終わる</h3>
+<p>売上は会計ソフトや表計算の表に、日々の出来事は日報や手帳に、お客様の声はアンケートやメッセージの中に分かれています。振り返ろうとしても、まず材料を集めて開くところで時間を使い切ってしまいます。</p>
+<h3>2. 記憶に残っている出来事だけで振り返ってしまう</h3>
+<p>人は、最近のことと、強く印象に残ったことをよく覚えています。春に起きた小さな変化や、毎月少しずつ減っていた数字は、記憶からこぼれやすくなります。その結果、振り返りが「今年は大変だった」「秋はよかった」という感想で終わってしまいます。</p>
+<h3>3. 振り返りから来年の行動に落とす形がない</h3>
+<p>振り返りの紙はできても、そこから「来年、誰が、いつまでに、何をするか」に落とす形がないと、計画は去年の書き写しになります。年が明けると、振り返りの紙はどこかにしまわれたままになります。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-year-end-review-next-year-plan-01.webp" alt="機械に任せる範囲と、人が決める範囲" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="675">
+</div>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>材料を集める</td><td>人</td><td>売上の表、日報やメモ、お客様の声を一つのフォルダに入れる。外に出したくない情報は先に外す</td></tr><tr><td>月ごとの並べ直し</td><td>機械</td><td>売上の数字と日報の出来事を、月ごとに一つの表に並べ直す</td></tr><tr><td>動きと声の整理</td><td>機械</td><td>前の年と比べて大きく動いた月、繰り返し出てくるお客様の声を拾い出す</td></tr><tr><td>確かめの印</td><td>機械</td><td>数字が欠けている月、元の資料どうしで食い違うところ、理由が書かれていない動きに印をつける</td></tr><tr><td>意味づけ</td><td>人</td><td>なぜその数字になったのかを、現場を知る人が書き足す</td></tr><tr><td>来年やることの決定</td><td>人</td><td>力を入れること、やめること、使うお金と時間は経営者が決める</td></tr></tbody></table>
+<p>機械に任せるのは、材料を並べて、動きと声を拾い出し、足りないところに印をつけるところまでです。数字の理由を推測で書かせたり、来年の目標の数字を機械に決めさせたりはしません。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-year-end-review-next-year-plan-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="675">
+</div>
+<h3>ステップ1：振り返りに使う材料を一つのフォルダに集める</h3>
+<p>まずは、パソコンの中に「今年の振り返り」というフォルダをつくり、材料を入れます。目安は次の三つです。</p>
+<ul>
+<li>月ごとの売上や件数が分かる表（会計ソフトから書き出したもので十分です）</li>
+<li>日報、業務メモ、手帳の写真を文字にしたものなど、その月に何があったかが分かるもの</li>
+<li>アンケートの自由記述、お客様からいただいた感想やご要望をまとめたもの</li>
+</ul>
+<p>お客様の名前や連絡先、個人が特定できる内容は、フォルダに入れる前に外しておきます。全部そろわなくても構いません。そろわなかったものは、そろわなかったと分かるようにしておくことが大切です。</p>
+<h3>ステップ2：Claude Codeに月ごとの表へ並べ直してもらう</h3>
+<p>集めた材料を Claude Code に読んでもらい、月ごとに一つの表へ並べ直してもらいます。形は、月、売上や件数、前の年の同じ月との差、その月の主な出来事、その月のお客様の声、の五つにそろえます。</p>
+<p>頼み方の例です。</p>
+<pre><code>このフォルダにある売上の表と、日報と、お客様の声のファイルを読んで、
+今年の一月から十二月までを月ごとに一つの表にまとめてください。
+列は、月、売上、前の年の同じ月との差、その月の主な出来事、
+その月のお客様の声、の五つにしてください。
+数字は元の表にあるものだけを使い、推測で埋めないでください。
+数字が欠けている月や、資料どうしで数字が食い違うところには
+「確認が要る」と印をつけてください。
+元のファイルは書き換えず、新しいファイルとして保存してください。</code></pre>
+<p>ここで大切なのは、欠けている数字を機械に埋めさせないことです。分からない月は、分からないまま印をつけてもらいます。</p>
+<h3>ステップ3：大きく動いた月と、繰り返し出てくる声を拾い出してもらう</h3>
+<p>月ごとの表ができたら、続けて次の三つを拾い出してもらいます。</p>
+<ul>
+<li>前の年と比べて、よくなった月と悪くなった月の上位三つずつ</li>
+<li>お客様の声の中で、繰り返し出てくる言葉やご要望</li>
+<li>日報の中で、何度も出てくる困りごと</li>
+</ul>
+<p>あわせて、数字の動きに対して、日報に理由らしい出来事が書かれていない月に「理由が書かれていない」と印をつけてもらいます。機械に理由を考えさせるのではなく、理由が書かれていないことを見える形にしてもらうのが目的です。</p>
+<h3>ステップ4：経営者と現場で、印のついたところに理由を書き足す</h3>
+<p>拾い出した結果を、経営者と現場を知る人で一緒に見ます。印のついたところを一つずつ確かめ、次の三つに分けます。</p>
+<ul>
+<li><strong>理由が分かったところ</strong>：その場で一言、理由を書き足す</li>
+<li><strong>元の資料を確かめるところ</strong>：数字の食い違いや欠けている月は、元の帳簿や表で確かめる</li>
+<li><strong>来年に持ち越して見ていくところ</strong>：今の時点では理由がはっきりしないので、来年は記録の仕方を変えて見ていく</li>
+</ul>
+<p>この時間に、「うまくいったことは何だったか」「やめてもよかったことは何か」を、短い言葉で書き足していきます。</p>
+<h3>ステップ5：来年やることを三つに絞り、計画の下書きにしてもらう</h3>
+<p>書き足しが終わった振り返りを Claude Code に渡し、来年の計画の下書きをつくってもらいます。形は、来年続けること、来年やめること、来年新しく始めることの三つに分け、それぞれ「誰が」「いつまでに」「何を見て進み具合を確かめるか」を書く欄をつくってもらいます。</p>
+<p>ここでも、目標の数字や使うお金は空欄のままにしてもらい、経営者が書き入れます。来年やることは、多くても三つに絞ります。三つより多いと、年が明けて忙しくなったときに、どれも進まなくなるからです。</p>
+<p>続けるための決まりは三つだけです。</p>
+<ul>
+<li>毎月の終わりに、その月の出来事を三行だけ日報に書いておく</li>
+<li>三か月に一度、来年の計画の三つの項目の進み具合を見る日をつくる</li>
+<li>次の年末には、同じ頼み方の言葉を使って振り返りの下書きをつくる</li>
+</ul>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">Claude Code を自社の業務で使い始めるなら</p><p>インストール・認証・最初の指示の出し方・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：表の形と印のつけ方をこちらから決めて渡す</h3>
+<p>「振り返りをして」とだけ頼むと、毎回違う形のものが出てきて、前の年と見比べられません。五つの列と三種類の印を、言葉でそのまま渡します。形がそろっていれば、来年の年末にも同じように見比べられます。</p>
+<h3>原則2：数字の理由と目標を機械に決めさせない</h3>
+<p>「なぜこの月の売上が下がったのか」「来年の目標はいくらがよいか」を機械に決めさせてはいけません。機械は、その月の天気も、近くにできた競合のお店も、お客様との関係も知りません。頼むのは、記録にあることだけを並べ、理由が書かれていないところに印をつけるところまでです。</p>
+<h3>原則3：下書きは必ず元の資料と見比べる</h3>
+<p>できた表や下書きの数字は、元の売上の表と何か所か見比べて確かめます。読み込んだ資料の形によっては、月がずれていたり、税込みと税抜きが混ざっていたりすることがあります。見比べを省くと、間違った数字をもとに来年の計画を立ててしまいます。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>材料が全部そろうまで始めない</td><td>年が明けても振り返りが始まらない</td><td>そろったものから始め、足りないものは印をつけて残す</td></tr><tr><td>欠けている数字を機械に埋めさせる</td><td>もっともらしい数字が混ざる</td><td>分からない月は「確認が要る」のまま残す</td></tr><tr><td>機械の書いた理由をそのまま使う</td><td>現場の実感と違う振り返りになる</td><td>理由は経営者と現場が書き足す</td></tr><tr><td>来年やることを十も並べる</td><td>年が明けて忙しくなると、どれも進まない</td><td>続ける・やめる・始めるを合わせて三つに絞る</td></tr><tr><td>振り返りを一度きりで終える</td><td>次の年末にまた一から集めることになる</td><td>毎月三行の記録と、同じ頼み方の言葉を残す</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>よく使う材料</th><th>振り返りで見えてくること</th></tr></thead><tbody><tr><td>飲食店</td><td>月ごとの売上、仕込みのメモ、口コミの感想</td><td>季節のメニューを出した月と、来店が増えた月の重なり</td></tr><tr><td>小売店・雑貨店</td><td>月ごとの売上、品出しの記録、お客様のご要望</td><td>何度もご要望があったのに置いていなかった商品</td></tr><tr><td>美容室・治療院</td><td>予約の件数、施術のメモ、アンケート</td><td>再来店が減った月と、担当が変わった時期の重なり</td></tr><tr><td>工務店・設備の店</td><td>受注の件数、現場の日報、お客様の声</td><td>問い合わせが集中した時期と、手が回らなかった時期</td></tr><tr><td>製造業の町工場</td><td>受注の金額、作業日報、取引先からの要望</td><td>急ぎの注文が多かった月と、残業が増えた月の重なり</td></tr><tr><td>事務所・士業</td><td>相談の件数、業務メモ、お客様からの感想</td><td>毎年同じ時期に重なる締め切りと、その前の準備の不足</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>会計ソフトの数字をそのまま渡しても大丈夫ですか</h3>
+<p>振り返りに要るのは、月ごとの売上や件数の合計です。取引先ごとの細かい金額や、お客様の名前が入った明細は、渡す前に外しておくか、月ごとの合計だけを書き出してから渡します。気になる場合は、社内の取り決めに合わせて、渡してよいものを先に決めておきます。</p>
+<h3>日報をつけていなかった月があります</h3>
+<p>その月は、手帳やカレンダーの予定、メッセージのやり取りを見て、思い出せることを三行ほど書いてから渡してください。思い出せない月は、空欄のまま「記録がない」と印をつけてもらい、来年は毎月三行だけ書く決まりにします。</p>
+<h3>一人で事業をしているので、現場と一緒に見る人がいません</h3>
+<p>一人の場合は、印のついたところを一日おいてから見直すのがおすすめです。下書きができた日と、次の日の朝とで、自分の書き足した理由を読み返すと、思い込みに気づきやすくなります。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>材料を集めるのに一時間から二時間、表と拾い出しの下書きづくりは数分、印のついたところに理由を書き足すのに一時間から二時間、来年の計画の下書きを整えるのに一時間ほどが目安です。年末の一日で、振り返りから来年やることの三つまでを決められます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>年末の振り返りができない・続かないのは、材料が別々の場所にあり、記憶に頼ってしまい、来年の行動に落とす形がないという構造の問題</li>
+<li>来年どこに力を入れるか、何をやめるか、いくら使うかを決めるのは経営者。材料を並べ、動きと声を拾い出し、足りないところに印をつけるのは機械の仕事</li>
+<li>実務は、材料を一つのフォルダに集める、月ごとの表へ並べ直してもらう、動いた月と繰り返す声を拾い出してもらう、印のついたところに理由を書き足す、来年やることを三つに絞って計画の下書きにする、の五つ</li>
+<li>表の形と印のつけ方をこちらから決めて渡し、数字の理由と目標を機械に決めさせず、下書きは必ず元の資料と見比べる</li>
+<li>まずは月ごとの売上の表を一つ書き出し、Claude Code に月ごとの表へ並べ直してもらうところから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-paper-document-digitization.html"><img src="../images/blog-claude-code-paper-document-digitization-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで紙の書類・PDF・手書きメモをデータ化する</span></a><a class="seo-related-card" href="claude-code-equipment-inspection-records.html"><img src="../images/blog-claude-code-equipment-inspection-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで設備・備品の点検記録を整える</span></a><a class="seo-related-card" href="claude-code-bcp-emergency-preparedness.html"><img src="../images/blog-claude-code-bcp-emergency-preparedness-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude CodeでBCP（事業継続計画）の下地をつくる</span></a></div>
+<p class="seo-related-more"><a href="category-operations.html">「業務記録・現場改善」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の一年の記録を、この記事の手順で振り返りの下書きにしてみたい」「来年の計画を、続ける・やめる・始めるの三つに絞る流れを整えたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の振り返りの表の下書きづくりまでを一緒に進めます</li>
+<li>数字の理由や目標を機械に決めさせず、記録にあることだけを並べて印をつけさせるための頼み方の言葉を、その場で整理します</li>
+<li>来年も同じ形で振り返りができるよう、毎月の記録の残し方の簡単な決まりをご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

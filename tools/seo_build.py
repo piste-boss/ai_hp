@@ -90,7 +90,7 @@ CAT_RULES = {
     "operations": [
         "change-fund", "year-end-calendar-gift", "year-end-cleaning", "near-miss", "returns-defect", "equipment-inspection", "spec-change", "subcontractor", "license-expiry", "waste-loss",
         "delivery-delay", "paper-document", "bcp-", "ai-inventory", "lending-checkout", "job-hours", "paid-leave", "overtime-records", "device-inventory", "training-seminar", "ai-meeting-minutes", "ai-knowledge", "emergency-supplies", "key-holder", "new-year-card", "brochure-catalog", "document-retention",
-        "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment", "condolence-celebration", "approval-records", "shareholder-board", "domain-server", "incoming-mail", "visitor-records", "supplier-delivery", "corporate-certificate", "industrial-waste", "parking-lot", "signboard", "trademark", "lost-property", "temporary-closure", "photo-permission", "message-callback", "cleaning-duty", "plant-care", "towel-laundry", "item-hold", "price-tag", "light-bulb", "heater-kerosene", "humidifier-humidity", "snow-removal-icing", "new-year-decoration", "year-end-party-booking", "lucky-bag", "supplier-year-end-holiday", "work-manual-drafting",
+        "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment", "condolence-celebration", "approval-records", "shareholder-board", "domain-server", "incoming-mail", "visitor-records", "supplier-delivery", "corporate-certificate", "industrial-waste", "parking-lot", "signboard", "trademark", "lost-property", "temporary-closure", "photo-permission", "message-callback", "cleaning-duty", "plant-care", "towel-laundry", "item-hold", "price-tag", "light-bulb", "heater-kerosene", "humidifier-humidity", "snow-removal-icing", "new-year-decoration", "year-end-party-booking", "lucky-bag", "supplier-year-end-holiday", "work-manual-drafting", "year-end-review",
     ],
     "ai-basics": ["ai-adoption-mistakes", "ai-automation-one-person", "ai-prompt-techniques", "ai-tools-for-business"],
 }
@@ -197,6 +197,7 @@ TITLE_OVERRIDES = {
     "moneyforward-mcp-accounting": "マネーフォワード×MCP連携でClaude Codeが会計業務を自動化",
     "ai-prompt-techniques-business": "ChatGPTへの指示の出し方で成果が変わる！ビジネスプロンプト術",
     "claude-code-work-manual-drafting": "Claude Codeでベテランの作業のやり方を手順書の下書きにする",
+    "claude-code-year-end-review-next-year-plan": "Claude Codeで一年の記録から振り返りと来年の計画を下書きする",
 }
 
 def disp_w(s: str) -> float:

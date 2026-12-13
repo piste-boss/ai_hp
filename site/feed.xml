@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Sun, 13 Dec 2026 06:58:54 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 14 Dec 2026 06:57:07 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで一年の記録から「今年の振り返り」と「来年の計画」の下書きをつくる！中小企業のための売上・日報・お客様の声を並べて、年末の一日で来年やることを決めるガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html</guid>
+    <pubDate>Mon, 14 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>一年分の売上の表と日報とお客様の声が別々の場所にある中小企業向けに、Claude Codeで月ごとの表に並べ直し、大きく動いた月と繰り返す声を拾い出して、来年やることを三つに絞った計画の下書きをつくる手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-year-end-review-next-year-plan-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeでベテランの頭の中にある作業のやり方を手順書の下書きにする！中小企業のための口頭の説明とメモと写真から新人さん・パートさん向けの作業手順書をつくり、現場で確かめて育てるガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-work-manual-drafting.html</link>
@@ -267,15 +276,6 @@
     <category>業務記録・現場改善</category>
     <description>担当者がいないときに受けた伝言の記録が付せんやノートや記憶に分かれて残る中小企業向けに、Claude Codeで伝言ごとの受けた日時・相手・用件・折り返した日の一覧をそろえ、折り返しの済んだ伝言と返事待ちの伝言を見分ける材料を整える手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-message-callback-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeでお客様の写真と掲載の許可の記録を整える！中小企業のための写真ごとの撮った日と写っている人と許可の範囲の一覧づくりと載せてよい写真・確かめが要る写真を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-photo-permission-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-photo-permission-records.html</guid>
-    <pubDate>Sun, 15 Nov 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>お客様が写った写真と掲載の許可の記録を、Claude Codeで写真ごとの一覧に整える手順を解説。撮った日・写っている人・許可の範囲・載せた場所をそろえ、載せてよい写真と確かめが要る写真を分ける判断材料を中小企業向けに整理します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-photo-permission-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
