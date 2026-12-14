@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで年末年始の休み明けの仕事始めの段取り表をつくる</title>
+<meta name="description" content="休み明けの初日が、たまった連絡と年末の積み残しでばたばたする中小企業向けに、Claude Codeで積み残し・休み中に届く連絡・初日の予定を一枚の段取り表に並べ、担当と締め切りの抜けに印をつける手順を解説します。">
+<meta name="keywords" content="Claude Code,仕事始め,年末年始,休み明け,段取り表,業務の引き継ぎ,年末の積み残し,中小企業">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+pre{background:#000;padding:20px;border-radius:5px;overflow-x:auto;margin:20px 0;color:#e2e2e2;font-size:14px;line-height:1.7;}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで年末年始の休み明けの仕事始めの段取り表をつくる">
+  <meta property="og:description" content="休み明けの初日が、たまった連絡と年末の積み残しでばたばたする中小企業向けに、Claude Codeで積み残し・休み中に届く連絡・初日の予定を一枚の段取り表に並べ、担当と締め切りの抜けに印をつける手順を解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-new-year-restart-plan-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-12-15T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="業務記録・現場改善">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで年末年始の休み明けの仕事始めの段取り表をつくる">
+  <meta name="twitter:description" content="休み明けの初日が、たまった連絡と年末の積み残しでばたばたする中小企業向けに、Claude Codeで積み残し・休み中に届く連絡・初日の予定を一枚の段取り表に並べ、担当と締め切りの抜けに印をつける手順を解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-new-year-restart-plan-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html"},"url":"https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html","headline":"Claude Codeで年末年始の休み明け「仕事始めの段取り表」をつくる！中小企業のための休み前の積み残しと休み中に届く連絡を一枚に並べて、初日の朝に迷わないための準備ガイド","alternativeHeadline":"Claude Codeで年末年始の休み明けの仕事始めの段取り表をつくる","description":"休み明けの初日が、たまった連絡と年末の積み残しでばたばたする中小企業向けに、Claude Codeで積み残し・休み中に届く連絡・初日の予定を一枚の段取り表に並べ、担当と締め切りの抜けに印をつける手順を解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-new-year-restart-plan-og.jpg","width":1200,"height":800},"datePublished":"2026-12-15T09:00:00+09:00","dateModified":"2026-12-15T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","仕事始め","年末年始","休み明け","段取り表","業務の引き継ぎ","年末の積み残し","中小企業"],"wordCount":5061,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで年末年始の休み明けの仕事始めの段取り表をつくる","item":"https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html#faq","mainEntity":[{"@type":"Question","name":"一人で事業をしていても役に立ちますか","acceptedAnswer":{"@type":"Answer","text":"一人の場合こそ役に立ちます。年末の自分が、年明けの自分に向けて段取りを渡すつもりで表をつくっておくと、初日の朝に考え直す時間が減ります。担当の欄は空けたままで構いません。"}},{"@type":"Question","name":"メールの中身をそのまま渡しても大丈夫ですか","acceptedAnswer":{"@type":"Answer","text":"段取り表に要るのは、連絡の種類と件数の目安です。お客様の名前や連絡先、金額の入った中身は、渡す前に外しておくか、「見積もりの依頼が三件」のように数と種類だけを書き出してから渡します。気になる場合は、社内の取り決めに合わせて、渡してよいものを先に決めておきます。"}},{"@type":"Question","name":"年末に時間が取れません","acceptedAnswer":{"@type":"Answer","text":"材料を集めるのは担当者ごとに三行ずつで十分です。表の下書きづくりは数分、最後の日に印のついたところを埋めるのに三十分ほどが目安です。全部そろわなくても、そろったものから表にして、足りないところは印をつけたまま残しておきます。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"材料集めに三十分から一時間、表の下書きづくりは数分、印のついたところを埋めるのに三十分ほど、初日の朝の見比べに十五分ほどが目安です。休みに入る前の一日の中で、仕事始めの段取りまでを決められます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" width="240" height="240" loading="eager" fetchpriority="high"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで年末年始の休み明け「仕事始めの段取り表」をつくる！中小企業のための休み前の積み残しと休み中に届く連絡を一枚に並べて、初日の朝に迷わないための準備ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-operations.html">業務記録・現場改善</a></nav>
+<p class="seo-postmeta"><time datetime="2026-12-15">公開日：2026年12月15日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-new-year-restart-plan.webp" alt="Claude Codeで年末年始の休み明け「仕事始めの段取り表」をつくる！中小企業のための休み前の積み残しと休み中に届く連絡を一枚に並べて、初日の朝に迷わないための準備ガイド" style="width: 100%; height: auto; display: block;" width="1200" height="800" loading="lazy">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>年末年始の長い休みのあと、年末の積み残しと休み中に届いた連絡と初日の予定が別々の場所にあり、初日の朝に何から手をつけるかを一から考え直している、飲食店・小売店・美容室・工務店・町工場・事務所などの中小企業の経営者・一人社長</li><li><strong>できるようになること：</strong>休みに入る前の積み残し、休み中に届く連絡の種類、初日からの予定を一枚の段取り表に並べ、担当と締め切りの抜けや予定の重なりに印をつけて、休み明けの初日と二日目に迷わず動ける状態にする</li><li><strong>必要なもの：</strong>Claude Code と、担当者ごとの年明けに回す仕事のメモ、休み中に届く連絡の種類の一覧、初日から一週間の予定。どの仕事を先にするか、誰に任せるか、お客様への返事の中身は経営者と担当者が決める</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年12月15日 ・ 読了目安 約9分</strong></p>
+<p>「休み明けの初日は、たまった連絡を読むだけで午前中が終わってしまう」「年末にやりかけた仕事が何だったのか、年が明けると思い出せない」「担当者が休みの間に届いた注文や問い合わせを、誰が最初に見るのか決まっていなかった」。年末年始の長い休みのあと、多くの中小企業や一人社長の方がこうした初日を迎えます。</p>
+<p>休み明けがばたばたする理由は、休み中の気のゆるみではありません。<strong>休みに入る前の積み残しと、休み中に届く連絡と、初日に決まっている予定が、別々の場所に置かれたまま年を越してしまい、初日の朝に「最初に何をするか」を一から考え直していること</strong>が、本当の原因です。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、休みに入る前の仕事の積み残し、休み中に届きそうな連絡、初日からの予定を一枚の「仕事始めの段取り表」の下書きにまとめるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>どの仕事を先にするか、どのお客様に最初にお返事するか、誰に何を任せるかを決めるのは経営者や担当者であり、それを機械に決めさせない</strong>ということです。機械が受け持つのは、材料を集めて並べ、抜けや重なりに印をつけるところまでです。</p>
+<p>なお、仕入れ先の年末年始の休みの記録や、一年の振り返りと来年の計画づくりは、以前の別の記事で扱いました。今回は、<strong>休みに入る前の数日で、休み明けの初日と二日目の段取りを一枚にしておくこと</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">休み明けの初日がばたばたする3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">休み明けの初日がばたばたする3つの理由</h2>
+<h3>1. 年末の積み残しが、人の頭の中にしかない</h3>
+<p>年末は、締めの作業と挨拶回りで忙しく、「これは年明けに回そう」と決めた仕事が、紙にも表にも残らないまま休みに入ります。年が明けると、何を回したのかを誰も正確に思い出せません。</p>
+<h3>2. 休み中に届く連絡を、誰がいつ見るか決まっていない</h3>
+<p>メール、問い合わせの窓口、通販の注文、留守番電話の記録など、休み中にも連絡は届きます。それを初日に誰が見るのかが決まっていないと、全員が同じ連絡を読んで時間を使ったり、反対に誰も読まずに放っておかれたりします。</p>
+<h3>3. 初日の予定と、急ぎの仕事がぶつかる</h3>
+<p>初日には、年始の挨拶や社内の集まりなど、前から決まっている予定があります。そこに休み中の急ぎの連絡が重なると、どちらを先にするかをその場で決めることになり、判断が遅れます。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-new-year-restart-plan-01.webp" alt="機械に任せる範囲と、人が決める範囲" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="675">
+</div>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>材料を集める</td><td>人</td><td>年末の積み残しのメモ、休み中に届きそうな連絡の種類、初日からの予定を一つのフォルダに入れる</td></tr><tr><td>一枚に並べる</td><td>機械</td><td>積み残し、届く連絡、予定を、日にちと担当ごとに一つの表へ並べ直す</td></tr><tr><td>抜けと重なりの印</td><td>機械</td><td>担当が書かれていない仕事、締め切りが書かれていない仕事、同じ時間に重なる予定に印をつける</td></tr><tr><td>順番を決める</td><td>人</td><td>どの仕事を先にするか、どのお客様に最初にお返事するかを決める</td></tr><tr><td>担当を決める</td><td>人</td><td>印のついた仕事を誰が受け持つかを決め、本人に伝える</td></tr></tbody></table>
+<p>機械に任せるのは、材料を並べて印をつけるところまでです。お客様への返事の文面をそのまま送らせたり、どの仕事を後回しにするかを機械に決めさせたりはしません。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-new-year-restart-plan-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="675">
+</div>
+<h3>ステップ1：休みに入る前の三日間で、材料を一つのフォルダに集める</h3>
+<p>パソコンの中に「仕事始めの準備」というフォルダをつくり、次の三つを入れます。</p>
+<ul>
+<li>年末に「年明けに回す」と決めた仕事のメモ（担当者ごとに三行ずつ書いてもらえば十分です）</li>
+<li>休み中に届きそうな連絡の種類（問い合わせの窓口、通販の注文、取引先からの書類など）と、いつもの件数の目安</li>
+<li>初日から一週間の予定（社内の集まり、年始の挨拶、決まっている打ち合わせ）</li>
+</ul>
+<p>お客様の名前や連絡先、個人が特定できる内容は、フォルダに入れる前に外しておきます。「〇〇様の件」ではなく「見積もりの返事待ち一件」のように書いておけば足ります。</p>
+<h3>ステップ2：Claude Codeに一枚の段取り表へ並べ直してもらう</h3>
+<p>集めた材料を Claude Code に読んでもらい、一枚の表にまとめてもらいます。形は、日にち、時間の目安、やること、担当、締め切り、もとになったメモ、の六つにそろえます。</p>
+<p>頼み方の例です。</p>
+<pre><code>このフォルダにある、年明けに回す仕事のメモと、休み中に届く連絡の種類と、
+初日から一週間の予定を読んで、仕事始めの段取り表を一つの表にまとめてください。
+列は、日にち、時間の目安、やること、担当、締め切り、もとになったメモ、の六つにしてください。
+メモに書かれていないことは推測で埋めないでください。
+担当が書かれていない仕事、締め切りが書かれていない仕事、
+同じ時間に重なっている予定には「確認が要る」と印をつけてください。
+元のファイルは書き換えず、新しいファイルとして保存してください。</code></pre>
+<p>ここで大切なのは、担当や締め切りを機械に埋めさせないことです。分からないところは、分からないまま印をつけてもらいます。</p>
+<h3>ステップ3：休み中に届く連絡の「最初に見る人」を表に足す</h3>
+<p>次に、休み中に届く連絡の種類ごとに、初日に最初に見る人と、見る時間の目安を書く欄を足してもらいます。</p>
+<ul>
+<li>問い合わせの窓口：誰が、初日の何時ごろまでに目を通すか</li>
+<li>通販の注文：誰が、出荷の順番を確かめるか</li>
+<li>取引先からの書類：誰が、締め切りのあるものを拾い出すか</li>
+</ul>
+<p>この欄は空欄のまま出してもらい、人が書き入れます。機械には「誰も書かれていない種類がある」ことを見える形にしてもらうのが目的です。</p>
+<h3>ステップ4：休みに入る前の最後の日に、印のついたところを埋める</h3>
+<p>最後の出勤日の夕方に、経営者と担当者で表を見ます。印のついたところを一つずつ確かめ、次の三つに分けます。</p>
+<ul>
+<li><strong>その場で担当と締め切りを決めるもの</strong>：表に書き入れる</li>
+<li><strong>休み明けに相手へ確かめるもの</strong>：初日の予定の中に、確かめる時間を入れる</li>
+<li><strong>一月の後半に回してよいもの</strong>：表の下の方に移し、回すと決めたことを書いておく</li>
+</ul>
+<p>ここで決めたことは、表とは別に一行のメモにして、全員が初日の朝に見られる場所に置いておきます。</p>
+<h3>ステップ5：初日の朝に、表と届いた連絡を見比べる</h3>
+<p>初日の朝、まず表を開き、休み中に実際に届いた連絡の件数と見比べます。予定より多く届いている種類があれば、その場で担当を増やすかどうかを決めます。届いた連絡を Claude Code に読んでもらう場合も、返事の文面は下書きまでにして、送る前に必ず人が読みます。</p>
+<p>続けるための決まりは三つだけです。</p>
+<ul>
+<li>年末と夏休みの前に、同じフォルダと同じ頼み方の言葉で段取り表をつくる</li>
+<li>初日の夕方に、表のとおりに進んだかどうかを三行だけ書き足す</li>
+<li>うまくいかなかったところは、次の長い休みの前に表の形を一か所だけ直す</li>
+</ul>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">Claude Code を自社の業務で使い始めるなら</p><p>インストール・認証・最初の指示の出し方・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：表の形と印のつけ方をこちらから決めて渡す</h3>
+<p>「休み明けの準備をして」とだけ頼むと、毎回違う形のものが出てきます。六つの列と「確認が要る」の印を、言葉でそのまま渡します。形がそろっていれば、夏休みの前にも同じように使えます。</p>
+<h3>原則2：順番と担当を機械に決めさせない</h3>
+<p>「どのお客様を先にするか」「誰に任せるか」を機械に決めさせてはいけません。機械は、お客様との長いお付き合いも、担当者の得意不得意も知りません。頼むのは、メモにあることを並べ、抜けや重なりに印をつけるところまでです。</p>
+<h3>原則3：お客様への返事は下書きまでにする</h3>
+<p>届いた連絡への返事を下書きしてもらうのは便利ですが、そのまま送らせてはいけません。年始の最初の連絡は、相手の印象に長く残ります。送る前に必ず担当者が読み、自分の言葉に直してから送ります。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>休みに入ってから準備を始める</td><td>材料が集まらず、表がつくれない</td><td>休みの三日前に、担当者ごとの三行のメモを集める</td></tr><tr><td>担当や締め切りを機械に埋めさせる</td><td>もっともらしい担当名が入り、本人が知らない</td><td>分からないところは「確認が要る」のまま残す</td></tr><tr><td>届く連絡の「最初に見る人」を決めない</td><td>全員が同じ連絡を読む、または誰も読まない</td><td>種類ごとに一人、初日の何時までに見るかを書く</td></tr><tr><td>返事の下書きをそのまま送る</td><td>相手との関係に合わない文面が届く</td><td>下書きは必ず担当者が読み、直してから送る</td></tr><tr><td>一度つくって終わりにする</td><td>次の長い休みでまた一から考える</td><td>同じフォルダと頼み方の言葉を残し、休みのたびに使う</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>休み中に届きやすいもの</th><th>段取り表で見えてくること</th></tr></thead><tbody><tr><td>飲食店</td><td>予約の問い合わせ、仕入れの案内</td><td>初日の仕込みと、予約の確認を誰が先にするか</td></tr><tr><td>小売店・通販</td><td>通販の注文、在庫の問い合わせ</td><td>出荷の順番と、休み中に売り切れた商品の扱い</td></tr><tr><td>美容室・治療院</td><td>予約の変更、年始の空き状況の問い合わせ</td><td>初日の予約と、返事を待っているお客様の重なり</td></tr><tr><td>工務店・設備の店</td><td>修理の依頼、見積もりの催促</td><td>急ぎの修理と、年始の挨拶回りがぶつかる日</td></tr><tr><td>製造業の町工場</td><td>取引先からの注文書、納期の確認</td><td>初日に動かす機械の段取りと、納期の確かめ</td></tr><tr><td>事務所・士業</td><td>書類の受け取り、相談の予約</td><td>一月に締め切りが集まる手続きの準備の順番</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>一人で事業をしていても役に立ちますか</h3>
+<p>一人の場合こそ役に立ちます。年末の自分が、年明けの自分に向けて段取りを渡すつもりで表をつくっておくと、初日の朝に考え直す時間が減ります。担当の欄は空けたままで構いません。</p>
+<h3>メールの中身をそのまま渡しても大丈夫ですか</h3>
+<p>段取り表に要るのは、連絡の種類と件数の目安です。お客様の名前や連絡先、金額の入った中身は、渡す前に外しておくか、「見積もりの依頼が三件」のように数と種類だけを書き出してから渡します。気になる場合は、社内の取り決めに合わせて、渡してよいものを先に決めておきます。</p>
+<h3>年末に時間が取れません</h3>
+<p>材料を集めるのは担当者ごとに三行ずつで十分です。表の下書きづくりは数分、最後の日に印のついたところを埋めるのに三十分ほどが目安です。全部そろわなくても、そろったものから表にして、足りないところは印をつけたまま残しておきます。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>材料集めに三十分から一時間、表の下書きづくりは数分、印のついたところを埋めるのに三十分ほど、初日の朝の見比べに十五分ほどが目安です。休みに入る前の一日の中で、仕事始めの段取りまでを決められます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>休み明けの初日がばたばたするのは、年末の積み残し、休み中に届く連絡、初日の予定が別々の場所にあるという構造の問題</li>
+<li>どの仕事を先にするか、誰に任せるか、どのお客様に最初にお返事するかを決めるのは人。材料を並べ、抜けと重なりに印をつけるのは機械の仕事</li>
+<li>実務は、材料を一つのフォルダに集める、一枚の段取り表へ並べ直してもらう、届く連絡の最初に見る人を足す、最後の日に印のついたところを埋める、初日の朝に見比べる、の五つ</li>
+<li>表の形と印のつけ方をこちらから決めて渡し、順番と担当を機械に決めさせず、お客様への返事は下書きまでにする</li>
+<li>まずは担当者ごとに「年明けに回す仕事」を三行ずつ書き出し、Claude Code に一枚の表へ並べ直してもらうところから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-work-manual-drafting.html"><img src="../images/blog-claude-code-work-manual-drafting-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeでベテランの作業のやり方を手順書の下書きにする</span></a><a class="seo-related-card" href="claude-code-paper-document-digitization.html"><img src="../images/blog-claude-code-paper-document-digitization-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで紙の書類・PDF・手書きメモをデータ化する</span></a><a class="seo-related-card" href="claude-code-equipment-inspection-records.html"><img src="../images/blog-claude-code-equipment-inspection-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで設備・備品の点検記録を整える</span></a></div>
+<p class="seo-related-more"><a href="category-operations.html">「業務記録・現場改善」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の年末の積み残しを、この記事の手順で仕事始めの段取り表にしてみたい」「休みのたびに使える表の形と頼み方の言葉を整えたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の段取り表の下書きづくりまでを一緒に進めます</li>
+<li>担当や順番を機械に決めさせず、メモにあることだけを並べて印をつけさせるための頼み方の言葉を、その場で整理します</li>
+<li>年末と夏休みの前に同じ形で使えるよう、材料の集め方の簡単な決まりをご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

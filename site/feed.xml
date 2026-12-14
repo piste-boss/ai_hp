@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Mon, 14 Dec 2026 06:57:07 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 15 Dec 2026 06:59:09 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで年末年始の休み明け「仕事始めの段取り表」をつくる！中小企業のための休み前の積み残しと休み中に届く連絡を一枚に並べて、初日の朝に迷わないための準備ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html</guid>
+    <pubDate>Tue, 15 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>休み明けの初日が、たまった連絡と年末の積み残しでばたばたする中小企業向けに、Claude Codeで積み残し・休み中に届く連絡・初日の予定を一枚の段取り表に並べ、担当と締め切りの抜けに印をつける手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-new-year-restart-plan-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで一年の記録から「今年の振り返り」と「来年の計画」の下書きをつくる！中小企業のための売上・日報・お客様の声を並べて、年末の一日で来年やることを決めるガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html</link>
@@ -267,15 +276,6 @@
     <category>業務記録・現場改善</category>
     <description>店内の清掃の記録が当番の表や点検の紙や日報や記憶に分かれて残る中小企業向けに、Claude Codeで場所ごとの掃除した日・担当・気づいたことの一覧をそろえ、済んでいる清掃と間のあいた清掃を見分ける材料を整える手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-cleaning-duty-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで不在時の伝言と折り返しの記録を整える！中小企業のための伝言ごとの受けた日時と相手と用件の一覧づくりと折り返しの済んだ伝言・返事待ちの伝言を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-message-callback-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-message-callback-records.html</guid>
-    <pubDate>Sun, 15 Nov 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>担当者がいないときに受けた伝言の記録が付せんやノートや記憶に分かれて残る中小企業向けに、Claude Codeで伝言ごとの受けた日時・相手・用件・折り返した日の一覧をそろえ、折り返しの済んだ伝言と返事待ちの伝言を見分ける材料を整える手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-message-callback-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
