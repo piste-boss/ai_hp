@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで年末の棚卸しの数え表と帳簿との差の一覧をつくる</title>
+<meta name="description" content="年末の棚卸しが夜までかかり、帳簿と合わない品物の確かめに追われる中小企業向けに、Claude Codeで棚の並び順の数え表の下書きをつくり、数えた数と帳簿の数を並べて差のある品物と数え漏れに印をつける手順を解説します。">
+<meta name="keywords" content="Claude Code,棚卸し,年末,数え表,在庫,帳簿との差,在庫管理,中小企業">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+pre{background:#000;padding:20px;border-radius:5px;overflow-x:auto;margin:20px 0;color:#e2e2e2;font-size:14px;line-height:1.7;}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで年末の棚卸しの数え表と帳簿との差の一覧をつくる">
+  <meta property="og:description" content="年末の棚卸しが夜までかかり、帳簿と合わない品物の確かめに追われる中小企業向けに、Claude Codeで棚の並び順の数え表の下書きをつくり、数えた数と帳簿の数を並べて差のある品物と数え漏れに印をつける手順を解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-year-end-stocktaking-count-sheet-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-12-16T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="業務記録・現場改善">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで年末の棚卸しの数え表と帳簿との差の一覧をつくる">
+  <meta name="twitter:description" content="年末の棚卸しが夜までかかり、帳簿と合わない品物の確かめに追われる中小企業向けに、Claude Codeで棚の並び順の数え表の下書きをつくり、数えた数と帳簿の数を並べて差のある品物と数え漏れに印をつける手順を解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-year-end-stocktaking-count-sheet-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html"},"url":"https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html","headline":"Claude Codeで年末の棚卸しの数え表と「帳簿との差」の一覧をつくる！中小企業のための数える前の準備と、数えたあとに合わない品物を落ち着いて確かめるガイド","alternativeHeadline":"Claude Codeで年末の棚卸しの数え表と帳簿との差の一覧をつくる","description":"年末の棚卸しが夜までかかり、帳簿と合わない品物の確かめに追われる中小企業向けに、Claude Codeで棚の並び順の数え表の下書きをつくり、数えた数と帳簿の数を並べて差のある品物と数え漏れに印をつける手順を解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-year-end-stocktaking-count-sheet-og.jpg","width":1200,"height":800},"datePublished":"2026-12-16T09:00:00+09:00","dateModified":"2026-12-16T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"業務記録・現場改善","keywords":["Claude Code","棚卸し","年末","数え表","在庫","帳簿との差","在庫管理","中小企業"],"wordCount":4808,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"業務記録・現場改善","item":"https://www.piste-ai.com/blog/category-operations.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで年末の棚卸しの数え表と帳簿との差の一覧をつくる","item":"https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html#faq","mainEntity":[{"@type":"Question","name":"品物の数が少ない小さなお店でも役に立ちますか","acceptedAnswer":{"@type":"Answer","text":"品物が少なくても、毎年同じ形で数えられる表があると、去年との見比べができるようになります。数える時間よりも、数えたあとの確かめの時間が短くなるのが一番の効き目です。"}},{"@type":"Question","name":"帳簿の一覧をそのまま渡しても大丈夫ですか","acceptedAnswer":{"@type":"Answer","text":"数え表に要るのは、品物の名前、品番、帳簿の数、置き場所です。仕入れの値段や取引先の名前など、表に要らない情報は渡す前に外しておきます。社内で渡してよいものを先に決めておくと安心です。"}},{"@type":"Question","name":"当日はパソコンを使わずに紙で数えてもよいですか","acceptedAnswer":{"@type":"Answer","text":"紙で数えるほうが早い場合は、数え表を印刷して使って構いません。数え終わったあとに、数えた数だけをパソコンに入力すれば、帳簿との差の一覧は同じようにつくれます。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"材料集めに三十分から一時間、数え表の下書きづくりは数分、担当決めに三十分ほどが目安です。数えたあとの差の一覧づくりも数分で済むので、差のある品物を確かめる時間に集中できます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" width="240" height="240" loading="eager" fetchpriority="high"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで年末の棚卸しの数え表と「帳簿との差」の一覧をつくる！中小企業のための数える前の準備と、数えたあとに合わない品物を落ち着いて確かめるガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-operations.html">業務記録・現場改善</a></nav>
+<p class="seo-postmeta"><time datetime="2026-12-16">公開日：2026年12月16日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-year-end-stocktaking-count-sheet.webp" alt="Claude Codeで年末の棚卸しの数え表と「帳簿との差」の一覧をつくる！中小企業のための数える前の準備と、数えたあとに合わない品物を落ち着いて確かめるガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>年末の棚卸しが毎年夜までかかり、数え終わったあとに帳簿の数と合わない品物を紙の上で一つずつ探している、小売店・飲食店・美容室・工務店・町工場・通販などの中小企業の経営者・一人社長</li><li><strong>できるようになること：</strong>棚の並び順に並べた数え表の下書きを棚卸しの前につくって担当と順番を決め、数えたあとは帳簿の数との差がある品物と数え漏れの棚を一覧にして、どこから確かめるかがすぐに分かる状態にする</li><li><strong>必要なもの：</strong>Claude Code と、帳簿やレジから書き出した品物ごとの在庫の一覧、棚や置き場所の並びのメモ。数えるのは人で、差のある品物を数え直すか帳簿を直すかは経営者と担当者が決める</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年12月16日 ・ 読了目安 約8分</strong></p>
+<p>「年末の棚卸しが毎年、夜までかかってしまう」「数え終わったあとで帳簿の数と合わない品物が出てきて、どこから確かめればよいか分からない」「去年どの棚から数えたのか、誰も覚えていない」。年末の棚卸しは、多くの中小企業や個人のお店にとって、一年でいちばん気の重い作業のひとつです。</p>
+<p>棚卸しがつらくなる理由は、数える人の手が遅いからではありません。<strong>数える前に「どの棚を、誰が、どの順番で数えるか」が決まっていないこと、そして数えたあとに「帳簿と合わない品物」を一つずつ思い出しながら探していること</strong>が、本当の原因です。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、棚卸しの前に数え表の下書きをつくり、数えたあとに帳簿との差がある品物を一覧にするまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>数えるのは人であり、合わない数をどう扱うか、帳簿をどう直すかを決めるのも経営者や担当者</strong>だということです。機械が受け持つのは、数え表の形を整えること、数えた結果と帳簿の数を並べて、差のある品物に印をつけるところまでです。</p>
+<p>なお、品物の仕入れや在庫の考え方全般、会社の備品や設備の台帳づくりは、以前の別の記事で扱いました。今回は、<strong>年末の一日で行う「実際に数える棚卸し」の前と後の段取り</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">年末の棚卸しが長引く3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">年末の棚卸しが長引く3つの理由</h2>
+<h3>1. 数える順番と担当が、その日の朝に決まる</h3>
+<p>棚卸しの当日になってから「あなたはこの棚から」と割り振ると、同じ棚を二人が数えたり、奥の倉庫がまるごと抜けたりします。去年のやり方が残っていないため、毎年一から考え直しています。</p>
+<h3>2. 数え表が、帳簿の並びと合っていない</h3>
+<p>帳簿の品物の並びと、実際の棚の並びが違うと、数える人は表の上を行ったり来たりしながら品物を探します。数える時間よりも、表の中で品物を探す時間のほうが長くなります。</p>
+<h3>3. 合わない品物を、終わってから思い出しながら探す</h3>
+<p>数え終わったあとで帳簿と比べると、数の合わない品物がいくつか出てきます。それを紙の上で一つずつ見比べ、どの棚で数えたのか、誰が数えたのかを思い出しながら確かめるので、ここでまた時間がかかります。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-year-end-stocktaking-count-sheet-01.webp" alt="機械に任せる範囲と、人が決める範囲" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="675">
+</div>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>材料を集める</td><td>人</td><td>帳簿の在庫一覧、棚や置き場所の並び、去年の棚卸しのメモを一つのフォルダに入れる</td></tr><tr><td>数え表の下書き</td><td>機械</td><td>品物を棚の並び順に並べ直し、置き場所ごとに分けた数え表をつくる</td></tr><tr><td>数える</td><td>人</td><td>実際に棚の前で数え、数え表に書き込む</td></tr><tr><td>帳簿との差の一覧</td><td>機械</td><td>数えた数と帳簿の数を並べ、差のある品物と、数え漏れの棚に印をつける</td></tr><tr><td>差の扱いを決める</td><td>人</td><td>数え直すか、帳簿を直すか、理由を調べるかを決める</td></tr></tbody></table>
+<p>機械に任せるのは、表の形を整えて、差のあるところに印をつけるまでです。帳簿の数を機械に書き換えさせたり、「この差は破損だろう」と理由を推測で決めさせたりはしません。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-year-end-stocktaking-count-sheet-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="675">
+</div>
+<h3>ステップ1：棚卸しの一週間前に、材料を一つのフォルダに集める</h3>
+<p>パソコンの中に「年末の棚卸し」というフォルダをつくり、次の三つを入れます。</p>
+<ul>
+<li>帳簿やレジの仕組みから書き出した、品物ごとの在庫の一覧（品物の名前、品番、帳簿の数）</li>
+<li>お店や倉庫の棚の並び（入口から奥へ、どの棚に何が置いてあるかを簡単に書いたもの）</li>
+<li>去年の棚卸しで困ったことのメモ（あれば三行ほどで十分です）</li>
+</ul>
+<p>仕入れの金額や取引先との条件など、棚卸しの数え表に要らない情報は、入れる前に外しておきます。</p>
+<h3>ステップ2：Claude Codeに数え表の下書きをつくってもらう</h3>
+<p>集めた材料を Claude Code に読んでもらい、数える人がそのまま使える表にしてもらいます。</p>
+<p>頼み方の例です。</p>
+<pre><code>このフォルダにある在庫の一覧と、棚の並びのメモを読んで、
+棚卸しの数え表の下書きをつくってください。
+品物は、棚の並びの順番どおりに並べ、棚ごとに区切ってください。
+列は、棚の名前、品番、品物の名前、帳簿の数、数えた数、数えた人、気づいたこと、の七つにしてください。
+「数えた数」「数えた人」「気づいたこと」は空欄のままにしてください。
+在庫の一覧にあるのに、どの棚にあるか分からない品物は、表の最後に別にまとめて
+「置き場所の確認が要る」と印をつけてください。
+元のファイルは書き換えず、新しいファイルとして保存してください。</code></pre>
+<p>ここで大切なのは、置き場所の分からない品物を機械に推測させないことです。分からない品物は、分からないまま別にまとめてもらい、棚卸しの前に人が確かめます。</p>
+<h3>ステップ3：数え表を見ながら、担当と順番を決める</h3>
+<p>できあがった数え表を印刷する前に、経営者と担当者で見ます。</p>
+<ul>
+<li>棚ごとに、誰が数えるかを決めて書き入れる</li>
+<li>奥の倉庫や、ふだん使わない置き場所が表に入っているかを確かめる</li>
+<li>「置き場所の確認が要る」品物を、棚卸しの前日までに探しておく</li>
+</ul>
+<p>二人で数える棚は、一人が数えて一人が書き込む組み合わせにしておくと、数え間違いが減ります。</p>
+<h3>ステップ4：数えた結果と帳簿の数を比べてもらう</h3>
+<p>棚卸しが終わったら、数え表に書き込んだ数をパソコンに入力し、もう一度 Claude Code に読んでもらいます。</p>
+<pre><code>この数え表を読んで、帳簿の数と数えた数が違う品物だけを一覧にしてください。
+列は、棚の名前、品番、品物の名前、帳簿の数、数えた数、差、数えた人、気づいたこと、の八つにしてください。
+差の大きい順に並べてください。
+数えた数が空欄の品物は、数え漏れとして別の表にまとめてください。
+差の理由は推測で書かないでください。
+帳簿のファイルは書き換えないでください。</code></pre>
+<p>差の一覧が出たら、数えた人の名前と棚の名前がそろっているので、どこから確かめればよいかがすぐに分かります。</p>
+<h3>ステップ5：差のある品物を、三つに分けて決める</h3>
+<p>差の一覧を見ながら、経営者と担当者で次の三つに分けます。</p>
+<ul>
+<li><strong>その場で数え直すもの</strong>：差が大きい品物、値段の高い品物は、別の人がもう一度数える</li>
+<li><strong>理由が分かっているもの</strong>：棚卸しの直前に売れた、返品が届いたなど、記録で確かめられるものは、帳簿の直し方を担当者が決める</li>
+<li><strong>理由が分からないもの</strong>：年明けに調べると決め、表の下に「調べる品物」として残しておく</li>
+</ul>
+<p>帳簿を直すのは、必ず人が理由を確かめてからにします。決算や税金に関わる数字なので、気になるところは顧問の税理士の先生にも相談しておくと安心です。</p>
+<p>続けるための決まりは三つだけです。</p>
+<ul>
+<li>数え表と頼み方の言葉を同じフォルダに残し、来年も同じ形で使う</li>
+<li>棚卸しの日の夕方に、困ったことを三行だけメモに書き足す</li>
+<li>差が毎年出る品物は、来年の数え表で印をつけて、先に数える</li>
+</ul>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">Claude Code を自社の業務で使い始めるなら</p><p>インストール・認証・最初の指示の出し方・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：表の列と並び順をこちらから決めて渡す</h3>
+<p>「棚卸しの表をつくって」とだけ頼むと、毎年違う形の表が出てきます。列の名前と、棚の並び順に並べることを、言葉でそのまま渡します。形がそろっていれば、去年の表と見比べることもできます。</p>
+<h3>原則2：帳簿の数を機械に書き換えさせない</h3>
+<p>数えた数と帳簿の数が違っても、帳簿を機械に直させてはいけません。数え間違いなのか、本当に品物が減っているのかは、棚の前に立った人にしか分かりません。機械に頼むのは、差を見つけて並べるところまでです。</p>
+<h3>原則3：差の理由を推測で埋めさせない</h3>
+<p>「破損のため」「売上の記録漏れのため」といった理由を、機械にもっともらしく書かせると、確かめないまま帳簿が直されてしまいます。理由の欄は、人が確かめてから書き入れます。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>当日の朝に担当を決める</td><td>同じ棚を二人が数える、奥の棚が抜ける</td><td>一週間前に数え表をつくり、棚ごとに担当を書き入れる</td></tr><tr><td>帳簿の並びのまま数え表をつくる</td><td>表の上で品物を探す時間が長くなる</td><td>棚の並び順に並べ直してもらう</td></tr><tr><td>置き場所の分からない品物を推測で入れる</td><td>当日に見つからず、数え漏れになる</td><td>別にまとめて、前日までに人が探す</td></tr><tr><td>差の理由を機械に書かせる</td><td>確かめないまま帳簿が直される</td><td>理由の欄は空けておき、人が確かめて書く</td></tr><tr><td>一度つくって終わりにする</td><td>来年また一から考える</td><td>数え表と頼み方の言葉をフォルダに残す</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>数える物</th><th>数え表で見えてくること</th></tr></thead><tbody><tr><td>小売店・雑貨店</td><td>店頭と倉庫の商品</td><td>店頭と倉庫に分かれて置いてある品物の数え漏れ</td></tr><tr><td>飲食店</td><td>食材、飲み物、包材</td><td>開けかけの品物の数え方をそろえる必要</td></tr><tr><td>美容室・サロン</td><td>販売用の商品、施術で使う薬剤</td><td>販売用と施術用が混ざっている棚</td></tr><tr><td>工務店・設備の店</td><td>部材、消耗品</td><td>現場に持ち出したままの部材</td></tr><tr><td>製造業の町工場</td><td>材料、仕掛品、できあがった品</td><td>作りかけの品をどこまで数えるかの決まり</td></tr><tr><td>通販</td><td>発送待ちの商品、梱包材</td><td>注文が入って取り置いている品物の扱い</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>品物の数が少ない小さなお店でも役に立ちますか</h3>
+<p>品物が少なくても、毎年同じ形で数えられる表があると、去年との見比べができるようになります。数える時間よりも、数えたあとの確かめの時間が短くなるのが一番の効き目です。</p>
+<h3>帳簿の一覧をそのまま渡しても大丈夫ですか</h3>
+<p>数え表に要るのは、品物の名前、品番、帳簿の数、置き場所です。仕入れの値段や取引先の名前など、表に要らない情報は渡す前に外しておきます。社内で渡してよいものを先に決めておくと安心です。</p>
+<h3>当日はパソコンを使わずに紙で数えてもよいですか</h3>
+<p>紙で数えるほうが早い場合は、数え表を印刷して使って構いません。数え終わったあとに、数えた数だけをパソコンに入力すれば、帳簿との差の一覧は同じようにつくれます。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>材料集めに三十分から一時間、数え表の下書きづくりは数分、担当決めに三十分ほどが目安です。数えたあとの差の一覧づくりも数分で済むので、差のある品物を確かめる時間に集中できます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>年末の棚卸しが長引くのは、数える順番と担当が決まっていないこと、合わない品物を思い出しながら探していることが原因</li>
+<li>数えるのも、差の扱いを決めるのも人。表の形を整え、差のある品物に印をつけるのは機械の仕事</li>
+<li>実務は、材料を一つのフォルダに集める、数え表の下書きをつくってもらう、担当と順番を決める、帳簿との差を比べてもらう、差のある品物を三つに分けて決める、の五つ</li>
+<li>表の列と並び順をこちらから決めて渡し、帳簿の数を機械に書き換えさせず、差の理由を推測で埋めさせない</li>
+<li>まずは帳簿の在庫一覧と棚の並びのメモを一つのフォルダに入れ、Claude Code に数え表の下書きをつくってもらうところから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-brochure-catalog-records.html"><img src="../images/blog-claude-code-brochure-catalog-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeでカタログとパンフレットの版と在庫を整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-year-end-cleaning-records.html"><img src="../images/blog-claude-code-year-end-cleaning-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで年末の大掃除の記録を整える</span></a><a class="seo-related-card" href="claude-code-paper-document-digitization.html"><img src="../images/blog-claude-code-paper-document-digitization-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">業務記録・現場改善</span><span class="seo-related-title">Claude Codeで紙の書類・PDF・手書きメモをデータ化する</span></a></div>
+<p class="seo-related-more"><a href="category-operations.html">「業務記録・現場改善」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の在庫の一覧で、この記事の手順どおりに数え表をつくってみたい」「毎年使える数え表の形と頼み方の言葉を整えたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の数え表の下書きづくりまでを一緒に進めます</li>
+<li>帳簿の数を書き換えさせず、差のある品物に印をつけるだけにする頼み方の言葉を、その場で整理します</li>
+<li>来年の棚卸しでも同じ形で使えるよう、材料の集め方の簡単な決まりをご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

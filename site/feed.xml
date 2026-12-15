@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Tue, 15 Dec 2026 06:59:09 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 06:59:44 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで年末の棚卸しの数え表と「帳簿との差」の一覧をつくる！中小企業のための数える前の準備と、数えたあとに合わない品物を落ち着いて確かめるガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html</guid>
+    <pubDate>Wed, 16 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>年末の棚卸しが夜までかかり、帳簿と合わない品物の確かめに追われる中小企業向けに、Claude Codeで棚の並び順の数え表の下書きをつくり、数えた数と帳簿の数を並べて差のある品物と数え漏れに印をつける手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-year-end-stocktaking-count-sheet-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで年末年始の休み明け「仕事始めの段取り表」をつくる！中小企業のための休み前の積み残しと休み中に届く連絡を一枚に並べて、初日の朝に迷わないための準備ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html</link>
@@ -267,15 +276,6 @@
     <category>業務記録・現場改善</category>
     <description>取り置きと取り寄せの記録が品物の紙やレジ横のノートや記憶に分かれて残る中小企業の店向けに、Claude Codeで品物ごとの受けた日・お客様・受け取りの期限の一覧をそろえ、お渡しの済んだ取り置きと期限の過ぎた取り置きを見分ける材料を整える手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-item-hold-order-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで店内の清掃と当番の記録を整える！中小企業のための場所ごとの掃除した日と担当と気づいたことの一覧づくりと済んでいる清掃・間のあいた清掃を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-cleaning-duty-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-cleaning-duty-records.html</guid>
-    <pubDate>Mon, 16 Nov 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>店内の清掃の記録が当番の表や点検の紙や日報や記憶に分かれて残る中小企業向けに、Claude Codeで場所ごとの掃除した日・担当・気づいたことの一覧をそろえ、済んでいる清掃と間のあいた清掃を見分ける材料を整える手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-cleaning-duty-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

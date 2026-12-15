@@ -9,7 +9,7 @@
 - [AI研修プログラム](https://www.piste-ai.com/training.html): 従業員向け Claude Code 実践研修（全12コマ）。厚生労働省「人材開発支援助成金」の対象
 - [愛知県・西三河の中小企業向けAI導入支援](https://www.piste-ai.com/aichi.html): 地域の事業者向けの案内
 - [代表プロフィール](https://www.piste-ai.com/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））
-- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。252記事
+- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。253記事
 - [RSS](https://www.piste-ai.com/feed.xml) / [サイトマップ](https://www.piste-ai.com/sitemap.xml)
 
 ## 料金（税込）
@@ -210,6 +210,7 @@ CLAUDE.md・権限・スキル・サブエージェントなど、Claude Code �
 
 ヒヤリハット・不良品・点検・納期・外注先・仕様変更など、現場の記録を一覧にして改善につなげる方法。一覧: https://www.piste-ai.com/blog/category-operations.html
 
+- [Claude Codeで年末の棚卸しの数え表と「帳簿との差」の一覧をつくる！中小企業のための数える前の準備と、数えたあとに合わない品物を落ち着いて確かめるガイド](https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html) (2026-12-16): 年末の棚卸しが夜までかかり、帳簿と合わない品物の確かめに追われる中小企業向けに、Claude Codeで棚の並び順の数え表の下書きをつくり、数えた数と帳簿の数を並べて差のある品物と数え漏れに印をつける手順を解説します。
 - [Claude Codeで年末年始の休み明け「仕事始めの段取り表」をつくる！中小企業のための休み前の積み残しと休み中に届く連絡を一枚に並べて、初日の朝に迷わないための準備ガイド](https://www.piste-ai.com/blog/claude-code-new-year-restart-plan.html) (2026-12-15): 休み明けの初日が、たまった連絡と年末の積み残しでばたばたする中小企業向けに、Claude Codeで積み残し・休み中に届く連絡・初日の予定を一枚の段取り表に並べ、担当と締め切りの抜けに印をつける手順を解説します。
 - [Claude Codeで一年の記録から「今年の振り返り」と「来年の計画」の下書きをつくる！中小企業のための売上・日報・お客様の声を並べて、年末の一日で来年やることを決めるガイド](https://www.piste-ai.com/blog/claude-code-year-end-review-next-year-plan.html) (2026-12-14): 一年分の売上の表と日報とお客様の声が別々の場所にある中小企業向けに、Claude Codeで月ごとの表に並べ直し、大きく動いた月と繰り返す声を拾い出して、来年やることを三つに絞った計画の下書きをつくる手順を解説します。
 - [Claude Codeでベテランの頭の中にある作業のやり方を手順書の下書きにする！中小企業のための口頭の説明とメモと写真から新人さん・パートさん向けの作業手順書をつくり、現場で確かめて育てるガイド](https://www.piste-ai.com/blog/claude-code-work-manual-drafting.html) (2026-12-13): ベテランの作業のやり方が頭の中と古いメモと写真に分かれている中小企業向けに、Claude Codeで口頭の説明とメモから新人さん・パートさん向けの作業手順書の下書きをつくり、抜けや食い違いに印をつけて現場で確かめて直していく手順を解説します。
