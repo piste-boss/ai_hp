@@ -9,7 +9,7 @@
 - [AI研修プログラム](https://www.piste-ai.com/training.html): 従業員向け Claude Code 実践研修（全12コマ）。厚生労働省「人材開発支援助成金」の対象
 - [愛知県・西三河の中小企業向けAI導入支援](https://www.piste-ai.com/aichi.html): 地域の事業者向けの案内
 - [代表プロフィール](https://www.piste-ai.com/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））
-- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。253記事
+- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。254記事
 - [RSS](https://www.piste-ai.com/feed.xml) / [サイトマップ](https://www.piste-ai.com/sitemap.xml)
 
 ## 料金（税込）
@@ -146,6 +146,7 @@ CLAUDE.md・権限・スキル・サブエージェントなど、Claude Code �
 
 資金繰り・粗利・固定費・請求書・インボイス・補助金など、お金まわりの整理と判断材料づくり。一覧: https://www.piste-ai.com/blog/category-finance.html
 
+- [Claude Codeで年末の「支払い予定表」をつくる！中小企業のための休みにかかる支払日と年内に済ませる振込を一枚に並べて、払い忘れと二重払いを防ぐ準備ガイド](https://www.piste-ai.com/blog/claude-code-year-end-payment-schedule.html) (2026-12-17): 年末の振込が休みと重なり、払い忘れや二重払いが心配な中小企業向けに、Claude Codeで請求書の控えと毎月の支払いを一枚の支払い予定表の下書きにまとめ、休みに重なる支払日と二重に載った請求書に印をつける手順を解説します。
 - [Claude Codeで切手と商品券などの金券の記録を整える！中小企業のための種類ごとの買った日と残りと使った先の一覧づくりと帳簿と合う金券・確かめが要る金券を分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-postage-giftcard-records.html) (2026-11-08): 切手や商品券、プリペイドカードなどの金券を、Claude Codeで種類ごとの買った日・残り・使った先の一覧にそろえ、帳簿と合う金券と確かめが要る金券を分ける手順を中小企業向けに解説します。
 - [Claude Codeで会社カードの利用の記録を整える！中小企業のための利用ごとの使った人と目的と領収書の一覧づくりと説明のつく利用・確かめが要る利用を分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-company-card-records.html) (2026-11-05): カード会社の明細、領収書、持っている人の控えに散らばった会社カードの利用記録を、Claude Codeで利用ごとの一覧にそろえ、説明のつく利用と確かめが要る利用を分ける手順を中小企業向けに整理します。
 - [Claude Codeで外貨建ての取引の記録を整える！中小企業のための取引ごとの外貨の金額と円に直した金額と使ったレートの一覧づくりと円の金額が確かめられた取引・確かめが要る取引を分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-foreign-currency-records.html) (2026-11-04): 外貨で決めた取引の記録を、Claude Codeで取引ごとの外貨の金額・円の金額・使ったレートの一覧に整え、円の金額が確かめられた取引と確かめが要る取引を分ける手順を中小企業向けに解説。

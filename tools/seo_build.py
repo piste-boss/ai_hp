@@ -80,7 +80,7 @@ CAT_RULES = {
     "finance": [
         "cashflow", "gross-margin", "fixed-cost", "loan-repayment", "receivables", "invoice-amount",
         "invoice-registration", "denshi-chobo", "price-revision", "quote-comparison", "subsidy",
-        "new-client-credit", "ai-accounting-automation", "ai-cost-roi", "discount-records", "purchase-price", "consumables", "vehicle-cost", "utility-usage", "business-trip", "entertainment-expense", "revenue-stamp", "shipping-cost", "payment-fee", "insurance-coverage", "membership-sponsorship", "reimbursement", "fixed-asset", "lease-asset", "year-end-adjustment", "unbilled-work", "payment-terms", "deposit-records", "company-card", "foreign-currency", "postage-giftcard",
+        "new-client-credit", "ai-accounting-automation", "ai-cost-roi", "discount-records", "purchase-price", "consumables", "vehicle-cost", "utility-usage", "business-trip", "entertainment-expense", "revenue-stamp", "shipping-cost", "payment-fee", "insurance-coverage", "membership-sponsorship", "reimbursement", "fixed-asset", "lease-asset", "year-end-adjustment", "unbilled-work", "payment-terms", "deposit-records", "company-card", "foreign-currency", "postage-giftcard", "year-end-payment",
     ],
     "sales-customer": [
         "lost-deal", "dormant-customer", "complaint-first", "complaint-records", "customer-list", "survey-freetext",
@@ -200,6 +200,7 @@ TITLE_OVERRIDES = {
     "claude-code-year-end-review-next-year-plan": "Claude Codeで一年の記録から振り返りと来年の計画を下書きする",
     "claude-code-new-year-restart-plan": "Claude Codeで年末年始の休み明けの仕事始めの段取り表をつくる",
     "claude-code-year-end-stocktaking-count-sheet": "Claude Codeで年末の棚卸しの数え表と帳簿との差の一覧をつくる",
+    "claude-code-year-end-payment-schedule": "Claude Codeで年末の支払い予定表をつくり払い忘れを防ぐ",
 }
 
 def disp_w(s: str) -> float:
