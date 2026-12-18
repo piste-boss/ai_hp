@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Fri, 18 Dec 2026 06:58:29 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 19 Dec 2026 08:00:10 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで来年の「営業日カレンダー」を一枚の元表から作る！中小企業のための定休日・祝日・長期休み・社内行事をそろえ、店頭用・社内用・取引先用の表を作り分ける準備ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-next-year-business-day-calendar.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-next-year-business-day-calendar.html</guid>
+    <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>来年の営業日カレンダーで振替休日の抜けや表ごとの食い違いが心配な中小企業向けに、Claude Codeで定休日・祝日・長期休み・社内行事を一枚の元表にまとめ、店頭用・社内用・取引先用の表を作り分けて曜日の誤りに印をつける手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-next-year-business-day-calendar-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで年末年始の「休業のお知らせ」を一つの元原稿から作り分ける！中小企業のための貼り紙・取引先へのご案内・ホームページのお知らせの日付をそろえて、書き間違いと出し忘れを防ぐ準備ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-year-end-holiday-notice-drafts.html</link>
@@ -267,15 +276,6 @@
     <category>AI導入の基礎</category>
     <description>スタンプカードとポイントの記録がお客様のカードや控えのノートや特典のメモに分かれている中小企業の店向けに、Claude Codeでお客様ごとの押した日・貯まった数・特典を渡した日の一覧をそろえ、渡し済みと渡し忘れを見分ける材料を整える手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-stamp-point-card-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeでレジの釣り銭と両替の記録を整える！中小企業のための日ごとの釣り銭の準備と両替した日と数えた人の一覧づくりと締めで合っている日・合わない日を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-change-fund-exchange-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-change-fund-exchange-records.html</guid>
-    <pubDate>Thu, 19 Nov 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>釣り銭の記録が締めの紙や金庫のメモや両替の控えに分かれている中小企業の店向けに、Claude Codeで日ごとの始めた額・両替・数えた人の一覧をそろえ、締めで合っている日と合わない日を見分ける材料を整える手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-change-fund-exchange-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
