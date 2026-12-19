@@ -85,7 +85,7 @@ CAT_RULES = {
     "sales-customer": [
         "lost-deal", "dormant-customer", "complaint-first", "complaint-records", "customer-list", "survey-freetext",
         "contract-renewal", "ai-sales-email", "ai-customer-support", "ai-sns-marketing", "ai-sales-growth",
-        "ai-competitor", "promotion-campaign", "acquisition-channels", "sample-records", "customer-deposit", "prepaid-ticket",
+        "ai-competitor", "promotion-campaign", "acquisition-channels", "sample-records", "customer-deposit", "prepaid-ticket", "faq-answer-book",
     ],
     "operations": [
         "change-fund", "year-end-calendar-gift", "year-end-cleaning", "near-miss", "returns-defect", "equipment-inspection", "spec-change", "subcontractor", "license-expiry", "waste-loss",
@@ -203,6 +203,7 @@ TITLE_OVERRIDES = {
     "claude-code-year-end-payment-schedule": "Claude Codeで年末の支払い予定表をつくり払い忘れを防ぐ",
     "claude-code-year-end-holiday-notice-drafts": "Claude Codeで年末年始の休業のお知らせを作り分ける",
     "claude-code-next-year-business-day-calendar": "Claude Codeで来年の営業日カレンダーを元表から作る",
+    "claude-code-year-end-faq-answer-book": "Claude Codeで一年分のお問い合わせから答えの元帳を作る",
 }
 
 def disp_w(s: str) -> float:

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LR35246V7B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-LR35246V7B');
+  </script>
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "w54yutjekb");
+  </script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで一年分のお問い合わせから答えの元帳を作る</title>
+<meta name="description" content="同じ質問への返事が担当者ごとにばらつく中小企業向けに、Claude Codeで一年分のお問い合わせの控えからよくある質問を拾い、社長が決めた答えを一枚の元帳にそろえ、ホームページ用・店頭用・電話の手元用の下書きと食い違いの印をつける手順を解説します。">
+<meta name="keywords" content="Claude Code,よくある質問,お問い合わせ,答えの元帳,FAQ,顧客対応,年末準備,中小企業">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+pre{background:#000;padding:20px;border-radius:5px;overflow-x:auto;margin:20px 0;color:#e2e2e2;font-size:14px;line-height:1.7;}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+<!-- seo:head -->
+  <link rel="canonical" href="https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html">
+  <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
+  <meta name="author" content="石川 卓">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Codeで一年分のお問い合わせから答えの元帳を作る">
+  <meta property="og:description" content="同じ質問への返事が担当者ごとにばらつく中小企業向けに、Claude Codeで一年分のお問い合わせの控えからよくある質問を拾い、社長が決めた答えを一枚の元帳にそろえ、ホームページ用・店頭用・電話の手元用の下書きと食い違いの印をつける手順を解説します。">
+  <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html">
+  <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-year-end-faq-answer-book-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="800">
+  <meta property="og:site_name" content="Piste AI EVANGELISTS">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="article:published_time" content="2026-12-20T09:00:00+09:00">
+  <meta property="article:author" content="https://www.piste-ai.com/about.html">
+  <meta property="article:section" content="営業・顧客対応">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claude Codeで一年分のお問い合わせから答えの元帳を作る">
+  <meta name="twitter:description" content="同じ質問への返事が担当者ごとにばらつく中小企業向けに、Claude Codeで一年分のお問い合わせの控えからよくある質問を拾い、社長が決めた答えを一枚の元帳にそろえ、ホームページ用・店頭用・電話の手元用の下書きと食い違いの印をつける手順を解説します。">
+  <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-year-end-faq-answer-book-og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html"},"url":"https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html","headline":"Claude Codeで一年分のお問い合わせから「答えの元帳」を作る！中小企業のためのよくある質問を集めて、社長が決めた答えを一枚にそろえ、来年の返事のばらつきと答え直しを減らす準備ガイド","alternativeHeadline":"Claude Codeで一年分のお問い合わせから答えの元帳を作る","description":"同じ質問への返事が担当者ごとにばらつく中小企業向けに、Claude Codeで一年分のお問い合わせの控えからよくある質問を拾い、社長が決めた答えを一枚の元帳にそろえ、ホームページ用・店頭用・電話の手元用の下書きと食い違いの印をつける手順を解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-year-end-faq-answer-book-og.jpg","width":1200,"height":800},"datePublished":"2026-12-20T09:00:00+09:00","dateModified":"2026-12-20T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"営業・顧客対応","keywords":["Claude Code","よくある質問","お問い合わせ","答えの元帳","FAQ","顧客対応","年末準備","中小企業"],"wordCount":5054,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"営業・顧客対応","item":"https://www.piste-ai.com/blog/category-sales-customer.html"},{"@type":"ListItem","position":4,"name":"Claude Codeで一年分のお問い合わせから答えの元帳を作る","item":"https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html#faq","mainEntity":[{"@type":"Question","name":"お問い合わせが年に数十件の小さな会社でも役に立ちますか","acceptedAnswer":{"@type":"Answer","text":"役に立ちます。件数が少ないほど、一件ごとの答えが人の記憶に頼りがちです。数十件でも読み返すと、同じ質問が何度も来ていることに気づくことが多く、元帳一枚で答えがそろいます。"}},{"@type":"Question","name":"電話のやり取りは控えがありません。どうすればよいですか","acceptedAnswer":{"@type":"Answer","text":"まずは来年の一月から、電話を受けた人が「何を聞かれたか」だけを一行でメモする形を始めてください。今年の分は、受けた人に思い出せる範囲で書き出してもらい、回数は「多い・ときどき」の二段階で十分です。"}},{"@type":"Question","name":"答えの元帳は、どれくらいの量になりますか","acceptedAnswer":{"@type":"Answer","text":"多くの会社では、よく聞かれる質問は二十から四十ほどに収まります。まずは回数の多い上位十件だけ答えを決め、残りは年明けに少しずつ足していく進め方が続けやすいです。"}},{"@type":"Question","name":"どれくらいの時間がかかりますか","acceptedAnswer":{"@type":"Answer","text":"控えを集めて名前を伏せるのに一時間ほど、質問の拾い出しと下書きづくりは数分、答えを決める話し合いに一時間ほどが目安です。年内に元帳をつくっておくと、年明けの問い合わせから同じ答えで返せます。"}}]}]}</script>
+  <style id="seo-style">
+.seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
+.seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
+.seo-breadcrumb a:hover{text-decoration:underline}
+.seo-postmeta{font-size:13px;color:#9a9a9a;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.seo-postmeta a{color:#d4b96a;text-decoration:underline;text-underline-offset:3px}
+body > footer{color:#a9a9a9}
+.seo-keypoints{background:#232323;border-left:4px solid #c4a24e;border-radius:8px;padding:16px 20px;margin:0 0 30px}
+.seo-keypoints-title{font-weight:700;color:#d4b96a;margin:0 0 8px;font-size:15px}
+.seo-keypoints ul{margin:0 0 0 20px;padding:0}
+.seo-keypoints li{margin-bottom:4px;color:#e2e2e2;font-size:15px}
+.seo-related{margin:52px 0 12px}
+.seo-related h2{font-size:20px;color:#d4b96a;border-bottom:1px solid #3a3a3a;padding-bottom:8px;margin:0 0 16px}
+.seo-related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.seo-related-grid{grid-template-columns:1fr}}
+.seo-related-card{display:block;background:#2c2c2c;border:1px solid #444;border-radius:10px;overflow:hidden;text-decoration:none;color:#eee}
+.seo-related-card:hover{border-color:#c4a24e}
+.seo-related-card img{width:100%;height:auto;display:block;aspect-ratio:3/2;object-fit:cover}
+.seo-related-cat{display:block;font-size:11px;color:#c4a24e;padding:10px 12px 0;letter-spacing:.04em}
+.seo-related-title{display:block;font-size:14px;line-height:1.5;padding:4px 12px 12px;font-weight:600}
+.seo-related-more{margin:14px 0 0;font-size:14px}
+.seo-related-more a{color:#c4a24e}
+.seo-midcta{background:#232323;border:1px solid #c4a24e;border-radius:10px;padding:18px 22px;margin:36px 0}
+.seo-midcta p{margin:0 0 12px;color:#e2e2e2;font-size:15px;line-height:1.8}
+.seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
+.seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
+</style>
+<!-- /seo:head -->
+<link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
+</head>
+<body class="piste-theme">
+<header>
+<a href="../index.html"><img src="../images/logo.webp" alt="Piste ロゴ" width="240" height="240" loading="eager" fetchpriority="high"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap" role="main">
+<h1>Claude Codeで一年分のお問い合わせから「答えの元帳」を作る！中小企業のためのよくある質問を集めて、社長が決めた答えを一枚にそろえ、来年の返事のばらつきと答え直しを減らす準備ガイド</h1>
+<!-- seo:meta -->
+<nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-sales-customer.html">営業・顧客対応</a></nav>
+<p class="seo-postmeta"><time datetime="2026-12-20">公開日：2026年12月20日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<!-- /seo:meta -->
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-year-end-faq-answer-book.webp" alt="Claude Codeで一年分のお問い合わせから「答えの元帳」を作る！中小企業のためのよくある質問を集めて、社長が決めた答えを一枚にそろえ、来年の返事のばらつきと答え直しを減らす準備ガイド" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="800">
+</div>
+<!-- seo:points -->
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>同じ質問なのに担当者や時期によって違う答えを返していたり、ホームページのよくある質問を何年も見直していなかったりする、小売店・飲食店・美容室・工務店・町工場・事務所などの中小企業の経営者・担当者</li><li><strong>できるようになること：</strong>一年分のお問い合わせの控えからよく聞かれる質問と回数の一覧をつくり、社長が決めた答えを一枚の答えの元帳にそろえ、そこからホームページ用・店頭用・電話の手元用の下書きと、古い答えや食い違いに印がついた一覧をつくって、読み合わせてから使えるようにする</li><li><strong>必要なもの：</strong>Claude Code と、一年分のお問い合わせの控え（メール・問い合わせの記録・電話のメモ。お客様の名前や連絡先は読ませる前に伏せる）。答えを決めるのも、確かめてお客様に返すのも経営者や担当者</li></ul></div>
+<!-- /seo:points -->
+<p class="meta"></p>
+<p class="lead"><strong>2026年12月20日 ・ 読了目安 約7分</strong></p>
+<p>「同じ質問なのに、去年の春と秋で、違う答えを返していた」「駐車場や支払い方法を聞かれるたびに、だれかに確かめてから返事をしている」「ホームページのよくある質問は、三年前に書いたまま一度も見直していない」。年の瀬は、一年分のお問い合わせを読み返して、来年の返事の準備をするのにちょうどよい時期です。</p>
+<p>お問い合わせの返事がばらつく理由は、担当者の書き方が下手だからではありません。<strong>同じ質問に対する「会社としての答え」がどこにも一枚にまとまっておらず、聞かれるたびに、その場にいる人が記憶から答えを組み立てていること</strong>が、本当の原因です。答えの出どころが人の数だけあるので、言い回しだけでなく、中身まで少しずつずれていきます。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、一年分のお問い合わせの控えから「よく聞かれる質問」を拾い出し、社長が決めた答えを一枚の「答えの元帳」にそろえ、古い答えや食い違いに印をつけるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>どう答えるかを決めるのも、できた答えを確かめてお客様に返すのも、経営者や担当者であり、それを機械にさせない</strong>ということです。機械が受け持つのは、控えを読んで質問を拾い、決まった答えから下書きをつくり、食い違いを見つけるところまでです。</p>
+<p>なお、お問い合わせの返事を自動で下書きする道具どうしの連携や、苦情への最初の対応は、以前の別の記事で扱いました。今回は、<strong>一年分の質問を読み返して、来年使う答えそのものを一枚にまとめる年末の準備</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">返事がばらつく3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">返事がばらつく3つの理由</h2>
+<h3>1. 答えが、人の記憶の中にしかない</h3>
+<p>電話を受けた人、メールを返した人、店頭で答えた人が、それぞれ自分の覚えている答えを返しています。会社として「これが正しい答え」と決めた紙が、どこにもありません。</p>
+<h3>2. 途中で変わった決まりが、答えに反映されていない</h3>
+<p>支払い方法を増やした、受付の締めの時刻を変えた、送料の決まりを見直した。こうした変更があっても、よくある質問の答えは前のままになりがちです。古い答えを見たお客様から、同じ質問がもう一度届きます。</p>
+<h3>3. どの質問が多いのか、だれも数えていない</h3>
+<p>「よく聞かれる気がする」質問はあっても、一年で何回聞かれたのかは分かりません。そのため、本当に答えを用意しておくべき質問と、めったに来ない質問の区別がつきません。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-year-end-faq-answer-book-01.webp" alt="機械に任せる範囲と、人が決める範囲" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="675">
+</div>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>控えを集める</td><td>人</td><td>一年分のメール、問い合わせの記録、電話のメモを一つのフォルダに集める</td></tr><tr><td>名前を伏せる</td><td>人と機械</td><td>お客様の名前や連絡先を消してから読ませる</td></tr><tr><td>質問を拾う</td><td>機械</td><td>似た質問をまとめ、およその回数を数えて一覧にする</td></tr><tr><td>答えを決める</td><td>人</td><td>一覧を見て、会社としての答えを社長が決める</td></tr><tr><td>元帳を書く</td><td>人</td><td>決めた答えを一枚の表にまとめる</td></tr><tr><td>下書きをつくる</td><td>機械</td><td>元帳から、ホームページ用、店頭用、電話の手元用の下書きをつくる</td></tr><tr><td>食い違いに印をつける</td><td>機械</td><td>古い決まりの残り、答えどうしの矛盾、答えのない質問に印をつける</td></tr><tr><td>確かめて使う</td><td>人</td><td>下書きを読み合わせ、直してから掲載し、返事に使う</td></tr></tbody></table>
+<p>機械に任せるのは、拾い出しと下書きと印つけまでです。答えを機械に決めさせたり、できた答えを機械にそのままお客様へ返させたりはしません。</p>
+<h2 id="s3">実務5ステップ</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-year-end-faq-answer-book-02.webp" alt="実務5ステップ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="675">
+</div>
+<h3>ステップ1：一年分の控えを集め、名前を伏せる</h3>
+<p>まず、一年分のお問い合わせの控えを一つのフォルダに集めます。メールは書き出し、電話のメモは紙なら写真か手入力で、問い合わせの記録の表があればそのまま入れます。</p>
+<p>読ませる前に、お客様の名前、連絡先、住所、注文番号などは消しておきます。質問を拾うのに必要なのは「何を聞かれたか」だけで、「だれが聞いたか」は要りません。消し方に自信がなければ、Claude Code に「名前と連絡先らしい所に印をつけて」と頼み、人が確かめてから消します。</p>
+<h3>ステップ2：Claude Codeに、よくある質問を拾ってもらう</h3>
+<p>集めた控えを Claude Code に読んでもらい、質問を拾い出してもらいます。</p>
+<p>頼み方の例です。</p>
+<pre><code>このフォルダにある一年分のお問い合わせの控えを読んで、よく聞かれる質問の一覧をつくってください。
+似た聞き方の質問は一つにまとめ、それぞれ一年でおよそ何回あったかを書いてください。
+回数の多い順に並べ、それぞれに代表的な聞き方を一つ添えてください。
+控えに書かれている答えは参考として横に並べるだけにして、どれが正しいかは決めないでください。
+お客様の名前や連絡先が残っていたら、一覧には写さず「伏せ忘れあり」と印をつけてください。
+控えのファイルは書き換えず、一覧は別のファイルとして保存してください。</code></pre>
+<p>大切なのは、「正しい答えは決めないで」と言葉ではっきり伝えることです。機械に拾わせるのは質問と回数までで、答えの正しさは人が決めます。</p>
+<h3>ステップ3：社長が答えを決め、一枚の元帳にする</h3>
+<p>一覧ができたら、社長と担当者で上から順に見ていきます。回数の多い質問から、会社としての答えを決めて、表計算ソフトの一枚の表に書きます。これが「答えの元帳」です。列は次の五つで十分です。</p>
+<ul>
+<li>質問（代表的な聞き方）</li>
+<li>答え（社長が決めた中身）</li>
+<li>決めた日</li>
+<li>載せる先（ホームページ、店頭、電話の手元のどれに使うか）</li>
+<li>次に見直す時期（決まりが変わりそうな答えに書く）</li>
+</ul>
+<p>料金、送料、返品、予約の取り消しなど、お金や約束にかかわる答えは、いまの決まりの書類と見比べて、人が確かめてから書きます。機械に「たぶんこうだろう」と埋めさせないことが大切です。</p>
+<h3>ステップ4：元帳から下書きをつくり、食い違いに印をつけてもらう</h3>
+<p>元帳ができたら、もう一度 Claude Code に読んでもらい、使う場所ごとの下書きと、おかしな所の一覧をつくってもらいます。</p>
+<pre><code>このフォルダにある答えの元帳を読んで、三つの下書きをつくってください。
+一つ目はホームページのよくある質問用で、「載せる先」にホームページとある行だけを、質問と答えの形で並べてください。
+二つ目は店頭の貼り出し用で、短く大きな字で読める長さにしてください。
+三つ目は電話の手元用で、話し言葉で答えられる形にしてください。
+答えの中身は元帳に書いてあることだけを使い、書いていないことは足さないでください。
+あわせて、次のような所があれば別の一覧にしてください。
+・答えどうしで中身が食い違っている所
+・去年の控えの答えと、元帳の答えが違う所
+・よく聞かれているのに、元帳に答えがない質問
+元帳は書き換えず、下書きと一覧はそれぞれ別のファイルとして保存してください。</code></pre>
+<p>印がついた所は、人が見て元帳のほうを直します。下書きは、直した元帳から作り直します。</p>
+<h3>ステップ5：読み合わせてから使い、変わったら元帳から直す</h3>
+<p>できた下書きは、社長と担当者で読み合わせます。特にお金と期限にかかわる答えは、声に出して読み、いまの決まりの書類と見比べます。確かめが済んだら、担当者がホームページに載せ、店頭に貼り、電話の横に置きます。</p>
+<p>年の途中で決まりが変わったら、まず元帳を直し、そこから下書きを作り直してもらいます。続けるための決まりは三つだけです。</p>
+<ul>
+<li>元帳と頼み方の言葉を同じフォルダに残し、来年の年末も同じ形で読み返す</li>
+<li>答えを変えるときは、必ず元帳から直す</li>
+<li>作り直した下書きには作った日付を入れ、古いものと見分けられるようにする</li>
+</ul>
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">Claude Code を自社の業務で使い始めるなら</p><p>インストール・認証・最初の指示の出し方・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。非エンジニアの方が前提です。</p><a class="seo-midcta-btn" href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></aside>
+<!-- /seo:midcta -->
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：答えは、人が決めてから元帳に書く</h3>
+<p>機械に答えを考えさせると、もっともらしいけれど自社の決まりと違う答えが混ざることがあります。答えは社長が決め、機械には「元帳にあることだけを使う」と伝えます。</p>
+<h3>原則2：お客様の名前と連絡先は、読ませる前に伏せる</h3>
+<p>質問を拾うのに、お客様がだれかは要りません。控えは名前を伏せてから読ませ、一覧にも写させないようにします。</p>
+<h3>原則3：お客様に返すのは、必ず人が行う</h3>
+<p>ホームページに載せる、貼り出す、返事を送る作業は、下書きをつくる作業とは分けて、担当者が行います。外に出す前に、答えの中身をもう一度人の目で確かめます。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>答えまで機械に書かせる</td><td>自社の決まりと違う答えが混ざる</td><td>答えは社長が決め、機械には元帳だけを使わせる</td></tr><tr><td>名前を伏せずに読ませる</td><td>一覧にお客様の名前が残る</td><td>読ませる前に伏せ、伏せ忘れには印をつけさせる</td></tr><tr><td>回数を数えずに選ぶ</td><td>めったに来ない質問ばかり手厚くなる</td><td>一年の回数で並べ、多い順に答えを決める</td></tr><tr><td>下書きだけを手で直す</td><td>元帳と掲載の答えが食い違う</td><td>直すのは元帳、下書きはそこから作り直す</td></tr><tr><td>見直しの時期を決めない</td><td>決まりが変わっても古い答えが残る</td><td>元帳に「次に見直す時期」の列をつくる</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>よく聞かれる質問の例</th><th>元帳に足すとよい列</th></tr></thead><tbody><tr><td>小売店・雑貨店</td><td>取り置き、取り寄せ、支払い方法</td><td>取り置きの日数</td></tr><tr><td>飲食店</td><td>予約の人数、貸し切り、持ち帰り</td><td>予約の受付の締め</td></tr><tr><td>美容室・サロン</td><td>予約の取り消し、当日の空き、所要時間</td><td>取り消しの決まりの日付</td></tr><tr><td>工務店・設備の店</td><td>見積もりの日数、対応する地域</td><td>対応できる地域の範囲</td></tr><tr><td>町工場</td><td>小ロットの可否、納期の目安</td><td>受けられる数量の下限</td></tr><tr><td>事務所・士業</td><td>相談の流れ、必要な書類</td><td>持ってきてもらう書類の一覧</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>お問い合わせが年に数十件の小さな会社でも役に立ちますか</h3>
+<p>役に立ちます。件数が少ないほど、一件ごとの答えが人の記憶に頼りがちです。数十件でも読み返すと、同じ質問が何度も来ていることに気づくことが多く、元帳一枚で答えがそろいます。</p>
+<h3>電話のやり取りは控えがありません。どうすればよいですか</h3>
+<p>まずは来年の一月から、電話を受けた人が「何を聞かれたか」だけを一行でメモする形を始めてください。今年の分は、受けた人に思い出せる範囲で書き出してもらい、回数は「多い・ときどき」の二段階で十分です。</p>
+<h3>答えの元帳は、どれくらいの量になりますか</h3>
+<p>多くの会社では、よく聞かれる質問は二十から四十ほどに収まります。まずは回数の多い上位十件だけ答えを決め、残りは年明けに少しずつ足していく進め方が続けやすいです。</p>
+<h3>どれくらいの時間がかかりますか</h3>
+<p>控えを集めて名前を伏せるのに一時間ほど、質問の拾い出しと下書きづくりは数分、答えを決める話し合いに一時間ほどが目安です。年内に元帳をつくっておくと、年明けの問い合わせから同じ答えで返せます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>返事がばらつくのは、会社としての答えが一枚にまとまっておらず、聞かれるたびに記憶から答えていることが原因</li>
+<li>答えを決めるのも、確かめて返すのも人。控えから質問を拾い、元帳から下書きをつくり、食い違いに印をつけるのは機械の仕事</li>
+<li>実務は、控えを集めて名前を伏せる、質問を拾ってもらう、答えを決めて元帳にする、下書きと印つけを頼む、読み合わせてから使う、の五つ</li>
+<li>答えは人が決めてから書き、名前は読ませる前に伏せ、お客様に返すのは必ず人が行う</li>
+<li>まずは回数の多い上位十件の答えを決め、Claude Code にホームページ用の下書きをつくってもらうところから始める</li>
+</ul>
+<!-- seo:related -->
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-complaint-first-response.html"><img src="../images/blog-claude-code-complaint-first-response-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">営業・顧客対応</span><span class="seo-related-title">Claude Codeでお客様のお叱りに落ち着いて対応する</span></a><a class="seo-related-card" href="claude-code-complaint-records.html"><img src="../images/blog-claude-code-complaint-records-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">営業・顧客対応</span><span class="seo-related-title">Claude Codeで苦情・クレームの記録を整える｜中小企業向け</span></a><a class="seo-related-card" href="claude-code-customer-list-deduplication.html"><img src="../images/blog-claude-code-customer-list-deduplication-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">営業・顧客対応</span><span class="seo-related-title">Claude Codeで顧客名簿の重複と表記ゆれを整える</span></a></div>
+<p class="seo-related-more"><a href="category-sales-customer.html">「営業・顧客対応」の記事一覧を見る</a></p></section>
+<!-- /seo:related -->
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の一年分のお問い合わせで、この記事の手順どおりに答えの元帳を作ってみたい」「名前の伏せ方と、答えを足させない頼み方の言葉を整えたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の質問の拾い出しと元帳づくりまでを一緒に進めます</li>
+<li>答えを元帳だけから使い、書いていないことを足させない頼み方の言葉を、その場で整理します</li>
+<li>決まりが変わったときに、元帳から作り直す簡単な決まりをご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+<!-- seo:ctasub --><p class="seo-cta-sub"><a href="../claude-code-support.html" data-cta="end">導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+<!-- seo:floatcta -->
+<div class="float-cta" data-float-cta><a href="../#contact">導入サポートを相談する</a></div>
+<script>(()=>{const f=document.querySelector('[data-float-cta]'),c=document.querySelector('.cta,.article-cta');if(!f||!c||!('IntersectionObserver' in window))return;new IntersectionObserver(e=>f.classList.toggle('is-hidden',e[0].isIntersecting)).observe(c)})();</script>
+<!-- /seo:floatcta -->
+</body>
+</html>

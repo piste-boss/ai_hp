@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Sat, 19 Dec 2026 09:07:59 +0900</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 06:56:53 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで一年分のお問い合わせから「答えの元帳」を作る！中小企業のためのよくある質問を集めて、社長が決めた答えを一枚にそろえ、来年の返事のばらつきと答え直しを減らす準備ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html</guid>
+    <pubDate>Sun, 20 Dec 2026 09:00:00 +0900</pubDate>
+    <category>営業・顧客対応</category>
+    <description>同じ質問への返事が担当者ごとにばらつく中小企業向けに、Claude Codeで一年分のお問い合わせの控えからよくある質問を拾い、社長が決めた答えを一枚の元帳にそろえ、ホームページ用・店頭用・電話の手元用の下書きと食い違いの印をつける手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-year-end-faq-answer-book-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで来年の「営業日カレンダー」を一枚の元表から作る！中小企業のための定休日・祝日・長期休み・社内行事をそろえ、店頭用・社内用・取引先用の表を作り分ける準備ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-next-year-business-day-calendar.html</link>
@@ -267,15 +276,6 @@
     <category>AI導入の基礎</category>
     <description>冷蔵庫と冷凍庫の温度の記録が扉の表や壁のカレンダーや温度計の控えに分かれている中小企業の店向けに、Claude Codeで庫ごとの測った時刻・温度・測った人と外れたときの手当ての一覧をそろえ、範囲に収まった日と外れた日を見分ける材料を整える手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-fridge-temperature-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeでお客様のスタンプカードとポイントの記録を整える！中小企業のためのお客様ごとの押した日と貯まった数と特典を渡した日の一覧づくりと渡し済みの特典・渡し忘れの特典を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-stamp-point-card-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-stamp-point-card-records.html</guid>
-    <pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>スタンプカードとポイントの記録がお客様のカードや控えのノートや特典のメモに分かれている中小企業の店向けに、Claude Codeでお客様ごとの押した日・貯まった数・特典を渡した日の一覧をそろえ、渡し済みと渡し忘れを見分ける材料を整える手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-stamp-point-card-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

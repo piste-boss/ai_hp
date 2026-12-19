@@ -9,7 +9,7 @@
 - [AI研修プログラム](https://www.piste-ai.com/training.html): 従業員向け Claude Code 実践研修（全12コマ）。厚生労働省「人材開発支援助成金」の対象
 - [愛知県・西三河の中小企業向けAI導入支援](https://www.piste-ai.com/aichi.html): 地域の事業者向けの案内
 - [代表プロフィール](https://www.piste-ai.com/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））
-- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。256記事
+- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。257記事
 - [RSS](https://www.piste-ai.com/feed.xml) / [サイトマップ](https://www.piste-ai.com/sitemap.xml)
 
 ## 料金（税込）
@@ -189,6 +189,7 @@ CLAUDE.md・権限・スキル・サブエージェントなど、Claude Code �
 
 失注分析・休眠顧客・クレーム対応・顧客名簿・アンケートなど、売上と顧客に関わる記録の整え方。一覧: https://www.piste-ai.com/blog/category-sales-customer.html
 
+- [Claude Codeで一年分のお問い合わせから「答えの元帳」を作る！中小企業のためのよくある質問を集めて、社長が決めた答えを一枚にそろえ、来年の返事のばらつきと答え直しを減らす準備ガイド](https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html) (2026-12-20): 同じ質問への返事が担当者ごとにばらつく中小企業向けに、Claude Codeで一年分のお問い合わせの控えからよくある質問を拾い、社長が決めた答えを一枚の元帳にそろえ、ホームページ用・店頭用・電話の手元用の下書きと食い違いの印をつける手順を解説します。
 - [Claude Codeで回数券と前払いの記録を整える！中小企業のためのお客様ごとの残り回数一覧づくりと使われずに眠る回数券・よく使われる回数券を分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-prepaid-ticket-records.html) (2026-10-07): Claude Codeでレジの控え・券の半券・押印カード・予約の帳面に散らばった回数券と前払いの記録をお客様ごと券ごとにそろえ、買った回数と使った回数と残りの回数を並べて眠っている回数券とよく使われる回数券を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。
 - [Claude Codeでお客様からの預かり品の記録を整える！中小企業のための預かり品ごとの受け取り日と返却日の一覧づくりと長く留まる預かり品・すぐお返しできる預かり品を分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-customer-deposit-items-records.html) (2026-10-06): Claude Codeで預かり票の控え・荷札・作業の伝票・担当の手帳に散らばったお客様からの預かり品の記録を品物ごとにそろえ、受け取った日と作業が終わった日と返した日を並べて長く留まる預かり品とすぐお返しできる預かり品を分け、週に一度確かめる運用まで5ステップを中小企業向けに整理します。
 - [Claude Codeで見本と試供品の記録を整える！中小企業のためのお客様別の提供一覧づくりと注文につながる見本・つながらない見本を分ける判断材料整理ガイド](https://www.piste-ai.com/blog/claude-code-sample-records.html) (2026-10-04): Claude Codeで出荷の伝票・送り状の控え・営業の手帳・展示会の名簿に散らばった見本と試供品の記録をお客様ごと商品ごとにそろえ、お渡しの回数とそのあとの注文と費用を並べて注文につながる見本とつながらない見本を分け、月に一度確かめる運用まで5ステップを中小企業向けに整理します。
