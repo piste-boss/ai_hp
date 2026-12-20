@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで年末に共有フォルダの「置き場所の地図」をつくる！中小企業のための一年分のファイルの散らかりを一覧にして、来年の置き方と名前の付け方を一枚に決める準備ガイド</title>
+<meta name="description" content="共有フォルダのファイルが見つからない中小企業向けに、Claude Codeで一年分のフォルダの中身を一覧にして重なりや置き違いに印をつけ、来年の置き方と名前の付け方の決まりを一枚にまとめる手順を解説します。移す・消すは人が行います。">
+<meta name="keywords" content="Claude Code,共有フォルダ,ファイル整理,名前の付け方,置き場所,年末準備,中小企業">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Codeで年末に共有フォルダの置き場所の地図をつくる">
+<meta property="og:description" content="共有フォルダのファイルが見つからない中小企業向けに、Claude Codeで一年分のフォルダの中身を一覧にして重なりや置き違いに印をつけ、来年の置き方と名前の付け方の決まりを一枚にまとめる手順を解説します。移す・消すは人が行います。">
+<meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-year-end-shared-folder-cleanup.html">
+<meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-year-end-shared-folder-cleanup-og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+pre{background:#000;padding:20px;border-radius:5px;overflow-x:auto;margin:20px 0;color:#e2e2e2;font-size:14px;line-height:1.7;}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html"><img src="../images/logo.png" alt="Piste ロゴ"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap">
+<h1>Claude Codeで年末に共有フォルダの「置き場所の地図」をつくる！中小企業のための一年分のファイルの散らかりを一覧にして、来年の置き方と名前の付け方を一枚に決める準備ガイド</h1>
+<p class="meta"></p>
+<p class="lead"><strong>2026年12月21日 ・ 読了目安 約8分</strong></p>
+<p>「見積書の最新版がどれか分からず、同じ名前に『最新』『最新2』とついたファイルが並んでいる」「辞めた人のフォルダの中に、まだ使っている書類が入ったままになっている」「デスクトップに置いた書類を、本人が休むとだれも見つけられない」。一年たつと、会社の共有フォルダは少しずつ散らかっていきます。</p>
+<p>ファイルが見つからない理由は、担当者がだらしないからではありません。<strong>どこに何を置くか、どんな名前を付けるかという決まりが会社として一枚にまとまっておらず、置く人がその時々の判断で置き場所と名前を決めていること</strong>が、本当の原因です。置き方の決まりが人の数だけあるので、同じ種類の書類があちこちに散らばっていきます。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、一年分の共有フォルダの中身を一覧にし、散らかっている所に印をつけ、来年の置き方と名前の付け方の決まりを一枚にまとめるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>どのファイルを残すか、どこへ移すか、何を捨てるかを決めるのは経営者や担当者であり、それを機械にさせない</strong>ということです。機械が受け持つのは、フォルダを見て一覧をつくり、重なりや置き違いに印をつけ、決まりの下書きをつくるところまでです。ファイルを動かしたり消したりは、機械にさせません。</p>
+<p>なお、領収書や請求書の電子保存のためのファイル名の付け方や、紙の書類の保存期限は、以前の別の記事で扱いました。今回は、<strong>パソコンや共有フォルダにたまった一年分のファイル全体を見渡して、来年の置き方をそろえる年末の準備</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">共有フォルダが散らかる3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">共有フォルダが散らかる3つの理由</h2>
+<h3>1. 置き場所の決まりが、人の頭の中にしかない</h3>
+<p>「見積書は営業のフォルダ」「いや、お客様ごとのフォルダ」と、置く人によって考え方が違います。会社として「この種類の書類はここ」と決めた紙が、どこにもありません。</p>
+<h3>2. 名前の付け方がそろっていない</h3>
+<p>日付を前に書く人、後ろに書く人、書かない人がいます。「最新」「修正版」「確定」といった言葉が名前に入ると、どれが本当に最後の版なのか、作った本人にしか分からなくなります。</p>
+<h3>3. 片付ける時期が決まっていない</h3>
+<p>ファイルは毎日増えますが、見直す日は決まっていません。担当が変わったときや、仕事が終わったときに整理されないまま、古いフォルダが残り続けます。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>見る範囲を決める</td><td>人</td><td>共有フォルダのうち、どこまでを見てもらうかを決める</td></tr><tr><td>読ませない所を外す</td><td>人</td><td>給与、人事、お客様の個人情報が入ったフォルダを見る範囲から外す</td></tr><tr><td>一覧をつくる</td><td>機械</td><td>フォルダの形、ファイルの数、種類、最後に更新された時期を一覧にする</td></tr><tr><td>印をつける</td><td>機械</td><td>同じ名前の重なり、「最新」などの言葉、置き違いらしい所、長く使われていないフォルダに印をつける</td></tr><tr><td>決まりを決める</td><td>人</td><td>一覧を見て、来年の置き方と名前の付け方を社長と担当者が決める</td></tr><tr><td>決まりの下書き</td><td>機械</td><td>決めたことから、一枚の決まりの紙と、移す候補の一覧の下書きをつくる</td></tr><tr><td>移す・消す</td><td>人</td><td>下書きを確かめ、担当者が自分の手で移し、捨てるものを決める</td></tr></tbody></table>
+<p>機械に任せるのは、一覧と印つけと下書きまでです。ファイルを機械に移させたり、名前を変えさせたり、消させたりはしません。</p>
+<h2 id="s3">実務5ステップ</h2>
+<h3>ステップ1：見る範囲を決め、読ませないフォルダを外す</h3>
+<p>まず、共有フォルダのうち、どこまでを見てもらうかを決めます。最初は「営業」「見積もり」「お客様ごと」など、散らかりが気になっている二つか三つのフォルダで十分です。</p>
+<p>給与、人事、健康診断、お客様の個人情報がまとまったフォルダは、見る範囲から外しておきます。散らかりを見つけるのに必要なのは、フォルダの形とファイルの名前と更新の時期で、中身までは要りません。</p>
+<h3>ステップ2：Claude Codeに、フォルダの一覧と印つけを頼む</h3>
+<p>見る範囲が決まったら、Claude Code にフォルダの一覧をつくってもらいます。</p>
+<p>頼み方の例です。</p>
+<pre><code>このフォルダの中を見て、フォルダの形とファイルの一覧をつくってください。
+フォルダごとに、ファイルの数、主な種類、いちばん新しい更新の時期を書いてください。
+ファイルの中身は開かず、名前と更新の時期だけで判断してください。
+あわせて、次のような所に印をつけてください。
+・同じような名前のファイルが、別々のフォルダに置かれている所
+・名前に「最新」「修正版」「コピー」などの言葉が入っているファイル
+・一年以上更新されていないフォルダ
+・個人の名前がついたフォルダの中に、会社の書類らしいものがある所
+ファイルの移動、名前の変更、削除は一切しないでください。
+一覧は、このフォルダとは別の場所に、新しいファイルとして保存してください。</code></pre>
+<p>大切なのは、「移さない、名前を変えない、消さない」と言葉ではっきり伝えることです。機械に頼むのは、見て書き出すところまでです。</p>
+<h3>ステップ3：社長と担当者で、来年の置き方を決める</h3>
+<p>一覧ができたら、社長と担当者で印のついた所から見ていきます。そのうえで、来年の決まりを次の四つだけ決めます。</p>
+<ul>
+<li>置き場所の分け方（お客様ごとか、書類の種類ごとか）</li>
+<li>名前の付け方（例：日付を前に、次に相手、最後に書類の種類）</li>
+<li>版の書き分け（「最新」は使わず、日付か版の番号で書く）</li>
+<li>見直す時期（年末と、担当が変わったとき）</li>
+</ul>
+<p>細かい決まりを増やすと守られなくなります。最初は四つで十分です。</p>
+<h3>ステップ4：決まりの紙と、移す候補の一覧の下書きをつくってもらう</h3>
+<p>決めた四つを Claude Code に渡して、決まりの紙と、移す候補の一覧の下書きをつくってもらいます。</p>
+<pre><code>このメモにある、来年の置き方と名前の付け方の決まりを読んで、二つの下書きをつくってください。
+一つ目は、全員に配る一枚の決まりの紙です。短い言葉で、例を一つずつ添えてください。
+二つ目は、さきほどの一覧のうち、決まりに合っていないファイルの一覧です。
+いまの場所と名前、決まりに合わせた場合の置き場所と名前の候補を並べてください。
+候補はあくまで案として書き、実際の移動や名前の変更はしないでください。
+どちらとも決めかねるファイルには「人が確かめる」と印をつけてください。</code></pre>
+<p>候補の一覧は、そのまま実行するための指示書ではなく、人が確かめるための材料です。</p>
+<h3>ステップ5：担当者が確かめて自分の手で移し、年に一度見直す</h3>
+<p>候補の一覧を、ファイルをつくった担当者が上から順に確かめます。移すと決めたものは担当者が自分の手で移し、捨てるかどうか迷うものは「保留」のフォルダに入れて、年明けにもう一度見ます。消すのは、保存の決まりと照らして人が確かめてからにします。</p>
+<p>続けるための決まりは三つだけです。</p>
+<ul>
+<li>決まりの紙と頼み方の言葉を同じ場所に残し、来年の年末も同じ形で一覧をつくる</li>
+<li>担当が変わったときは、前の担当者のフォルダを一覧にしてから引き継ぐ</li>
+<li>片付けの前に、必ずフォルダ全体の控え（バックアップ）を取っておく</li>
+</ul>
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：移す・消すは、機械にさせない</h3>
+<p>まとめて移したり消したりすると、元に戻すのに手間がかかり、ほかの人が使っているファイルまで動いてしまうことがあります。機械には「見て書き出すだけ」と伝え、手を動かすのは人が行います。</p>
+<h3>原則2：中身ではなく、名前と更新の時期で見てもらう</h3>
+<p>散らかりを見つけるのに、書類の中身は要りません。給与やお客様の個人情報が入ったフォルダは見る範囲から外し、残りも「中身は開かない」と伝えます。</p>
+<h3>原則3：決まりは人が決めてから渡す</h3>
+<p>置き方の決まりを機械に考えさせると、もっともらしいけれど自社の仕事の流れに合わない形が出てくることがあります。決まりは社長と担当者で決め、機械にはそれを紙にまとめる作業だけを頼みます。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>機械にまとめて移させる</td><td>使っているファイルが見つからなくなる</td><td>候補の一覧までにして、移すのは担当者が行う</td></tr><tr><td>全部のフォルダを一度に見せる</td><td>一覧が長すぎて、だれも読まない</td><td>散らかりが気になる二つか三つのフォルダから始める</td></tr><tr><td>個人情報のフォルダまで見せる</td><td>見せる必要のない書類まで読まれる</td><td>給与、人事、お客様の個人情報は範囲から外す</td></tr><tr><td>決まりを細かくしすぎる</td><td>年明けからだれも守らない</td><td>置き場所、名前、版、見直す時期の四つだけにする</td></tr><tr><td>控えを取らずに片付ける</td><td>間違えて消したファイルが戻らない</td><td>片付けの前に、フォルダ全体の控えを取る</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>散らかりやすいファイル</th><th>決めておくとよいこと</th></tr></thead><tbody><tr><td>小売店・通販</td><td>商品の写真、値札の元データ</td><td>商品ごとのフォルダと写真の名前の付け方</td></tr><tr><td>飲食店</td><td>メニューの版、仕入れの表</td><td>メニューの版を日付で書き分ける</td></tr><tr><td>美容室・サロン</td><td>広告の画像、料金表の版</td><td>料金表は最後の版だけを決まった場所に置く</td></tr><tr><td>工務店・設備の店</td><td>図面、現場の写真、見積書</td><td>現場ごとのフォルダと、図面の版の書き方</td></tr><tr><td>町工場</td><td>図面、検査の記録、注文書</td><td>品番ごとのフォルダと、図面の改訂の書き方</td></tr><tr><td>事務所・士業</td><td>お客様ごとの書類、ひな形</td><td>ひな形の置き場所と、お客様のフォルダの分け方</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>パソコン一台で仕事をしていても役に立ちますか</h3>
+<p>役に立ちます。一人の場合こそ、置き場所の決まりが自分の頭の中にしかありません。デスクトップとダウンロードのフォルダを一覧にしてもらうだけでも、来年の置き方を決めるきっかけになります。</p>
+<h3>インターネット上の共有フォルダでも同じことができますか</h3>
+<p>パソコンと同期しているフォルダであれば、同じ頼み方で一覧をつくれます。ほかの人も使っているフォルダでは、なおさら移動や削除を機械にさせず、一覧と候補の下書きまでにしておくことが大切です。</p>
+<h3>一覧をつくるのに、どれくらいの時間がかかりますか</h3>
+<p>見る範囲を決めて読ませないフォルダを外すのに三十分ほど、一覧と印つけは数分、置き方の決まりを決める話し合いに一時間ほどが目安です。実際に移す作業は、年明けに担当者ごとに少しずつ進めても構いません。</p>
+<h3>古いファイルは消してしまってよいですか</h3>
+<p>書類には、法律や取引先との約束で残す期間が決まっているものがあります。消すかどうかは、保存の決まりと照らして人が確かめてから決めます。迷うものは「保留」のフォルダに入れておき、急いで消さないことが大切です。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>共有フォルダが散らかるのは、置き方と名前の付け方の決まりが一枚にまとまっておらず、置く人がその時々で決めていることが原因</li>
+<li>残す、移す、捨てるを決めるのは人。フォルダを見て一覧をつくり、印をつけ、決まりの下書きをつくるのは機械の仕事</li>
+<li>実務は、見る範囲を決める、一覧と印つけを頼む、来年の置き方を決める、決まりの紙と候補の一覧をつくってもらう、担当者が確かめて自分の手で移す、の五つ</li>
+<li>移す・消すは機械にさせず、中身ではなく名前と更新の時期で見てもらい、決まりは人が決めてから渡す</li>
+<li>まずは散らかりが気になるフォルダを二つ選び、Claude Code に一覧と印つけを頼むところから始める</li>
+</ul>
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自社の共有フォルダで、この記事の手順どおりに置き場所の地図をつくってみたい」「ファイルを動かさせずに一覧だけをつくらせる頼み方の言葉を整えたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初のフォルダの一覧と印つけまでを一緒に進めます</li>
+<li>移動や削除をさせず、見て書き出すだけにする頼み方の言葉を、その場で整理します</li>
+<li>来年の置き方と名前の付け方を、四つの決まりにまとめる進め方をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+</body>
+</html>

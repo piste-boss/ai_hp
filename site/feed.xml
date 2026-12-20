@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Sun, 20 Dec 2026 06:56:53 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 06:55:41 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで年末に共有フォルダの「置き場所の地図」をつくる！中小企業のための一年分のファイルの散らかりを一覧にして、来年の置き方と名前の付け方を一枚に決める準備ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-year-end-shared-folder-cleanup.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-year-end-shared-folder-cleanup.html</guid>
+    <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>共有フォルダのファイルが見つからない中小企業向けに、Claude Codeで一年分のフォルダの中身を一覧にして重なりや置き違いに印をつけ、来年の置き方と名前の付け方の決まりを一枚にまとめる手順を解説します。移す・消すは人が行います。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-year-end-shared-folder-cleanup-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで一年分のお問い合わせから「答えの元帳」を作る！中小企業のためのよくある質問を集めて、社長が決めた答えを一枚にそろえ、来年の返事のばらつきと答え直しを減らす準備ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-year-end-faq-answer-book.html</link>
@@ -267,15 +276,6 @@
     <category>AI導入の基礎</category>
     <description>天気と客数の記録が締めの紙や日報やカレンダーに分かれている中小企業の店向けに、Claude Codeで日ごとの天気・気温・客数・売上・用意した量と余った量の一覧をそろえ、天気に左右された日と左右されなかった日を見分ける材料を整える手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-weather-customer-count-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで冷蔵庫と冷凍庫の温度の記録を整える！中小企業のための庫ごとの測った時刻と温度と測った人の一覧づくりと決めた範囲に収まった日・外れた日を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-fridge-temperature-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-fridge-temperature-records.html</guid>
-    <pubDate>Sat, 21 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>冷蔵庫と冷凍庫の温度の記録が扉の表や壁のカレンダーや温度計の控えに分かれている中小企業の店向けに、Claude Codeで庫ごとの測った時刻・温度・測った人と外れたときの手当ての一覧をそろえ、範囲に収まった日と外れた日を見分ける材料を整える手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-fridge-temperature-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

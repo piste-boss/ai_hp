@@ -9,7 +9,7 @@
 - [AI研修プログラム](https://www.piste-ai.com/training.html): 従業員向け Claude Code 実践研修（全12コマ）。厚生労働省「人材開発支援助成金」の対象
 - [愛知県・西三河の中小企業向けAI導入支援](https://www.piste-ai.com/aichi.html): 地域の事業者向けの案内
 - [代表プロフィール](https://www.piste-ai.com/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））
-- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。257記事
+- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。258記事
 - [RSS](https://www.piste-ai.com/feed.xml) / [サイトマップ](https://www.piste-ai.com/sitemap.xml)
 
 ## 料金（税込）
@@ -212,6 +212,7 @@ CLAUDE.md・権限・スキル・サブエージェントなど、Claude Code �
 
 ヒヤリハット・不良品・点検・納期・外注先・仕様変更など、現場の記録を一覧にして改善につなげる方法。一覧: https://www.piste-ai.com/blog/category-operations.html
 
+- [Claude Codeで年末に共有フォルダの「置き場所の地図」をつくる！中小企業のための一年分のファイルの散らかりを一覧にして、来年の置き方と名前の付け方を一枚に決める準備ガイド](https://www.piste-ai.com/blog/claude-code-year-end-shared-folder-cleanup.html) (2026-12-21): 共有フォルダのファイルが見つからない中小企業向けに、Claude Codeで一年分のフォルダの中身を一覧にして重なりや置き違いに印をつけ、来年の置き方と名前の付け方の決まりを一枚にまとめる手順を解説します。移す・消すは人が行います。
 - [Claude Codeで来年の「営業日カレンダー」を一枚の元表から作る！中小企業のための定休日・祝日・長期休み・社内行事をそろえ、店頭用・社内用・取引先用の表を作り分ける準備ガイド](https://www.piste-ai.com/blog/claude-code-next-year-business-day-calendar.html) (2026-12-19): 来年の営業日カレンダーで振替休日の抜けや表ごとの食い違いが心配な中小企業向けに、Claude Codeで定休日・祝日・長期休み・社内行事を一枚の元表にまとめ、店頭用・社内用・取引先用の表を作り分けて曜日の誤りに印をつける手順を解説します。
 - [Claude Codeで年末年始の「休業のお知らせ」を一つの元原稿から作り分ける！中小企業のための貼り紙・取引先へのご案内・ホームページのお知らせの日付をそろえて、書き間違いと出し忘れを防ぐ準備ガイド](https://www.piste-ai.com/blog/claude-code-year-end-holiday-notice-drafts.html) (2026-12-18): 年末年始の休業のお知らせで日付の書き間違いや出し忘れが心配な中小企業向けに、Claude Codeで休みの日付を一枚の元原稿にまとめ、貼り紙・取引先へのご案内・ホームページのお知らせの下書きを作り分けて食い違いに印をつける手順を解説します。
 - [Claude Codeで年末の棚卸しの数え表と「帳簿との差」の一覧をつくる！中小企業のための数える前の準備と、数えたあとに合わない品物を落ち着いて確かめるガイド](https://www.piste-ai.com/blog/claude-code-year-end-stocktaking-count-sheet.html) (2026-12-16): 年末の棚卸しが夜までかかり、帳簿と合わない品物の確かめに追われる中小企業向けに、Claude Codeで棚の並び順の数え表の下書きをつくり、数えた数と帳簿の数を並べて差のある品物と数え漏れに印をつける手順を解説します。
