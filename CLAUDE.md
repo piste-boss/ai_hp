@@ -163,6 +163,8 @@ SEOの後処理が組み込まれていないため、**新しい記事ほど検
   （1時間でできるのはインストール・認証・最初の指示・安全な設定まで。業務への組み込みは継続プラン）。
   クリックは GA4 / Clarity のイベント `support_page_click`（`cta_position` = mid / end）で計測する（`site/js/analytics.js`）。
   背景: 記事流入 4 週 618 セッションに対し、同ページへの到達が 2 週で 0。記事から同ページへのリンクが 1 本もなかった（`20261123_seo_check.md`）。
+- **AI 研修のページ（`/training`）への導線**（2026-12-21）。`tools/seo_build.py` が末尾相談枠の `seo:ctasub` の中に「AI研修プログラム（全12コマ・助成金の対象）」のリンクを生成する（手で書かない。助成金記事は相談枠そのものが研修ページ行きなので対象外）。
+  クリックは GA4 / Clarity のイベント `training_page_click` で計測する。`cta_kind` はこの自動リンクを除いて相談枠の行き先を判定する。
 - 自社フォーム行きの相談枠の料金は「1時間 ¥10,000（税込）」。ココナラの出品料金（税込3,000円）は**ココナラへ送る枠にだけ**書く。seo_build.py が旧表記を置き換える。
 - スマホ（767px 以下）は記事の画面下に相談ボタンを常時表示する。`tools/seo_build.py` の `float_cta_block` が全記事に生成し（遷移先と文言は記事末尾の相談枠に合わせる。ココナラ記事はココナラ、それ以外は `/#contact`「導入サポートを相談する」）、見た目は `site/css/blog-accessibility.css`。末尾の相談枠が画面に入ると隠れる（2026-09-30）。
 - Google Fonts はスマホでは読み込まない。`tools/release_build.py` が公開時に `media="(min-width: 768px)"` を付ける（Noto Sans JP 約700KB が描画を止めていたため。2026-09-30）。記事の head に Google Fonts を書き足しても自動で同じ扱いになる。
@@ -236,7 +238,7 @@ GA4/Clarity・canonical・OGP・Article(BlogPosting)・BreadcrumbList（4階層�
 
 ---
 
-- Clarity 日次採取: `python3 tools/clarity_export.py`（スキル `piste-ai-clarity-save`、スキルマネージャーで毎日 data-collector が実行）→ `audit/clarity/`。API 上限 10回/日・1回の実行で5回消費。トークンは `~/.claude/credentials/clarity_piste_ai_token.json`
+- Clarity 日次採取: `python3 tools/clarity_export.py`（スキル `piste-ai-clarity-save`、スキルマネージャーで毎日 data-collector が実行）→ `audit/clarity/`。**2026-12-21 から launchd `com.ishikawa.piste-ai-clarity`（毎朝 06:40、`~/.claude/scripts/piste_ai_clarity/run.sh`、ログ `~/Library/Logs/piste_ai_clarity.log`）でも毎日実行する**（「おはよう」を実行しなかった 12/11〜12/20 の 10 日分が欠損したため。当日分が取得済みなら SKIP するので二重に実行しても API は消費しない）。API 上限 10回/日・1回の実行で5回消費。トークンは `~/.claude/credentials/clarity_piste_ai_token.json`
 
 ## 効果測定の注意
 
@@ -258,3 +260,21 @@ GA4/Clarity・canonical・OGP・Article(BlogPosting)・BreadcrumbList（4階層�
 **2026-10-08〜10-10（JST 朝）にも再発**: `/sync-blog`（`~/.claude/commands/ai-hp-blog.md`）の Step 7 が `netlify deploy --prod --dir=.` のままだったため。10/8 にクロールされた3記事（insurance-coverage / membership-sponsorship / reimbursement）は Google が `.html` を正規 URL に取った（`20261015_aio_check.md` 3-3 章）。10/15 にスキルの Step 7 を release_build → verify_release → release/public デプロイに修正。
 
 AIO の要点・米国調査・構造化データ・残タスクは `20260910_aio_guide.html`（アーティファクト <https://claude.ai/code/artifact/f168e2ce-2df1-435e-9d07-d66956fd9308>）。
+
+## 新規記事のテーマ（2026-12-21）
+
+- 流入（Search Console のクリック・Clarity のセッションとも）の約 9 割はツール連携記事。テーマ未指定の日は月・水・金・日をツール連携にする（`/coconala-blog` の「テーマの配分」）。未執筆のツールは `ブログ/連携記事_未執筆ツール.md`。
+- 公開前に必ず `git fetch` し、本番の sitemap の URL 数とローカルのビルド結果（`audit/20260910/release/public/sitemap.xml`）が食い違っていないか確かめる。クラウド側で公開された記事がローカルの main に入っていないまま公開すると、その記事が本番から消える（12/21 に 3 本の差を公開前に検出）。
+
+## Clarity 採取の GAS 版（2026-12-21 作成）
+
+- 採取の本体は GAS。毎朝 6 時台に `runDaily` が動き、スプレッドシート「piste-ai.com Clarity 日次データ」（boss112030 所有）に書く:
+  <https://docs.google.com/spreadsheets/d/1QqJd5L2ojjDB_LYS2uAl8qB96x_616VhKAZoauZnpTE/edit>
+  - `daily`（`audit/clarity/daily_metrics.csv` と同じ列）／`detail`（URL・デバイス・チャネル・参照元の内訳）／`log`
+- スクリプト（シートに紐づく Apps Script）: scriptId `1fMoc3KPaNDiPTcpJGaF65sc9zHFjNEXHoAS3fYjNjeD5qXqIv_tpgdTU`。原本は `tools/gas/clarity_export.gs`。
+  トークンはスクリプト プロパティ `CLARITY_TOKEN`。`setup` は 12/21 16:59 に実行済み
+- Mac 側の launchd ジョブ `com.ishikawa.piste-ai-clarity` は 07:30 に `tools/clarity_sheet_sync.py` でシートを CSV に写すだけ（API は呼ばない）。
+  シートに今日の行がないときだけ、予備として `tools/clarity_export.py` で採取する
+- **API 上限（10回/日）は GAS とローカルで共通。** 手動で `clarity_export.py --force` を使うと GAS の分と合わせて上限に達する
+- 日次の md レポート（`audit/clarity/YYYYMMDD_piste_ai_clarity.md`）は GAS 版では作られない。内訳は `detail` シートを読む
+- スクリプトの更新は Apps Script API（`~/.claude/credentials/google_script_boss_token.json`）で `projects.updateContent`。clasp は pistei.com2019 でログインしているため使えない

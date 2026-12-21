@@ -335,6 +335,7 @@ body > footer{color:#a9a9a9}
 .seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
 .seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
 .seo-cta-sub{margin:14px 0 0;font-size:15px}
+.seo-cta-training{margin-top:8px;font-size:14px}
 .seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
 </style>"""
 
@@ -689,6 +690,7 @@ def link_toc(body: str) -> str:
 # Clarity（10/26〜11/22）で記事流入 618 セッションに対し /claude-code-support への到達が 2 週で 0。
 # 記事から同ページへのリンクが 1 本もなく、相談ボタンは末尾（本文の 93〜96% 地点）の /#contact だけだった。
 SUPPORT_HREF = "../claude-code-support.html"
+TRAINING_HREF = "../training.html"
 SUPPORT_PRICE = "1時間 ¥10,000（税込）"
 CTA_OPEN_RE = re.compile(r'<(div|section) class="(?:cta|article-cta)(?:\s[^"]*)?"[^>]*>')
 SKIP_H2_RE = re.compile(r"目次|よくある|FAQ|まとめ|導入サポート|関連記事|相談|お問い合わせ|おわりに")
@@ -711,6 +713,8 @@ def cta_kind(body: str) -> str:
     """相談枠の遷移先: coconala / training / contact"""
     sp = cta_span(body)
     seg = body[sp[0]:sp[1]] if sp else ""
+    # 自動で足す補助リンク（研修ページ行きを含む）は判定に入れない
+    seg = re.sub(r"<!-- seo:ctasub -->.*?<!-- /seo:ctasub -->", "", seg, flags=re.S)
     if "coconala.com" in seg:
         return "coconala"
     if "training" in seg:  # 助成金記事は AI 研修ページへ送る
@@ -743,7 +747,10 @@ def normalize_cta_price(body: str) -> str:
 
 def cta_sub_block() -> str:
     return (f'<!-- seo:ctasub --><p class="seo-cta-sub"><a href="{SUPPORT_HREF}" data-cta="end">'
-            "導入サポートの内容と料金を見る</a></p><!-- /seo:ctasub -->")
+            "導入サポートの内容と料金を見る</a></p>"
+            # 研修ページへの導線（2026-12-21）。記事から /training へのリンクが助成金記事にしかなく、流入が 0 だった
+            f'<p class="seo-cta-sub seo-cta-training">社員にまとめて教えたい場合は <a href="{TRAINING_HREF}" data-cta="end">'
+            "AI研修プログラム（全12コマ・助成金の対象）</a></p><!-- /seo:ctasub -->")
 
 
 def add_cta_sub(body: str) -> str:

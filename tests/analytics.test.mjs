@@ -42,3 +42,14 @@ test('blog CTA clicks to the support page are counted with their position only',
   assert.equal(hits[0][2].cta_position, 'mid');
   assert.equal(hits[1][2].cta_position, undefined);
 });
+test('blog CTA clicks to the training page are counted separately', () => {
+  const e = environment('www.piste-ai.com');
+  vm.runInContext(code, e.sandbox);
+  const anchor = (href, position) => ({ href, getAttribute: name => (name === 'data-cta' ? position : null) });
+  e.listeners.click({ target: { closest: () => anchor('https://www.piste-ai.com/training', 'end') } });
+  e.listeners.click({ target: { closest: () => anchor('https://www.piste-ai.com/claude-code-support', 'end') } });
+  const hits = e.sandbox.dataLayer.filter(x => x[1] === 'training_page_click');
+  assert.equal(hits.length, 1);
+  assert.equal(hits[0][2].cta_position, 'end');
+  assert.equal(e.sandbox.dataLayer.filter(x => x[1] === 'support_page_click').length, 1);
+});
