@@ -105,6 +105,7 @@ def categorize(slug: str) -> str:
 
 # ---------------------------------------------------------------- 短縮タイトル
 TITLE_OVERRIDES = {
+    "claude-code-king-of-time-integration": "Claude Code×KING OF TIME連携｜勤怠の締め作業",
     # 自動短縮で意味が落ちるものは手で指定
     "ai-training-subsidy-guide": "中小企業のAI研修に使える助成金｜助成率・要件・申請の流れ",
     "claude-code-change-fund-exchange-records": "Claude Codeで釣り銭と両替の記録を整える｜中小企業向け",
@@ -334,6 +335,12 @@ body > footer{color:#a9a9a9}
 .seo-midcta p.seo-midcta-lead{font-weight:700;color:#d4b96a;margin:0 0 6px;font-size:16px}
 .seo-midcta a.seo-midcta-btn{display:inline-block;background:#c4a24e;color:#1a1a1a;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
 .seo-midcta a.seo-midcta-btn:hover{background:#d4b96a}
+.seo-midcta-actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px}
+.seo-midcta a.seo-midcta-line{display:inline-block;background:#06c755;color:#10240f;font-weight:700;padding:10px 22px;border-radius:999px;text-decoration:none;font-size:15px;margin:0}
+.seo-midcta a.seo-midcta-line:hover{background:#2fd873}
+.seo-midcta p.seo-midcta-more{margin:0;font-size:14px}
+.seo-midcta p.seo-midcta-more a{color:#d4b96a;text-decoration:underline;text-underline-offset:4px;margin:0;font-size:14px}
+@media(max-width:480px){.seo-midcta-actions a{flex:1 1 100%;text-align:center}}
 .seo-cta-sub{margin:14px 0 0;font-size:15px}
 .seo-cta-training{margin-top:8px;font-size:14px}
 .seo-cta-sub a{display:inline!important;background:none!important;padding:0!important;margin:0!important;border:0!important;color:inherit!important;text-decoration:underline!important;text-underline-offset:4px;font-weight:700}
@@ -691,6 +698,8 @@ def link_toc(body: str) -> str:
 # 記事から同ページへのリンクが 1 本もなく、相談ボタンは末尾（本文の 93〜96% 地点）の /#contact だけだった。
 SUPPORT_HREF = "../claude-code-support.html"
 TRAINING_HREF = "../training.html"
+CONTACT_HREF = "../#contact"
+LINE_HREF = "https://lin.ee/Pul5f6V"
 SUPPORT_PRICE = "1時間 ¥10,000（税込）"
 CTA_OPEN_RE = re.compile(r'<(div|section) class="(?:cta|article-cta)(?:\s[^"]*)?"[^>]*>')
 SKIP_H2_RE = re.compile(r"目次|よくある|FAQ|まとめ|導入サポート|関連記事|相談|お問い合わせ|おわりに")
@@ -784,7 +793,12 @@ def midcta_block(a: Article, kind: str) -> str:
     return ("<!-- seo:midcta -->\n"
             f'<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内">'
             f'<p class="seo-midcta-lead">{esc(lead)}</p><p>{esc(text)}</p>'
-            f'<a class="seo-midcta-btn" href="{SUPPORT_HREF}" data-cta="mid">導入サポートの内容と料金を見る</a></aside>\n'
+            # 無料相談と LINE（2026-12-21）。記事流入 488 に対し /#contact への移動が 3。相談ボタンは末尾（91% 地点）にしかなく、
+            # 平均スクロール 55% の読者に届いていなかった。記事ページには LINE の入口もなかった。
+            '<p>ご相談は無料です。フォームでも LINE でも受け付けています。</p>'
+            f'<div class="seo-midcta-actions"><a class="seo-midcta-btn" href="{CONTACT_HREF}" data-cta="mid">無料で相談する</a>'
+            f'<a class="seo-midcta-line" href="{LINE_HREF}" target="_blank" rel="noopener" data-cta="mid">LINEで相談する</a></div>'
+            f'<p class="seo-midcta-more"><a href="{SUPPORT_HREF}" data-cta="mid">導入サポートの内容と料金を見る</a></p></aside>\n'
             "<!-- /seo:midcta -->\n")
 
 

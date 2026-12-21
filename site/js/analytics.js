@@ -21,7 +21,7 @@
   heatmap.async = true;
   heatmap.src = 'https://www.clarity.ms/tag/w54yutjekb';
   document.head.append(heatmap);
-  const allowed = new Set(['generate_lead', 'line_click', 'coconala_click', 'begin_checkout', 'support_page_click', 'training_page_click']);
+  const allowed = new Set(['generate_lead', 'line_click', 'coconala_click', 'begin_checkout', 'support_page_click', 'training_page_click', 'contact_click']);
   window.pisteTrack = (name, parameters = {}) => {
     if (!allowed.has(name)) return;
     const safe = { page_location: cleanLocation };
@@ -35,12 +35,15 @@
     if (!anchor) return;
     let url;
     try { url = new URL(anchor.href); } catch { return; }
-    if (['lin.ee', 'line.me'].includes(url.hostname)) window.pisteTrack('line_click');
+    if (['lin.ee', 'line.me'].includes(url.hostname)) window.pisteTrack('line_click', { cta_position: anchor.getAttribute?.('data-cta') });
     else if (url.hostname === 'coconala.com') window.pisteTrack('coconala_click');
     else if (url.hostname === 'buy.stripe.com') window.pisteTrack('begin_checkout');
     // 記事の案内枠（data-cta="mid" / "end"）から導入サポートのページへ進んだクリック
     else if (url.hostname === location.hostname && /^\/claude-code-support(\.html)?$/.test(url.pathname) && location.pathname !== url.pathname)
       window.pisteTrack('support_page_click', { cta_position: anchor.getAttribute?.('data-cta') });
+    // お問い合わせ欄（トップの #contact）へ進んだクリック。記事の案内枠からは cta_position が付く
+    else if (url.hostname === location.hostname && url.pathname === '/' && url.hash === '#contact')
+      window.pisteTrack('contact_click', { cta_position: anchor.getAttribute?.('data-cta') });
     // 記事の相談枠から AI 研修のページへ進んだクリック
     else if (url.hostname === location.hostname && /^\/training(\.html)?$/.test(url.pathname) && location.pathname !== url.pathname)
       window.pisteTrack('training_page_click', { cta_position: anchor.getAttribute?.('data-cta') });

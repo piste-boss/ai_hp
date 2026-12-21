@@ -1,0 +1,1 @@
+{"target": "KING OF TIME を使っていて、締め日の打刻漏れ確認や残業・有休のチェックを手作業で行っている中小企業の労務担当", "outcome": "月別データ・日別データの CSV から打刻漏れ・残業の超過・有休の取得状況を一覧にでき、CSV と WebAPI のどちらで始めるかを判断できる", "requirement": "Claude Code と、KING OF TIME から書き出した月別データ・日別データ（CSV）"}

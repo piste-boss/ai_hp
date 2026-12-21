@@ -257,3 +257,4 @@
 | 2026-12-10 | Claude Codeで店の初売りの福袋の記録を整える！中小企業のための袋ごとの中身と値段と作った数と売れた数の一覧づくりと売り切れた袋・売れ残った袋を分ける判断材料整理ガイド | claude-code-lucky-bag-records.md |
 | 2026-12-11 | Claude Codeで店の年末に配るカレンダーと粗品の記録を整える！中小企業のための品ごとの作った数と配った先と残った数の一覧づくりと足りた品・余った品を分ける判断材料整理ガイド | claude-code-year-end-calendar-gift-records.md |
 | 2026-12-14 | Claude Codeで一年の記録から「今年の振り返り」と「来年の計画」の下書きをつくる！中小企業のための売上・日報・お客様の声を並べて、年末の一日で来年やることを決めるガイド | claude-code-year-end-review-next-year-plan.md |
+| 2026-12-21 | Claude Code × KING OF TIME連携で勤怠の締め作業を軽くする｜打刻漏れ・残業・有休の確認手順 | claude-code-king-of-time-integration.md |

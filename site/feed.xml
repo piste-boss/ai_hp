@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Mon, 21 Dec 2026 13:18:40 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 21 Dec 2026 17:16:53 +0900</lastBuildDate>
+  <item>
+    <title>Claude Code × KING OF TIME連携で勤怠の締め作業を軽くする｜打刻漏れ・残業・有休の確認手順</title>
+    <link>https://www.piste-ai.com/blog/claude-code-king-of-time-integration.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-king-of-time-integration.html</guid>
+    <pubDate>Mon, 21 Dec 2026 09:00:00 +0900</pubDate>
+    <category>ツール連携</category>
+    <description>Claude CodeとKING OF TIMEを組み合わせ、月別データ・日別データのCSVから打刻漏れ・残業の超過・有休の取得状況を確認する手順を解説。CSVを渡す方法とWebAPIを使う方法の違い、利用禁止時間帯などの注意点も紹介します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-king-of-time-integration-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで年末に共有フォルダの「置き場所の地図」をつくる！中小企業のための一年分のファイルの散らかりを一覧にして、来年の置き方と名前の付け方を一枚に決める準備ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-year-end-shared-folder-cleanup.html</link>
@@ -267,15 +276,6 @@
     <category>AI導入の基礎</category>
     <description>防犯カメラの記録が録画機や業者の控えや記憶に分かれている中小企業向けに、Claude Codeでカメラごとの映る範囲と映像の残る日数、見返した日と理由と見た人の一覧をそろえ、理由の残っている見返しと残っていない見返しを見分ける手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-security-camera-footage-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで天気と客数の記録を整える！中小企業のための日ごとの天気と気温と客数と売上の一覧づくりと天気に左右された日・左右されなかった日を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html</guid>
-    <pubDate>Sun, 22 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>天気と客数の記録が締めの紙や日報やカレンダーに分かれている中小企業の店向けに、Claude Codeで日ごとの天気・気温・客数・売上・用意した量と余った量の一覧をそろえ、天気に左右された日と左右されなかった日を見分ける材料を整える手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-weather-customer-count-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

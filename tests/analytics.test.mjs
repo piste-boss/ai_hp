@@ -53,3 +53,15 @@ test('blog CTA clicks to the training page are counted separately', () => {
   assert.equal(hits[0][2].cta_position, 'end');
   assert.equal(e.sandbox.dataLayer.filter(x => x[1] === 'support_page_click').length, 1);
 });
+test('clicks to the contact section and LINE are counted with their position only', () => {
+  const e = environment('www.piste-ai.com');
+  vm.runInContext(code, e.sandbox);
+  const anchor = (href, position) => ({ href, getAttribute: name => (name === 'data-cta' ? position : null) });
+  e.listeners.click({ target: { closest: () => anchor('https://www.piste-ai.com/#contact', 'mid') } });
+  e.listeners.click({ target: { closest: () => anchor('https://www.piste-ai.com/#plans', 'mid') } });
+  e.listeners.click({ target: { closest: () => anchor('https://lin.ee/Pul5f6V', 'mid') } });
+  const contact = e.sandbox.dataLayer.filter(x => x[1] === 'contact_click');
+  assert.equal(contact.length, 1);
+  assert.equal(contact[0][2].cta_position, 'mid');
+  assert.equal(e.sandbox.dataLayer.filter(x => x[1] === 'line_click')[0][2].cta_position, 'mid');
+});
