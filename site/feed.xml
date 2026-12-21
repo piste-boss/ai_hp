@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Mon, 21 Dec 2026 17:16:53 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 06:58:03 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで仕事始めの「社長の年頭あいさつ」の原稿をつくる！中小企業のための一年の出来事のメモを三分の話にまとめ、社員に伝わる言葉へ整える準備ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-new-year-speech-draft.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-new-year-speech-draft.html</guid>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>仕事始めの朝に何を話すか毎年迷う中小企業の社長向けに、Claude Codeで一年の出来事のメモを整理し、三分ほどで話せる年頭あいさつの原稿の下書きにまとめる手順を解説します。何を伝えるか、だれに感謝するか、何を約束するかは社長が決めます。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-new-year-speech-draft-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Code × KING OF TIME連携で勤怠の締め作業を軽くする｜打刻漏れ・残業・有休の確認手順</title>
     <link>https://www.piste-ai.com/blog/claude-code-king-of-time-integration.html</link>
@@ -267,15 +276,6 @@
     <category>AI導入の基礎</category>
     <description>閉めるときの確かめが壁の紙や記憶に分かれている中小企業向けに、Claude Codeで日ごとの確かめた場所と時刻と確かめた人の一覧をそろえ、確かめの済んだ日と抜けのあった日を見分ける手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-closing-lockup-fire-check-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで防犯カメラの映像の記録を整える！中小企業のためのカメラごとの映る範囲と残る日数と見返した日の一覧づくりと理由の残っている見返し・残っていない見返しを分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-security-camera-footage-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-security-camera-footage-records.html</guid>
-    <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>防犯カメラの記録が録画機や業者の控えや記憶に分かれている中小企業向けに、Claude Codeでカメラごとの映る範囲と映像の残る日数、見返した日と理由と見た人の一覧をそろえ、理由の残っている見返しと残っていない見返しを見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-security-camera-footage-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
