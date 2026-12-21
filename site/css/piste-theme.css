@@ -1,53 +1,46 @@
 /* Common navigation and primary actions */
 body.piste-theme {
-  --sky: #006dc7;
-  --navy: #102e50;
-  --line-blue: #d4e6f2;
-  --action: linear-gradient(110deg, #0765d3, #0080b7);
-  --black: #080f1b;
-  --dark: #122030;
-  --gold: #83ddff;
-  --gold-light: #bcefff;
-  --gold-dark: #09689c;
-  --paper: white;
-  --mist: #f1f9fe;
-  --line: var(--line-blue);
-  --ink: var(--navy);
-  --graphite: #233f5b;
-  --muted: #4c667e;
-}
-body.piste-theme:is(.redesign-home, :has(.page-hero, .training-doc-hero)) {
-  --black: #fff;
-  --dark: var(--mist);
+  /* Piste mark: charcoal peaks and gold arcs. Darker gold for small type. */
+  --ink: #1c1c1c;
+  --black: var(--ink);
+  --dark: #262522;
+  --gold: #cca74d;
+  --gold-light: #f4da96;
+  --gold-dark: #805c14;
+  --line: #e5dece;
+  --graphite: #393731;
+  --muted: #635f56;
   --text: var(--graphite);
-  --gold: var(--sky);
-  --gold-light: #c6f3ff;
-  --gold-dark: #0065ae;
+  --text-light: var(--muted);
+  --paper: #fff;
+  --mist: #faf8f3;
+  --action: var(--ink);
+  --brass: linear-gradient(105deg, #dfc173, var(--gold));
   background: white;
   color: var(--ink);
 }
 .piste-theme ::selection {
-  background: #c1efff;
-  color: var(--navy);
+  background: #f8e4ae;
+  color: var(--ink);
 }
 .piste-theme :is(a, button, summary):focus-visible {
-  outline: 3px solid #139ed8;
+  outline: 3px solid #996e18;
   outline-offset: 4px;
 }
 .piste-theme > header,
 .piste-theme .header,
 .piste-theme .header.scrolled {
   background: rgba(255, 255, 255, 0.97);
-  border-bottom: 1px solid var(--line-blue);
+  border-bottom: 1px solid var(--line);
   backdrop-filter: blur(16px);
   box-shadow: none;
 }
 .piste-theme header nav a,
 .piste-theme .header.scrolled .header-nav {
-  color: var(--navy);
+  color: var(--ink);
 }
 .piste-theme header nav a:hover {
-  color: var(--sky);
+  color: var(--gold-dark);
 }
 .piste-theme header img {
   width: 44px;
@@ -59,45 +52,51 @@ body.piste-theme:is(.redesign-home, :has(.page-hero, .training-doc-hero)) {
   color: white;
   border: 0;
   border-radius: 40px;
-  box-shadow: 0 6px 18px #0574bb20;
+  box-shadow: 0 6px 18px #39290d1c;
 }
 .piste-theme .header-cta {
   background: var(--action) !important;
   color: white !important;
   border-radius: 40px;
 }
+.redesign-home.piste-theme :is(.rd-hero, .contact-form) .btn-primary {
+  background: var(--brass);
+  color: var(--ink);
+  box-shadow: 0 6px 18px #8a63142b;
+}
+.redesign-home .header-cta svg { color: var(--gold-light); }
 .piste-theme :is(.btn-primary, .header-cta):hover {
-  background: #0058ae !important;
+  background: #73500e !important;
   color: white !important;
-  box-shadow: 0 8px 22px #0574bb33;
+  box-shadow: 0 8px 22px #39290d2e;
 }
 .piste-theme .hamburger span {
-  background: var(--navy);
+  background: var(--ink);
 }
 .piste-theme .mobile-nav {
   background: white;
-  color: var(--navy);
+  color: var(--ink);
 }
 .piste-theme .mobile-nav a {
-  border-color: var(--line-blue);
-  color: var(--navy);
+  border-color: var(--line);
+  color: var(--ink);
 }
 .piste-theme :is(.header-subsidy, .mobile-subsidy) {
-  background: #d9f3ff;
+  background: #fbefcd;
   box-shadow: none;
 }
 .piste-theme :is(.training-doc-hero, .page-hero) {
-  background: linear-gradient(120deg, #e5f4ff, #f5fbff 48%, #daf7fa);
-  border-bottom: 1px solid var(--line-blue);
+  background: linear-gradient(120deg, #faf6e9, #fffefa 48%, #f9edcb);
+  border-bottom: 1px solid var(--line);
 }
 .piste-theme .training-doc-hero::after {
   background: none;
 }
 .piste-theme :is(.training-doc-title, .page-hero h1, .blog-body h3) {
-  color: var(--navy) !important;
+  color: var(--ink) !important;
 }
 .piste-theme :is(.training-doc-eyebrow, .training-doc-title span, .page-hero .section-title) {
-  color: var(--sky) !important;
+  color: var(--gold-dark) !important;
 }
 .piste-theme .training-doc-lead {
   color: var(--muted) !important;
@@ -106,13 +105,17 @@ body.piste-theme:is(.redesign-home, :has(.page-hero, .training-doc-hero)) {
   color: var(--muted);
 }
 .piste-theme .blog-body .blog-date {
-  color: var(--sky);
+  color: var(--gold-dark);
+}
+.piste-theme .page-hero + .container > p:first-child {
+  margin-top: 36px;
+  color: var(--graphite) !important;
 }
 .piste-theme .tokusho-table tr {
   border-color: var(--line);
 }
 .piste-theme :is(.training-doc-body h2, .policy-section h2) {
-  border-color: var(--sky);
+  border-color: var(--gold-dark);
 }
 .piste-theme .training-doc-body {
   max-width: 1000px;
@@ -124,64 +127,140 @@ body.piste-theme:is(.redesign-home, :has(.page-hero, .training-doc-hero)) {
   border-radius: 12px;
 }
 .piste-theme footer {
-  background: #102e50;
-  border-top: 1px solid #355571;
-  color: #c5ddec;
+  background: var(--ink);
+  border-top: 1px solid #454037;
+  color: #e4dfd4;
 }
 .piste-theme footer :is(p, a) {
-  color: #c5ddec;
+  color: #e4dfd4;
 }
 .piste-theme footer a:hover {
-  color: #89efff;
+  color: var(--gold-light);
 }
 .piste-theme .blog-card {
-  border: 1px solid var(--line-blue);
+  background: white;
+  border: 1px solid var(--line);
   border-radius: 14px;
-  box-shadow: 0 8px 26px #1443760b;
+  box-shadow: 0 8px 26px #3326080b;
 }
 .piste-theme .blog-card:hover {
-  border-color: #75c6ed;
-  box-shadow: 0 12px 30px #006ab415;
+  border-color: var(--gold);
+  box-shadow: 0 12px 30px #49300515;
 }
 .piste-theme .cat-nav a {
   border-radius: 25px;
   background: white;
-  border-color: #9bc7e3;
-  color: var(--navy);
+  border-color: #d5c69f;
+  color: var(--ink);
 }
 .piste-theme .cat-nav a:is(.active, .is-current, :hover) {
-  background: var(--sky);
-  border-color: var(--sky);
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
   color: white;
 }
 
-/* Article templates keep their dark reading surface. */
+/* The blog uses three article templates with embedded legacy styles. */
 .piste-theme .wrap {
   max-width: 860px;
 }
-.piste-theme .wrap h1 {
-  border-left: 3px solid #8cdcff;
-  padding-left: 22px;
+.piste-theme:not(.redesign-home) :is(.wrap, main:not(.training-doc)) h1 {
+  border-left: 4px solid var(--gold-dark);
+  padding-left: 20px;
   letter-spacing: -0.025em;
 }
-.piste-theme .wrap :is(.toc, .seo-author, .seo-related-card) {
-  background: #122030;
-  border-color: #82caff33;
-  border-radius: 14px;
+.piste-theme .article-hero {
+  background: linear-gradient(125deg, #faf6ec, #fffdf7);
 }
-.piste-theme .wrap blockquote {
-  background: #13202d;
-  border-color: #82caff;
+.piste-theme .article-body .article-cta {
+  background: var(--mist);
+  color: var(--ink);
 }
-.piste-theme .wrap .cta {
-  background: radial-gradient(ellipse at top right, #229cde30, transparent 65%), #101c2c;
-  border: 1px solid #82caff77;
-  border-radius: 18px;
+.piste-theme .article-body .article-cta :is(h2, p, .note, .price span) {
+  color: var(--graphite);
 }
-.piste-theme .wrap .cta a {
-  background: linear-gradient(115deg, #baf6ff, #7bcdff);
-  color: #15212c;
+.piste-theme .article-body .article-cta .btn-primary {
+  color: white;
+}
+.piste-theme .seo-midcta p,
+.piste-theme .article-body .seo-keypoints li {
+  color: var(--graphite);
+}
+.piste-theme .seo-midcta p.seo-midcta-more a,
+.piste-theme .seo-related :is(.seo-related-cat, .seo-related-more a) {
+  color: var(--gold-dark);
+}
+.piste-theme .article-hero .label {
+  background: var(--gold-dark);
+  color: white;
+}
+.piste-theme:not(.redesign-home)
+  :is(.article-hero, .wrap, main:not(.training-doc))
+  :is(h1, h2, h3, h4, strong) {
+  color: var(--ink);
+}
+.piste-theme:not(.redesign-home)
+  :is(.wrap, main:not(.training-doc), .article-hero)
+  :is(p, li, blockquote, td) {
+  color: var(--graphite);
+}
+.piste-theme:not(.redesign-home) :is(.wrap, main:not(.training-doc), .article-body) :is(table, td, th) {
+  border-color: var(--line);
+}
+.piste-theme:not(.redesign-home) :is(.wrap, main:not(.training-doc), .article-body) :is(table, pre, code) {
+  background: #fffdf9;
+  color: var(--graphite);
+}
+.piste-theme :is(.wrap, main:not(.training-doc), .article-body) th {
+  background: #f6eedb;
+  color: var(--ink);
+}
+.piste-theme :is(.wrap, main:not(.training-doc), .article-body) :is(.toc, blockquote, .cta),
+.piste-theme :is(.seo-keypoints, .seo-midcta, .seo-related-card) {
+  background: var(--mist);
+  border-color: var(--line);
+  color: var(--graphite);
+  border-radius: 12px;
+}
+.piste-theme
+  :is(.wrap, main:not(.training-doc), .article-hero, .article-body)
+  :is(.seo-keypoints, blockquote) {
+  border-left: 4px solid var(--gold-dark);
+}
+.piste-theme:not(.redesign-home)
+  :is(.wrap, main:not(.training-doc), .article-hero, .article-body)
+  :is(a, .seo-keypoints-title, .seo-midcta-lead, .seo-related-cat, .price) {
+  color: var(--gold-dark);
+}
+.piste-theme:not(.redesign-home)
+  :is(.wrap, main:not(.training-doc), .article-hero, .article-body)
+  :is(.seo-breadcrumb, .seo-postmeta, .meta, .date, p[style*="color:#"]) {
+  color: var(--muted) !important;
+}
+.piste-theme .seo-related h2 {
+  color: var(--ink);
+  border-color: var(--line);
+}
+.piste-theme .seo-related-card {
+  overflow: hidden;
+}
+.piste-theme .seo-related-title {
+  color: var(--ink);
+}
+.piste-theme .seo-related-card:hover {
+  border-color: var(--gold-dark);
+}
+.piste-theme :is(.seo-midcta a.seo-midcta-btn, .cta > a, .float-cta a) {
+  background: var(--action);
+  color: white !important;
   border-radius: 30px;
+}
+.piste-theme .seo-midcta a.seo-midcta-line {
+  background: #05783a;
+  color: white !important;
+}
+.piste-theme .float-cta {
+  background: #fffffffa;
+  border-color: var(--line);
 }
 .piste-theme .wrap img {
   max-width: 100%;

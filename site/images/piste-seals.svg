@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 200" width="600" height="200">
+  <defs>
+    <linearGradient id="metal" x1=".1" y1="0" x2=".95" y2=".95">
+      <stop stop-color="#825916"/><stop offset=".21" stop-color="#f9df91"/>
+      <stop offset=".43" stop-color="#cba04a"/><stop offset=".65" stop-color="#fff0b9"/>
+      <stop offset=".88" stop-color="#b08331"/><stop offset="1" stop-color="#edce77"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".3" y2="1">
+      <stop stop-color="#ffe7a1"/><stop offset=".55" stop-color="#dab459"/><stop offset="1" stop-color="#bb8d30"/>
+    </linearGradient>
+    <radialGradient id="face" cx=".33" cy=".1" r=".83">
+      <stop stop-color="#4e4b44"/><stop offset=".62" stop-color="#272622"/><stop offset="1" stop-color="#191916"/>
+    </radialGradient>
+    <g id="medal">
+      <circle cx="100" cy="100" r="99" fill="url(#metal)" stroke="#a48136"/>
+      <circle cx="100" cy="100" r="94" fill="url(#face)" stroke="#ffefbd" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="86.5" fill="none" stroke="url(#metal)" stroke-width="2"/>
+      <circle cx="100" cy="100" r="81.5" fill="none" stroke="#dabb70" stroke-dasharray="1 5.4" stroke-width="2"/>
+    </g>
+    <g id="sprig" fill="url(#gold)">
+      <path d="M99 165Q37 150 40 93" stroke="#cea958" fill="none" stroke-width="2"/>
+      <path d="M41 113Q31 102 38 84Q47 95 41 113M48 130Q33 126 30 110Q44 116 48 130M59 144Q42 144 36 130Q52 132 59 144M76 156Q60 161 47 147Q64 146 76 156M91 163Q79 172 62 161Q80 155 91 163"/>
+    </g>
+    <path id="star" d="M100 27L105 39 118 40 108 49 111 62 100 55 89 62 92 49 82 40 95 39Z" fill="url(#gold)"/>
+  </defs>
+  <g>
+    <use xlink:href="#medal"/>
+    <g fill="none" stroke="url(#gold)" stroke-width="4.4">
+      <circle cx="95" cy="104" r="56"/>
+      <ellipse cx="95" cy="104" rx="26" ry="56"/>
+    </g>
+    <path d="M39 104H151M48 74Q94 98 142 74M48 134Q94 110 142 134M95 48V160" stroke="#deb962" fill="none" stroke-width="3.5"/>
+    <path d="M41 142Q57 161 123 89" stroke="#fff7df" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <g stroke="#22201a" stroke-linejoin="round" stroke-width="3">
+      <path d="M84 74L161 42 136 115 119 93 105 107 106 83Z" fill="url(#gold)"/>
+      <path d="M106 83L161 42 115 91 105 107Z" fill="#fff4c9"/>
+      <path d="M115 91L161 42 136 115Z" fill="#fff9ec"/>
+    </g>
+  </g>
+  <g transform="translate(200)">
+    <use xlink:href="#medal"/>
+    <g fill="none" stroke-linecap="round" stroke="url(#gold)">
+      <path d="M69 63A35 35 0 0 1 131 63" stroke-width="4"/>
+      <path d="M80 63A23 23 0 0 1 120 63" stroke-width="4"/>
+      <path d="M91 63A11 11 0 0 1 109 63" stroke-width="4"/>
+    </g>
+    <g stroke="#25231e" stroke-linejoin="round" stroke-width="3.4">
+      <path d="M48 84L78 77Q88 74 102 86L143 119Q150 127 138 131Q140 141 128 140Q127 150 116 148Q111 158 101 152L54 117Z" fill="#fff9ec"/>
+      <path d="M147 87L123 77Q109 71 99 77L77 94Q74 106 89 104L105 95L140 123L152 113Z" fill="url(#gold)"/>
+      <path d="M138 131L119 115M128 140L110 125M116 148L101 135" stroke-linecap="round"/>
+      <g fill="#edc974" transform="rotate(36 82 133)">
+        <rect x="53" y="127" width="13" height="19" rx="6.5"/>
+        <rect x="66" y="121" width="13" height="26" rx="6.5"/>
+        <rect x="79" y="122" width="13" height="25" rx="6.5"/>
+        <rect x="92" y="126" width="13" height="19" rx="6.5"/>
+      </g>
+      <path d="M30 78L49 72 65 116 46 124Z M170 78L151 72 135 116 154 124Z" fill="url(#metal)"/>
+    </g>
+  </g>
+  <g transform="translate(400)">
+    <use xlink:href="#medal"/>
+    <use xlink:href="#sprig"/><use xlink:href="#sprig" transform="translate(200) scale(-1 1)"/>
+    <use xlink:href="#star"/>
+    <path d="M100 65Q120 76 145 77Q145 132 100 153Q55 132 55 77Q80 76 100 65Z" fill="url(#gold)"/>
+    <path d="M100 74Q116 82 136 84Q134 125 100 144Q66 125 64 84Q84 82 100 74Z" fill="#292823"/>
+    <path d="M80 106L95 120 121 92" stroke="#fff6d8" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
