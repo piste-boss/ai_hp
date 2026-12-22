@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで年末年始の「もしもの連絡表」をつくる！中小企業のための休み中のトラブルをだれが受けて、どこへつなぐかを一枚にまとめる準備ガイド</title>
+<meta name="description" content="年末年始の休み中に困りごとの電話が社長へ集まってしまう中小企業向けに、Claude Codeで社内のメモを整理し、だれが受けてどこへつなぐかを一枚の「もしもの連絡表」の下書きにまとめる手順を解説します。当番や急ぎの線引きを決めるのは人です。">
+<meta name="keywords" content="Claude Code,年末年始,緊急連絡表,休業中の対応,当番,トラブル対応,中小企業">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Codeで年末年始のもしもの連絡表をつくる">
+<meta property="og:description" content="年末年始の休み中に困りごとの電話が社長へ集まってしまう中小企業向けに、Claude Codeで社内のメモを整理し、だれが受けてどこへつなぐかを一枚の「もしもの連絡表」の下書きにまとめる手順を解説します。当番や急ぎの線引きを決めるのは人です。">
+<meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-holiday-emergency-contact-sheet.html">
+<meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-holiday-emergency-contact-sheet-og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+pre{background:#000;padding:20px;border-radius:5px;overflow-x:auto;margin:20px 0;color:#e2e2e2;font-size:14px;line-height:1.7;}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html"><img src="../images/logo.png" alt="Piste ロゴ"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap">
+<h1>Claude Codeで年末年始の「もしもの連絡表」をつくる！中小企業のための休み中のトラブルをだれが受けて、どこへつなぐかを一枚にまとめる準備ガイド</h1>
+<p class="meta"></p>
+<p class="lead"><strong>2026年12月23日 ・ 読了目安 約8分</strong></p>
+<p>「休みに入ったとたん、店の水が止まらないと電話が来た」「業者の連絡先が事務所の机の中にしかなく、だれも見られなかった」「結局、休みの間もずっと社長の電話だけが鳴っていた」。年末年始の長い休みの間に起きた困りごとに、社長が一人で対応している会社は少なくありません。</p>
+<p>休み中の対応が社長に集まってしまう理由は、社員が無関心だからではありません。<strong>何が起きたらだれが受けて、どこへつなぎ、何は休み明けまで待ってよいのかが、一枚の紙になっていないこと</strong>が、本当の原因です。決まりが見えないので、だれもが念のため社長に電話をかけることになります。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、社内にある情報のメモを整理し、休み中に見る「もしもの連絡表」の下書きを一枚にまとめるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>だれが当番を受けるか、いくらまでなら修理を頼んでよいか、何を急ぎとみなすかを決めるのは人であり、それを機械に決めさせない</strong>ということです。機械が受け持つのは、メモを並べ、抜けている所を見つけ、見やすい表に整えるところまでです。</p>
+<p>なお、お客様へ休みの日程を知らせる文章や、取引先の休業日の一覧づくりは、以前の別の記事で扱いました。今回は、<strong>休みの間に困ったことが起きたとき、社内の人が見る連絡表</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">休み中の対応が社長に集まる3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">休み中の対応が社長に集まる3つの理由</h2>
+<h3>1. 連絡先がばらばらの場所にある</h3>
+<p>水道の業者は冷蔵庫に貼った紙、機械の保守の窓口は契約書のつづり、警備の会社は社長の携帯電話の中。普段は困らなくても、事務所を閉めた後では、どれも手元で見られなくなります。</p>
+<h3>2. 急ぎかどうかの線引きがない</h3>
+<p>水漏れはすぐ対応が必要ですが、備品の注文の問い合わせは休み明けでも間に合います。この線引きが決まっていないと、受けた人は全部を急ぎとして扱うか、反対に全部を後回しにしてしまいます。</p>
+<h3>3. どこまで自分で決めてよいかわからない</h3>
+<p>業者を呼べば費用がかかります。いくらまでなら当番の判断で頼んでよいのかが書かれていないと、小さな修理でも社長の返事を待つことになります。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>起こりそうなことを書き出す</td><td>人</td><td>過去に困ったことと、心配なことを短く書く</td></tr><tr><td>連絡先の持ち主を確かめる</td><td>人</td><td>番号が今も使えるか、休み中も受け付けているかを確かめる</td></tr><tr><td>メモを整理する</td><td>機械</td><td>似た内容をまとめ、急ぎの度合いごとに並べる</td></tr><tr><td>抜けを見つける</td><td>機械</td><td>当番、業者、待ってよいかどうかが空いている行に印をつける</td></tr><tr><td>当番と判断の範囲を決める</td><td>人</td><td>本人の了解をとり、頼んでよい金額と報告の相手を決める</td></tr><tr><td>一枚の表にする</td><td>機械</td><td>スマートフォンでも読める短い表に整える</td></tr><tr><td>番号を入れて配る</td><td>人</td><td>電話番号を自分の手で書き入れ、見てよい人だけに渡す</td></tr></tbody></table>
+<p>機械がつくるのは、あくまで表の下書きです。番号の正しさや、当番の人の都合までは保証してくれません。</p>
+<h2 id="s3">実務5ステップ</h2>
+<h3>ステップ1：起こりそうなことを、十個だけ書き出す</h3>
+<p>まず、十五分だけ時間を取り、休みの間に起こりそうなことを書き出します。去年までに本当に起きたことから始めると、手が止まりません。</p>
+<ul>
+<li>建物のこと（水漏れ、停電、鍵の紛失、窓の破損）</li>
+<li>機械や設備のこと（冷蔵庫の停止、警報の音、暖房の消し忘れ）</li>
+<li>お客様のこと（予約の確認、商品の不具合、急ぎの問い合わせ）</li>
+<li>仕事の道具のこと（メールが届かない、共有の書類が開けない）</li>
+<li>人のこと（当番の人が急に出られなくなった）</li>
+</ul>
+<p>それぞれに、「前に起きたか」「そのときだれが対応したか」を一言添えておきます。</p>
+<h3>ステップ2：連絡先は、名前と番号を分けて用意する</h3>
+<p>次に、つなぎ先を集めます。このとき、Claude Code に渡すメモには「水道の業者」「社員A」のような呼び名だけを書き、<strong>社員の携帯電話の番号や自宅の住所、警備の暗証番号は入れません</strong>。番号は、最後に人が手で書き入れます。</p>
+<p>合わせて、業者の窓口が年末年始も受け付けているかを、契約書や業者からの案内、または休みに入る前の問い合わせで確かめます。「たぶん開いている」のまま表に載せると、いちばん困ったときに役に立ちません。</p>
+<h3>ステップ3：Claude Codeに、メモの整理を頼む</h3>
+<p>書き出したメモを一つのファイルにして、Claude Code に整理してもらいます。</p>
+<p>頼み方の例です。</p>
+<pre><code>このフォルダの「休み中の心配ごとメモ」を読んで、表に整理してください。
+列は「起きること」「急ぎの度合い」「最初にすること」「受ける人」「つなぎ先」「休み明けまで待ってよいか」の六つです。
+メモに書いていない業者、人、手順は、絶対に足さないでください。
+書かれていない欄は推測で埋めず、「未定」と書いてください。
+急ぎの度合いは、メモに書いてあるものだけを写してください。
+最後に、「未定」が残っている行を一覧にして、私が決めることを質問の形で挙げてください。
+元のメモは書き換えず、新しいファイルに保存してください。</code></pre>
+<p>大切なのは、「未定」をそのまま残してもらうことです。空いた欄がもっともらしい言葉で埋まってしまうと、決まっていないことに気づけません。</p>
+<h3>ステップ4：「未定」を、人が一つずつ決める</h3>
+<p>出てきた質問に、社長や責任者が答えていきます。特に決めておきたいのは次の四つです。</p>
+<ul>
+<li>急ぎの線引き（今日中に動くこと、翌日でよいこと、休み明けでよいこと）</li>
+<li>日ごとの当番と、当番が出られないときの代わりの人</li>
+<li>当番の判断で業者に頼んでよい金額と、超えるときに連絡する相手</li>
+<li>対応した後に、どこへ何を書き残すか</li>
+</ul>
+<p>当番は、表に名前を入れる前に必ず本人の了解をとります。休みの日に電話を受けることは仕事の時間の扱いにも関わるので、迷う場合は、就業規則を確かめたうえで社会保険労務士などの専門家に相談してください。</p>
+<h3>ステップ5：一枚に整えて、休みの前に一度試す</h3>
+<p>決まった内容を戻し、仕上げを頼みます。</p>
+<pre><code>決まったことを表に反映し、一枚の連絡表の下書きにしてください。
+いちばん上に「人の命や安全に関わるときは、この表より先に警察や消防へ」と大きく書いてください。
+その下に、急ぎの度合いの高い順に並べてください。
+一行を短くし、スマートフォンの画面でも読める長さにしてください。
+電話番号の欄は「ここに番号」と書いて空けておいてください。
+最後に、対応した人が書き残すための欄（日時、起きたこと、したこと、費用、残った宿題）をつけてください。</code></pre>
+<p>下書きができたら、人が番号を書き入れ、別の人が元の資料と見比べます。そのうえで、「大みそかの夜に水漏れの連絡が来た」と想像して、当番の人に表だけを見て動きを話してもらいます。途中で迷った所が、直すべき所です。</p>
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：空いた所は、埋めずに残してもらう</h3>
+<p>連絡表でいちばん怖いのは、間違った情報がきれいに並んでいることです。「書いていないことは未定と書く」という一行を、頼むたびに入れます。</p>
+<h3>原則2：番号と暗証番号は渡さない</h3>
+<p>表の形をつくるのに、本物の番号は要りません。呼び名だけで形を整え、番号は人が最後に入れる流れにすると、余計な心配が減ります。</p>
+<h3>原則3：読む場面を具体的に伝える</h3>
+<p>「見やすく」ではなく、「夜に、慌てている人が、スマートフォンで見る」と伝えます。読む場面がわかると、一行の長さや並べる順番の案が変わります。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>細かく書きすぎる</td><td>必要な行が見つからない</td><td>十行ほどの一枚に絞り、詳しい手順は別の紙に分ける</td></tr><tr><td>業者の休みを確かめていない</td><td>かけてもつながらない</td><td>休み中の受付の有無と、つながらないときの次の先を書く</td></tr><tr><td>当番を一人に決めきる</td><td>その人が動けないと止まる</td><td>代わりの人を必ず一人決めておく</td></tr><tr><td>事務所に貼って終わりにする</td><td>家にいる人が見られない</td><td>見てよい人だけが、外からでも開ける場所に置く</td></tr><tr><td>去年の表をそのまま使う</td><td>辞めた人や古い番号が残る</td><td>年ごとに日付を入れ、古い表は片付ける</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>先に書いておきたいこと</th><th>気をつけたいこと</th></tr></thead><tbody><tr><td>小売店</td><td>冷蔵の売り場の停止、鍵の紛失</td><td>売り場の金庫や現金の場所は表に書かない</td></tr><tr><td>飲食店</td><td>冷蔵庫の停止、水漏れ、予約の問い合わせ</td><td>食材を捨てるかどうかを判断する人を決めておく</td></tr><tr><td>美容室・サロン</td><td>予約の変更、当日の体調不良の連絡</td><td>お客様の名前や施術の内容は表に載せない</td></tr><tr><td>工務店・設備の店</td><td>引き渡した家の不具合、現場の囲いの倒れ</td><td>休み中に受けられる範囲を、お客様へ先に伝える</td></tr><tr><td>町工場</td><td>警報、停電の後の機械の確認</td><td>一人で機械を動かさない決まりを一行入れる</td></tr><tr><td>事務所・士業</td><td>期限のある書類、急ぎの相談の受け方</td><td>相談の中身を書き残す場所と、見てよい人を決める</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>休みが短い会社でも、つくったほうがよいですか</h3>
+<p>三日ほどの休みでも役に立ちます。一度つくれば、大型連休や夏の休み、社長が出張で不在の日にも、日付と当番を変えて使い回せます。</p>
+<h3>一人で仕事をしている場合にも使えますか</h3>
+<p>使えます。受ける人の欄がいつも自分になるので、「自分が動けないときに頼む相手」と「休み明けまで待ってもらうときの返事」の二つを決めておくのがおすすめです。</p>
+<h3>表をつくれば、休み中の電話はなくなりますか</h3>
+<p>なくなるとは言えません。ただ、だれが受けて、どこまで決めてよいかがわかるので、一件ごとに社長の返事を待つ場面は減らしやすくなります。</p>
+<h3>準備には、どれくらいの時間がかかりますか</h3>
+<p>書き出しに十五分、整理を頼んで見直すのに二十分ほどを目安にしてください。時間がかかるのは、業者の受付の確認と当番の相談です。相手のあることなので、休みに入る数日前までに始めると落ち着いて進められます。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>休み中の対応が社長に集まるのは、だれが受けて、どこへつなぎ、何は待ってよいかが一枚になっていないことが原因</li>
+<li>当番、急ぎの線引き、頼んでよい金額を決めるのは人。メモの整理、抜けを見つけること、表の形を整えることは機械の仕事</li>
+<li>実務は、十個書き出す、連絡先を確かめる、整理を頼む、未定を決める、一枚にして試す、の五つ</li>
+<li>番号や暗証番号は渡さず、空いた所は「未定」のまま残してもらう</li>
+<li>まずは今日、去年の休みに困ったことを三つだけ書き出すところから始める</li>
+</ul>
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自分の会社の心配ごとメモを使って、この記事の手順どおりに連絡表の下書きをつくってみたい」「渡してよい情報と、渡さない情報の分け方を一緒に確かめたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初のメモの整理と表の下書きづくりまでを一緒に進めます</li>
+<li>書いていないことを足させない頼み方の言葉を、その場で整理します</li>
+<li>連休や出張の日にも使い回せる、表の残し方をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+</body>
+</html>

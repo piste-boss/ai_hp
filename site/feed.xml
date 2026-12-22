@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Tue, 22 Dec 2026 06:58:03 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 23 Dec 2026 07:10:29 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで年末年始の「もしもの連絡表」をつくる！中小企業のための休み中のトラブルをだれが受けて、どこへつなぐかを一枚にまとめる準備ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-holiday-emergency-contact-sheet.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-holiday-emergency-contact-sheet.html</guid>
+    <pubDate>Wed, 23 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>年末年始の休み中に困りごとの電話が社長へ集まってしまう中小企業向けに、Claude Codeで社内のメモを整理し、だれが受けてどこへつなぐかを一枚の「もしもの連絡表」の下書きにまとめる手順を解説します。当番や急ぎの線引きを決めるのは人です。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-holiday-emergency-contact-sheet-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで仕事始めの「社長の年頭あいさつ」の原稿をつくる！中小企業のための一年の出来事のメモを三分の話にまとめ、社員に伝わる言葉へ整える準備ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-new-year-speech-draft.html</link>
@@ -267,15 +276,6 @@
     <category>AI導入の基礎</category>
     <description>贈り物の包装とのしの記録がメモや記憶に分かれている中小企業向けに、Claude Codeで品物ごとの受けた日とのしの書き方と渡す日の一覧をそろえ、受けたとおりに渡せた品と食い違いのあった品を見分ける手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-gift-wrapping-noshi-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで閉店時の戸締りと火の元の確認の記録を整える！中小企業のための日ごとの確かめた場所と時刻と確かめた人の一覧づくりと確かめの済んだ日・抜けのあった日を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-closing-lockup-fire-check-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-closing-lockup-fire-check-records.html</guid>
-    <pubDate>Tue, 24 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>閉めるときの確かめが壁の紙や記憶に分かれている中小企業向けに、Claude Codeで日ごとの確かめた場所と時刻と確かめた人の一覧をそろえ、確かめの済んだ日と抜けのあった日を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-closing-lockup-fire-check-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
