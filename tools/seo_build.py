@@ -90,7 +90,7 @@ CAT_RULES = {
     "operations": [
         "change-fund", "year-end-calendar-gift", "year-end-cleaning", "near-miss", "returns-defect", "equipment-inspection", "spec-change", "subcontractor", "license-expiry", "waste-loss",
         "delivery-delay", "paper-document", "bcp-", "ai-inventory", "lending-checkout", "job-hours", "paid-leave", "overtime-records", "device-inventory", "training-seminar", "ai-meeting-minutes", "ai-knowledge", "emergency-supplies", "key-holder", "new-year-card", "brochure-catalog", "document-retention",
-        "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment", "condolence-celebration", "approval-records", "shareholder-board", "domain-server", "incoming-mail", "visitor-records", "supplier-delivery", "corporate-certificate", "industrial-waste", "parking-lot", "signboard", "trademark", "lost-property", "temporary-closure", "photo-permission", "message-callback", "cleaning-duty", "plant-care", "towel-laundry", "item-hold", "price-tag", "light-bulb", "heater-kerosene", "humidifier-humidity", "snow-removal-icing", "new-year-decoration", "year-end-party-booking", "lucky-bag", "supplier-year-end-holiday", "work-manual-drafting", "year-end-review", "new-year-restart", "year-end-stocktaking", "year-end-holiday-notice", "business-day-calendar", "shared-folder-cleanup", "new-year-speech", "holiday-emergency-contact",
+        "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment", "condolence-celebration", "approval-records", "shareholder-board", "domain-server", "incoming-mail", "visitor-records", "supplier-delivery", "corporate-certificate", "industrial-waste", "parking-lot", "signboard", "trademark", "lost-property", "temporary-closure", "photo-permission", "message-callback", "cleaning-duty", "plant-care", "towel-laundry", "item-hold", "price-tag", "light-bulb", "heater-kerosene", "humidifier-humidity", "snow-removal-icing", "new-year-decoration", "year-end-party-booking", "lucky-bag", "supplier-year-end-holiday", "work-manual-drafting", "year-end-review", "new-year-restart", "year-end-stocktaking", "year-end-holiday-notice", "business-day-calendar", "shared-folder-cleanup", "new-year-speech", "holiday-emergency-contact", "new-year-greeting-visit",
     ],
     "ai-basics": ["ai-adoption-mistakes", "ai-automation-one-person", "ai-prompt-techniques", "ai-tools-for-business"],
 }
@@ -208,6 +208,7 @@ TITLE_OVERRIDES = {
     "claude-code-year-end-shared-folder-cleanup": "Claude Codeで年末に共有フォルダの置き場所の地図をつくる",
     "claude-code-new-year-speech-draft": "Claude Codeで仕事始めの社長の年頭あいさつの原稿をつくる",
     "claude-code-holiday-emergency-contact-sheet": "Claude Codeで年末年始のもしもの連絡表をつくる",
+    "claude-code-new-year-greeting-visit-memo": "Claude Codeで年始の挨拶回りの訪問メモをつくる",
 }
 
 def disp_w(s: str) -> float:
