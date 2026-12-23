@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import type { Config, Context } from "@netlify/functions";
 
 const GAS_WEBHOOK_URL =
-  "https://script.google.com/macros/s/AKfycby4Tn3NHhyIVd_3gQzGT6bfF2EP9Q6bZ2IMLET5BE_ttVZCLBlC8yz5JpXOS_JAE6pi/exec";
+  "https://script.google.com/macros/s/AKfycbx7nDSuNbnyC-mPHBKMoSM5d7plTyfPOV5EdawcBjs3uQZPz890w5TQ-iNC0bIrC8f2PA/exec";
 
 const toleranceSeconds = 300;
 
