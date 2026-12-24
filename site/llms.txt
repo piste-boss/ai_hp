@@ -9,7 +9,7 @@
 - [AI研修プログラム](https://www.piste-ai.com/training.html): 従業員向け Claude Code 実践研修（全12コマ）。厚生労働省「人材開発支援助成金」の対象
 - [愛知県・西三河の中小企業向けAI導入支援](https://www.piste-ai.com/aichi.html): 地域の事業者向けの案内
 - [代表プロフィール](https://www.piste-ai.com/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））
-- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。262記事
+- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。263記事
 - [RSS](https://www.piste-ai.com/feed.xml) / [サイトマップ](https://www.piste-ai.com/sitemap.xml)
 
 ## 料金（税込）
@@ -118,6 +118,7 @@ Claude Code と業務ツール（会計・EC・SNS・チャット・予約など
 
 CLAUDE.md・権限・スキル・サブエージェントなど、Claude Code を業務で安全に使いこなすための基礎。一覧: https://www.piste-ai.com/blog/category-claude-code-basics.html
 
+- [Claude Codeで今年の頼みごとを振り返り、「頼み方帳」をつくる！中小企業のためのうまくいった頼み方を一冊に残し、年明けから社内の誰でも使える形にする準備ガイド](https://www.piste-ai.com/blog/claude-code-request-phrase-book.html) (2026-12-25): 同じように頼んだのに出来上がりがばらつく中小企業向けに、Claude Codeで今年の頼みごとを振り返り、うまくいった頼み方を「頼み方帳」一冊にまとめる手順を解説します。残す頼み方と使ってもらう人を決めるのは人です。
 - [Claude Codeで増やした自動化を棚卸しする！中小企業のための使われていない自動化の見つけ方と止め方ガイド](https://www.piste-ai.com/blog/claude-code-automation-inventory-cleanup.html) (2026-08-12): Claude Codeで自動化を増やしすぎて全体が見えなくなったときの棚卸し手順を解説。一覧の作り方、使われているかの見分け方、止める・残すの判断基準4つ、安全な止め方の3ステップ、年2回の見直しサイクルまで中小企業向けに整理します。
 - [Claude Codeで組んだ自動化を担当者以外でも動かせるようにする！中小企業のための引き継ぎ設計ガイド](https://www.piste-ai.com/blog/claude-code-automation-handover.html) (2026-08-11): Claude Codeで組んだ自動化が「作った本人しか動かせない」状態になるのを防ぐ設計を解説。引き継ぎに本当に必要な3つ、決めごとファイルに書く5行、入口を1つに固定する考え方、止まったときの3つの確認、一人社長の備え方を中小企業向けに整理します。
 - [Claude Codeが出した成果物は誰がどう確認する？中小企業のための検収チェック体制づくりガイド](https://www.piste-ai.com/blog/claude-code-deliverable-review-process.html) (2026-08-10): Claude Codeの自動化で見落とされがちな「出てきたものを世に出す前の確認」を体系化。全数確認をやめる3段階の仕分け、5分で終わるチェックリストの作り方、抜き取り確認の割合の決め方、確認記録の残し方を中小企業・一人社長向けに解説します。

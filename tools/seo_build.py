@@ -75,7 +75,7 @@ CAT_RULES = {
         "loop-scheduler", "model-cost", "permission-security", "plan-mode", "playwright-automation",
         "remote-control", "skills-knowledge", "slash-commands", "subagent-team", "team-parallel",
         "websearch-research", "troubleshooting", "task-delegation", "confidential-data", "backup-and-recovery",
-        "deliverable-review", "automation-handover", "automation-inventory", "automation-effect",
+        "deliverable-review", "automation-handover", "automation-inventory", "automation-effect", "request-phrase-book",
     ],
     "finance": [
         "cashflow", "gross-margin", "fixed-cost", "loan-repayment", "receivables", "invoice-amount",
@@ -209,6 +209,7 @@ TITLE_OVERRIDES = {
     "claude-code-new-year-speech-draft": "Claude Codeで仕事始めの社長の年頭あいさつの原稿をつくる",
     "claude-code-holiday-emergency-contact-sheet": "Claude Codeで年末年始のもしもの連絡表をつくる",
     "claude-code-new-year-greeting-visit-memo": "Claude Codeで年始の挨拶回りの訪問メモをつくる",
+    "claude-code-request-phrase-book": "Claude Codeでうまくいった頼み方を「頼み方帳」に残す",
 }
 
 def disp_w(s: str) -> float:
