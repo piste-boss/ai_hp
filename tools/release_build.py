@@ -79,6 +79,13 @@ def main():
         relative = '/' + str(path.relative_to(DEST))
         target = relative[:-10] if relative.endswith('index.html') else relative[:-5]
         redirects.append(f'{relative} {target or "/"} 301!')
+    # まとめ記事へ統合した旧記事（tools/merged.json）。.html 付きも1回の転送で済ませる。
+    merged_file = PROJECT / 'tools/merged.json'
+    merged = json.loads(merged_file.read_text()) if merged_file.exists() else {}
+    for old, new in sorted(merged.items()):
+        if (DEST / f'blog/{old}.html').exists(): raise ValueError(f'Merged article still exists: {old}')
+        if not (DEST / f'blog/{new}.html').exists(): raise ValueError(f'Merge target missing: {new}')
+        redirects += [f'/blog/{old} /blog/{new} 301!', f'/blog/{old}.html /blog/{new} 301!']
     (DEST / '_redirects').write_text('\n'.join(redirects) + '\n')
     for name in ('feed.xml', 'llms.txt'):
         path = DEST / name

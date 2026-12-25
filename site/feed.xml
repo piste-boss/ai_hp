@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Fri, 25 Dec 2026 15:09:35 +0900</lastBuildDate>
+  <lastBuildDate>Fri, 25 Dec 2026 15:23:22 +0900</lastBuildDate>
+  <item>
+    <title>店の日々の点検・手入れは何を記録する？Claude Codeで11種類の記録を1つの表にまとめる方法</title>
+    <link>https://www.piste-ai.com/blog/claude-code-store-daily-checks.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-store-daily-checks.html</guid>
+    <pubDate>Fri, 25 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>清掃・冷蔵庫の温度・戸締り・タオル・照明・灯油など、店の日々の点検と手入れの記録を1つの表にまとめる方法を解説。11種類それぞれの記録する項目と、Claude Codeへの頼み方の例、続けるための決まりを、非エンジニアの店長・経営者向けに整理しました。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-store-daily-checks-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで年始の挨拶回りの「訪問メモ」をつくる！中小企業のための去年の約束と今年話したいことを、取引先ごとに数行でまとめる準備ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-new-year-greeting-visit-memo.html</link>
@@ -170,42 +179,6 @@
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-new-year-decoration-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
   <item>
-    <title>Claude Codeで店先の雪かきと凍結の手当ての記録を整える！中小企業のための日ごとの積もった量と雪かきした時刻と融雪剤をまいた場所の一覧づくりと手当ての済んだ場所・凍りやすい場所を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-snow-removal-icing-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-snow-removal-icing-records.html</guid>
-    <pubDate>Mon, 07 Dec 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>店先の雪かきと凍結の手当ての記録が、やった人の記憶や融雪剤のレシート、申し送りの紙に分かれている中小企業向けに、Claude Codeで場所ごとの雪かきした時刻と融雪剤をまいた場所の一覧をそろえ、凍りやすい場所を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-snow-removal-icing-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで店の加湿器と室内の湿度の記録を整える！中小企業のための場所ごとの測った日と湿度と加湿器の水を足した日の一覧づくりと潤っている場所・乾きやすい場所を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-humidifier-humidity-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-humidifier-humidity-records.html</guid>
-    <pubDate>Sun, 06 Dec 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>店の加湿器と室内の湿度の記録が湿度計のメモや水を足した人の記憶、申し送りの紙に分かれている中小企業向けに、Claude Codeで場所ごとの測った日と湿度と水を足した日の一覧をそろえ、乾きやすい場所を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-humidifier-humidity-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで店の暖房器具と灯油の補充の記録を整える！中小企業のための器具ごとの灯油を入れた日と量と買い置きの数の一覧づくりと足りている器具・減りの早くなった器具を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-heater-kerosene-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-heater-kerosene-records.html</guid>
-    <pubDate>Sat, 05 Dec 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>店の暖房器具の灯油の補充の記録がレシートやポリタンクの走り書き、入れた人の記憶に分かれている中小企業向けに、Claude Codeで器具ごとの灯油を入れた日と量と買い置きの数の一覧をそろえ、減りの早くなった器具を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-heater-kerosene-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで店の照明の球切れと交換の記録を整える！中小企業のための照明ごとの交換した日と球の種類と買い置きの数の一覧づくりと明るさの足りている場所・暗くなってきた場所を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-light-bulb-replacement-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-light-bulb-replacement-records.html</guid>
-    <pubDate>Fri, 04 Dec 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>店の照明の球切れと交換の記録がレシートや箱の型番、交換した人の記憶に分かれている中小企業向けに、Claude Codeで照明ごとの交換した日と球の種類と買い置きの数の一覧をそろえ、暗くなってきた場所を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-light-bulb-replacement-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
     <title>Claude Codeで年末の大掃除の記録を整える！中小企業のための場所ごとの掃除した年とかかった時間と出たごみの量の一覧づくりと今年やる場所・来年に回す場所を分ける判断材料整理ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-year-end-cleaning-records.html</link>
     <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-year-end-cleaning-records.html</guid>
@@ -213,24 +186,6 @@
     <category>業務記録・現場改善</category>
     <description>年末の大掃除の記録が去年の予定表の書き込みや業者の請求書に分かれている中小企業向けに、Claude Codeで場所ごとの掃除した年とかかった時間と出たごみの量の一覧をそろえ、今年やる場所と来年に回す場所を見分ける手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-year-end-cleaning-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで店で使うタオルとおしぼりの洗い替えの記録を整える！中小企業のための日ごとの使った枚数と洗いに出した枚数と戻ってきた枚数の一覧づくりと足りていた日・足りなくなった日を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-towel-laundry-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-towel-laundry-records.html</guid>
-    <pubDate>Wed, 02 Dec 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>店で使うタオルとおしぼりの洗い替えの記録が洗濯機の横の走り書きや業者の控えに分かれている中小企業向けに、Claude Codeで日ごとの使った枚数と洗いに出した枚数と戻ってきた枚数の一覧をそろえ、足りていた日と足りなくなった日を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-towel-laundry-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで店先の植木と観葉植物の手入れの記録を整える！中小企業のための鉢ごとの水をやった日と置き場所と様子の一覧づくりと元気な鉢・弱ってきた鉢を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-plant-care-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-plant-care-records.html</guid>
-    <pubDate>Tue, 01 Dec 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>店先の植木や観葉植物の手入れの記録が水をやった人の記憶や鉢の札や業者の控えに分かれている中小企業向けに、Claude Codeで鉢ごとの水をやった日と置き場所と様子の一覧をそろえ、元気な鉢と弱ってきた鉢を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-plant-care-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
   <item>
     <title>Claude Codeで売り場の陳列替えの記録を整える！中小企業のための棚ごとの替えた日と置いた品物と売れた数の一覧づくりと動きのよくなった棚・変わらなかった棚を分ける判断材料整理ガイド</title>
@@ -260,15 +215,6 @@
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-measurement-alteration-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
   <item>
-    <title>Claude Codeで害虫とねずみの見回りの記録を整える！中小企業のための場所ごとの見た日と見つけたものと手当ての一覧づくりと手当ての済んだ場所・くり返し出る場所を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-pest-inspection-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-pest-inspection-records.html</guid>
-    <pubDate>Fri, 27 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>害虫とねずみの見回りの記録が業者の報告の紙や点検表や記憶に分かれている中小企業向けに、Claude Codeで場所ごとの見た日と見つけたものと手当ての一覧をそろえ、手当ての済んだ場所とくり返し出る場所を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-pest-inspection-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
     <title>Claude Codeでお客様のアレルギーの申し出の記録を整える！中小企業のための申し出ごとの受けた日と避ける食材と伝えた先の一覧づくりと最後まで伝わった申し出・途中で途切れた申し出を分ける判断材料整理ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-allergy-request-records.html</link>
     <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-allergy-request-records.html</guid>
@@ -276,6 +222,60 @@
     <category>AI導入の基礎</category>
     <description>お客様のアレルギーの申し出の記録が台帳の余白や伝票や記憶に分かれている中小企業向けに、Claude Codeで申し出ごとの受けた日と避ける食材と伝えた先の一覧をそろえ、最後まで伝わった申し出と途中で途切れた申し出を見分ける手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-allergy-request-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで贈り物の包装とのしの記録を整える！中小企業のための品物ごとの受けた日とのしの書き方と渡す日の一覧づくりと受けたとおりに渡せた品・食い違いのあった品を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-gift-wrapping-noshi-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-gift-wrapping-noshi-records.html</guid>
+    <pubDate>Wed, 25 Nov 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>贈り物の包装とのしの記録がメモや記憶に分かれている中小企業向けに、Claude Codeで品物ごとの受けた日とのしの書き方と渡す日の一覧をそろえ、受けたとおりに渡せた品と食い違いのあった品を見分ける手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-gift-wrapping-noshi-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで防犯カメラの映像の記録を整える！中小企業のためのカメラごとの映る範囲と残る日数と見返した日の一覧づくりと理由の残っている見返し・残っていない見返しを分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-security-camera-footage-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-security-camera-footage-records.html</guid>
+    <pubDate>Mon, 23 Nov 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>防犯カメラの記録が録画機や業者の控えや記憶に分かれている中小企業向けに、Claude Codeでカメラごとの映る範囲と映像の残る日数、見返した日と理由と見た人の一覧をそろえ、理由の残っている見返しと残っていない見返しを見分ける手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-security-camera-footage-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで天気と客数の記録を整える！中小企業のための日ごとの天気と気温と客数と売上の一覧づくりと天気に左右された日・左右されなかった日を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html</guid>
+    <pubDate>Sun, 22 Nov 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>天気と客数の記録が締めの紙や日報やカレンダーに分かれている中小企業の店向けに、Claude Codeで日ごとの天気・気温・客数・売上・用意した量と余った量の一覧をそろえ、天気に左右された日と左右されなかった日を見分ける材料を整える手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-weather-customer-count-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeでお客様のスタンプカードとポイントの記録を整える！中小企業のためのお客様ごとの押した日と貯まった数と特典を渡した日の一覧づくりと渡し済みの特典・渡し忘れの特典を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-stamp-point-card-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-stamp-point-card-records.html</guid>
+    <pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
+    <category>AI導入の基礎</category>
+    <description>スタンプカードとポイントの記録がお客様のカードや控えのノートや特典のメモに分かれている中小企業の店向けに、Claude Codeでお客様ごとの押した日・貯まった数・特典を渡した日の一覧をそろえ、渡し済みと渡し忘れを見分ける材料を整える手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-stamp-point-card-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeでレジの釣り銭と両替の記録を整える！中小企業のための日ごとの釣り銭の準備と両替した日と数えた人の一覧づくりと締めで合っている日・合わない日を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-change-fund-exchange-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-change-fund-exchange-records.html</guid>
+    <pubDate>Thu, 19 Nov 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>釣り銭の記録が締めの紙や金庫のメモや両替の控えに分かれている中小企業の店向けに、Claude Codeで日ごとの始めた額・両替・数えた人の一覧をそろえ、締めで合っている日と合わない日を見分ける材料を整える手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-change-fund-exchange-records-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeで値札と店頭の値段の表示の記録を整える！中小企業のための品物ごとの表示した値段と変えた日と貼り替えた人の一覧づくりとレジと合っている表示・食い違いのある表示を分ける判断材料整理ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-price-tag-display-records.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-price-tag-display-records.html</guid>
+    <pubDate>Wed, 18 Nov 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>値段の表示が棚の札や品物のシールや貼り紙やレジの登録に分かれている中小企業の店向けに、Claude Codeで品物ごとの表示した値段・変えた日・貼り替えた人の一覧をそろえ、レジと合っている表示と食い違いのある表示を見分ける材料を整える手順を解説します。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-price-tag-display-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

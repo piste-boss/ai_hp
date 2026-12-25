@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>店の日々の点検・手入れの記録表の作り方｜Claude Code</title>
+<meta name="description" content="清掃・冷蔵庫の温度・戸締り・タオル・照明・灯油など、店の日々の点検と手入れの記録を1つの表にまとめる方法を解説。11種類それぞれの記録する項目と、Claude Codeへの頼み方の例、続けるための決まりを、非エンジニアの店長・経営者向けに整理しました。">
+<meta name="keywords" content="Claude Code,店舗,点検表,清掃記録,温度記録,戸締り,中小企業">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Codeで年始の挨拶回りの訪問メモをつくる">
+<meta property="og:description" content="年始の挨拶回りが「今年もよろしく」だけで終わってしまう中小企業向けに、Claude Codeで去年の記録を整理し、取引先ごとに六行までの「訪問メモ」の下書きをつくる手順を解説します。伺う先や話すことを決めるのは人です。">
+<meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-new-year-greeting-visit-memo.html">
+<meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-new-year-greeting-visit-memo-og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+pre{background:#000;padding:20px;border-radius:5px;overflow-x:auto;margin:20px 0;color:#e2e2e2;font-size:14px;line-height:1.7;}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html"><img src="../images/logo.png" alt="Piste ロゴ"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap">
+<h1>店の日々の点検・手入れは何を記録する？Claude Codeで11種類の記録を1つの表にまとめる方法</h1>
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-store-daily-checks.webp" alt="店の日々の点検・手入れは何を記録する？Claude Codeで11種類の記録を1つの表にまとめる方法" style="width: 100%; height: auto; display: block;" loading="lazy">
+</div>
+<p class="lead"><strong>記録する項目は、どの点検でもほとんど同じです。「日付・場所・した人・したこと・気づいたこと・手当て・根拠」の7つを共通の列にし、点検ごとに数項目を足せば、1つの表にまとめられます。</strong></p>
+<p>清掃の当番表は壁、冷蔵庫の温度は扉、タオルの枚数は洗濯機の横。店の日々の記録は、置き場所も書き方もばらばらになりがちです。紙はあるのに、「前にいつ換気扇を掃除したか」「温度が外れた日に何をしたか」をすぐに答えられません。</p>
+<p>この記事では、Anthropic社の <strong>Claude Code</strong> で、ばらばらの記録を1つの表にそろえる手順をまとめます。機械に任せるのは、並べ直しと抜けの洗い出しまでです。掃除、測定、施錠の確認と、その後の判断は人が行います。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">11種類の点検で、何を記録すればよいですか？</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">表をつくる4つの手順</a></li><li><a href="#s4">点検ごとに気をつけること</a></li><li><a href="#s5">続けるための3つの決まり</a></li><li><a href="#s6">よくある質問</a></li><li><a href="#s7">まとめ</a></li></ul></div>
+<h2 id="s1">11種類の点検で、何を記録すればよいですか？</h2>
+<p>まず、どの点検にも共通の7項目を決めます。</p>
+<ul><li>日付</li><li>場所や物の呼び名（「冷蔵1」「裏口」など、誰が読んでも同じものを指す名前）</li><li>した人</li><li>したこと</li><li>気づいたこと</li><li>手当てと、その日付</li><li>根拠（どの紙や控えから書いたか）</li></ul>
+<p>そのうえで、点検ごとに次の項目を足します。自分の店に関係する行だけ使えば十分です。</p>
+<table><thead><tr><th>点検・手入れ</th><th>共通の7項目に足す項目</th><th>見直しで抜き出す行</th></tr></thead><tbody><tr><td>清掃と当番</td><td>掃除の中身／決めた間隔／飛ばした範囲／業者の名前</td><td>決めた間隔より日がたった場所</td></tr><tr><td>冷蔵庫・冷凍庫の温度</td><td>測った時刻／温度／保つ範囲／外れたときの手当て</td><td>範囲から外れたのに手当ての記録がない日</td></tr><tr><td>害虫・ねずみの見回り</td><td>見つけたもの（見たままの言葉）／考えられる入り口／手当て／その後に確かめた日</td><td>手当ての後にも同じ場所で見つかった所</td></tr><tr><td>戸締りと火の元</td><td>閉めた時刻／確かめた場所と確かめなかった場所／朝に気づいた抜け</td><td>確かめていない場所が残った日</td></tr><tr><td>臨時休業・営業時間の変更</td><td>始まる日と終わる日／理由／決めた人／知らせた先／戻した日</td><td>終わったのに案内を戻した記録がない先</td></tr><tr><td>タオル・おしぼり</td><td>使った枚数／業者に出した枚数／戻った枚数／捨てた枚数／買い足した枚数</td><td>出した枚数と戻った枚数が合わない日</td></tr><tr><td>植木・観葉植物</td><td>鉢の呼び名／水をやった日／動かした先／葉や土の様子</td><td>様子の書き漏れが続く鉢</td></tr><tr><td>照明の球</td><td>球の種類／口金の大きさ／交換した日／買い置きの数</td><td>1年に2回以上替えた照明、買い置き1つ以下</td></tr><tr><td>暖房器具と灯油</td><td>入れた日と量／買い置きのポリタンクの数／エラーやにおい</td><td>入れる間隔が前の月より縮んだ器具</td></tr><tr><td>加湿器と湿度</td><td>測った時刻／湿度と室温／水を足した日／洗った日</td><td>洗った日が長く空いた加湿器</td></tr><tr><td>雪かきと凍結</td><td>積もった量／始めた時刻と終えた時刻／融雪剤の量と残りの袋</td><td>凍っていた日が増えた場所</td></tr></tbody></table>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-store-daily-checks-01.webp" alt="機械に任せる範囲と、人が決める範囲" style="width: 100%; height: auto; display: block;" loading="lazy">
+</div>
+<table><thead><tr><th>担当</th><th>すること</th></tr></thead><tbody><tr><td>人</td><td>掃除、測定、見回り、施錠の確認をする。店を一周して場所を書き出す</td></tr><tr><td>機械</td><td>紙やメモの内容を同じ形の表に並べ直し、抜けている行に印をつける</td></tr><tr><td>人</td><td>品物を使うか捨てるか、業者に頼むか、買い足すか、店を休むかを決める</td></tr></tbody></table>
+<p>機械は現場を見ていません。「きれいです」「閉まっています」「使えます」といった判断は書かせないようにします。</p>
+<h2 id="s3">表をつくる4つの手順</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-store-daily-checks-02.webp" alt="表をつくる4つの手順" style="width: 100%; height: auto; display: block;" loading="lazy">
+</div>
+<h3>手順1：いちばん困っている点検を1つ選ぶ</h3>
+<p>11種類を一度に始めると続きません。「聞かれて答えられなかったこと」がある点検を1つ選び、直近1か月から3か月の記録を集めます。</p>
+<h3>手順2：場所や物に呼び名をつける</h3>
+<p>入口から奥まで一周して、点検する場所を書き出し、呼び名を決めます。呼び名がそろっていないと、同じ場所の記録が別の行に分かれてしまいます。</p>
+<h3>手順3：Claude Codeに表の形を指定して頼む</h3>
+<p>紙の記録は写真のままにせず、書いてあるとおりに文字に起こしてフォルダに入れます。冷蔵庫の温度を例にすると、次のように頼みます。</p>
+<pre><code>このフォルダにある温度の記録を読んで、1回の測定を1行にした表をつくってください。
+列は「日付・庫の呼び名・測った時刻・温度・測った人・気づいたこと・手当て・手当ての日・根拠」にしてください。
+保つ範囲は「庫の一覧.md」に書いてあります。範囲から外れた行に「外れ」と印をつけてください。
+空欄の日は「記録なし」と書き、前後の日の数字から埋めないでください。
+読み取れない項目は「不明」と書いてください。
+品物を使ってよいかどうかは書かないでください。
+元のファイルは書き換えず、新しいファイルに保存してください。</code></pre>
+<p>ほかの点検では、列の名前と、印をつける条件を上の早見表に合わせて入れ替えます。</p>
+<h3>手順4：抜けている行だけを人が確かめる</h3>
+<p>できた表は、元の紙と数行を突き合わせてから使います。「記録なし」は「していない」という意味とは限りません。担当した人に聞き、分かったことだけを書き足します。</p>
+<h2 id="s4">点検ごとに気をつけること</h2>
+<h3>清掃・温度・害虫（衛生にかかわる点検）</h3>
+<ul><li>清掃は、毎日の掃除と、換気扇や棚の上のような「たまの掃除」を分けて並べます。前回の日が分からなくなるのは、たいてい後のほうです。</li><li>温度は、測る時刻を朝と閉店前のように決めておきます。外れた日は、数字と一緒に何をしたかを残します。</li><li>害虫は、機械に種類を当てさせず、「小さな黒い虫」のように見たままで書きます。</li><li>食品を扱う店で何をどこまで記録するかは、地域の保健所に確かめてください。薬の扱いは専門の業者に相談します。</li></ul>
+<h3>戸締り・火の元・臨時休業（店を閉めるときの点検）</h3>
+<ul><li>戸締りは、丸だけでなく、場所ごとに確かめた人と時刻を書きます。金庫や警備の番号は記録に入れません。</li><li>臨時休業は、知らせた先（貼り紙・ホームページ・地図の店舗情報・SNS・予約画面・留守番電話）を全部並べます。休みが終わったら、戻した日を書きます。</li><li>従業員の休業の扱いは、社会保険労務士などの専門家に確かめてください。</li></ul>
+<h3>タオル・植木・照明（備品の手入れ）</h3>
+<ul><li>タオルは、閉店時の棚の枚数と、業者から戻った枚数を同じ表に書くと、足りなくなった理由を追えます。</li><li>植木は、鉢に番号の札を差しておくと書き間違いが減ります。</li><li>照明は、箱を捨てる前に型番と口金の大きさを控えます。配線や器具の傷みは、資格のある電気工事の業者に見てもらいます。</li></ul>
+<h3>灯油・加湿器・雪かき（冬の点検）</h3>
+<ul><li>灯油は、器具ごとに入れた日と量を書きます。においやエラーがあるときは記録より先に使うのをやめ、販売店やメーカーに相談します。</li><li>加湿器は、水を足した日と洗った日を分けて書きます。</li><li>雪かきは、場所ごとの時刻と、融雪剤の残りを書きます。凍りやすい場所が分かると、次の冬の順番を決められます。</li><li>冬の終わりに1年分を残しておくと、翌年の買い置きの目安になります。</li></ul>
+<h2 id="s5">続けるための3つの決まり</h2>
+<ol><li><strong>その場で1行書く。</strong>丸だけにせず、日付と名前を残します。</li><li><strong>気づいたことは同じ行に書く。</strong>口頭で終わらせず、手当てが済んだら日付を足します。</li><li><strong>見直す日を先に決める。</strong>温度は週に1回、清掃や戸締りは月に1回、照明は半年に1回が目安です。</li></ol>
+<p>見直しのたびに全部の行を読む必要はありません。Claude Code に「前回から増えた抜けだけを抜き出して」と頼み、出てきた行だけを人が確かめます。</p>
+<h2 id="s6">よくある質問</h2>
+<h3>Excelの表やチェックリストではだめですか</h3>
+<p>だめではありません。すでに続いている表があれば、そのまま使うのがいちばんです。Claude Code が役に立つのは、紙・メモ・レシートのように形の違う記録を1つの表にそろえるときと、抜けている行を探すときです。</p>
+<h3>記録がほとんど残っていない場合はどうすればよいですか</h3>
+<p>過去の分は無理に埋めず、「記録なし」のままにします。今日の様子を1行目として書き始めれば、1か月後には見直せる表になります。</p>
+<h3>スタッフの名前をそのまま渡してもよいですか</h3>
+<p>社長が先に決めておくことをおすすめします。名前を社内の番号や呼び名に置き換えても、同じ表をつくれます。お客様の名前や連絡先は、点検の記録には必要ないので外してください。</p>
+<h3>この表を保健所への提出や監査に使えますか</h3>
+<p>そのまま使えるとは限りません。求められる項目や保存の期間は業種や地域で異なるため、提出先に確かめてください。この記事の表は、社内で抜けを見つけるためのものです。</p>
+<h2 id="s7">まとめ</h2>
+<ul><li>店の点検の記録は、共通の7項目に、点検ごとの数項目を足せば1つの表にまとめられる</li><li>機械に任せるのは、並べ直しと抜けの洗い出しまで。現場の確認と判断は人が行う</li><li>読み取れない項目は「不明」、空欄の日は「記録なし」とし、推測で埋めさせない</li><li>まずは、聞かれて答えられなかった点検を1つ選び、直近1か月分から始める</li></ul>
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自分の店の点検の紙を使って、最初の表を一緒につくりたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul><li>Claude Codeのセットアップから、最初の点検表づくりまでを一緒に進めます</li><li>推測で埋めさせない頼み方の言葉を、その場で整理します</li></ul>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+</body>
+</html>

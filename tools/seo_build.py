@@ -90,7 +90,7 @@ CAT_RULES = {
     "operations": [
         "change-fund", "year-end-calendar-gift", "year-end-cleaning", "near-miss", "returns-defect", "equipment-inspection", "spec-change", "subcontractor", "license-expiry", "waste-loss",
         "delivery-delay", "paper-document", "bcp-", "ai-inventory", "lending-checkout", "job-hours", "paid-leave", "overtime-records", "device-inventory", "training-seminar", "ai-meeting-minutes", "ai-knowledge", "emergency-supplies", "key-holder", "new-year-card", "brochure-catalog", "document-retention",
-        "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment", "condolence-celebration", "approval-records", "shareholder-board", "domain-server", "incoming-mail", "visitor-records", "supplier-delivery", "corporate-certificate", "industrial-waste", "parking-lot", "signboard", "trademark", "lost-property", "temporary-closure", "photo-permission", "message-callback", "cleaning-duty", "plant-care", "towel-laundry", "item-hold", "price-tag", "light-bulb", "heater-kerosene", "humidifier-humidity", "snow-removal-icing", "new-year-decoration", "year-end-party-booking", "lucky-bag", "supplier-year-end-holiday", "work-manual-drafting", "year-end-review", "new-year-restart", "year-end-stocktaking", "year-end-holiday-notice", "business-day-calendar", "shared-folder-cleanup", "new-year-speech", "holiday-emergency-contact", "new-year-greeting-visit",
+        "ai-contract-review", "ai-presentation", "ai-data-analysis", "ai-recruitment", "condolence-celebration", "approval-records", "shareholder-board", "domain-server", "incoming-mail", "visitor-records", "supplier-delivery", "corporate-certificate", "industrial-waste", "parking-lot", "signboard", "trademark", "lost-property", "temporary-closure", "photo-permission", "message-callback", "cleaning-duty", "plant-care", "towel-laundry", "item-hold", "price-tag", "light-bulb", "heater-kerosene", "humidifier-humidity", "snow-removal-icing", "new-year-decoration", "year-end-party-booking", "lucky-bag", "supplier-year-end-holiday", "work-manual-drafting", "year-end-review", "new-year-restart", "year-end-stocktaking", "year-end-holiday-notice", "business-day-calendar", "shared-folder-cleanup", "new-year-speech", "holiday-emergency-contact", "new-year-greeting-visit", "store-daily-checks",
     ],
     "ai-basics": ["ai-adoption-mistakes", "ai-automation-one-person", "ai-prompt-techniques", "ai-tools-for-business"],
 }
@@ -105,6 +105,7 @@ def categorize(slug: str) -> str:
 
 # ---------------------------------------------------------------- 短縮タイトル
 TITLE_OVERRIDES = {
+    "claude-code-store-daily-checks": "店の日々の点検・手入れの記録表の作り方｜Claude Code",
     "claude-code-king-of-time-integration": "Claude Code×KING OF TIME連携｜勤怠の締め作業",
     # 自動短縮で意味が落ちるものは手で指定
     "ai-training-subsidy-guide": "中小企業のAI研修に使える助成金｜助成率・要件・申請の流れ",
@@ -1134,6 +1135,12 @@ def main():
     dates = load_dates()
     thumbs = load_thumbs()
     paths = sorted(p for p in BLOG.glob("*.html") if p.name != "index.html" and not p.name.startswith("category-"))
+    # まとめ記事へ統合した記事が /sync-blog などで戻ってきたら止める（転送と本体が両立しないため）
+    merged_file = Path(__file__).resolve().parent / "merged.json"
+    merged = json.loads(merged_file.read_text()) if merged_file.exists() else {}
+    revived = [p.name for p in paths if p.stem in merged]
+    if revived:
+        raise SystemExit(f"統合済みの記事が site/blog にあります。削除してください（tools/merged.json 参照）: {revived}")
     arts = [Article(p, dates, thumbs) for p in paths]
     by_slug = {a.slug: a for a in arts}
     for a in arts:
