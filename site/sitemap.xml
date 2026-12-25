@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://www.piste-ai.com/blog/category-claude-code-basics.html</loc>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -75,6 +75,12 @@
   <url>
     <loc>https://www.piste-ai.com/blog/claude-code-new-year-template-date-check.html</loc>
     <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.piste-ai.com/blog/claude-code-request-phrase-book.html</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
