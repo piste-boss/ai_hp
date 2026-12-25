@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Codeで年明け前に書類のひな形の「去年のまま」を見つける！中小企業のための見積書・請求書・案内文に残った古い年や日付を一覧にして、仕事始めの書き間違いを減らす準備ガイド</title>
+<meta name="description" content="年明けに去年の日付のまま書類を出してしまう中小企業向けに、Claude Codeで見積書や請求書のひな形に残った古い年や日付を一覧にし、「直す・残す・空けておく」に分ける手順を解説します。どの日付を直すかを決めるのは人です。">
+<meta name="keywords" content="Claude Code,ひな形,テンプレート,日付の確認,見積書,請求書,年明けの準備,中小企業">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Codeで書類のひな形に残った去年の日付を見つける">
+<meta property="og:description" content="年明けに去年の日付のまま書類を出してしまう中小企業向けに、Claude Codeで見積書や請求書のひな形に残った古い年や日付を一覧にし、「直す・残す・空けておく」に分ける手順を解説します。どの日付を直すかを決めるのは人です。">
+<meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-new-year-template-date-check.html">
+<meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-new-year-template-date-check-og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+pre{background:#000;padding:20px;border-radius:5px;overflow-x:auto;margin:20px 0;color:#e2e2e2;font-size:14px;line-height:1.7;}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html"><img src="../images/logo.png" alt="Piste ロゴ"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap">
+<h1>Claude Codeで年明け前に書類のひな形の「去年のまま」を見つける！中小企業のための見積書・請求書・案内文に残った古い年や日付を一覧にして、仕事始めの書き間違いを減らす準備ガイド</h1>
+<p class="meta"></p>
+<p class="lead"><strong>2026年12月26日 ・ 読了目安 約8分</strong></p>
+<p>「年明け最初の見積書を、去年の年のままお客様に送ってしまった」「直したつもりなのに、二枚目の小さな注意書きに去年の日付が残っていた」「申込書の期限が、もう過ぎた日のままになっていた」。年が変わった直後は、書類の日付の間違いが起きやすい時期です。</p>
+<p>年の書き間違いは、担当者がうっかりしているから起きるとは限りません。<strong>書類のひな形の中に、年や日付がどこに何か所書いてあるのかを、だれも一覧で持っていないこと</strong>が、大きな原因の一つです。どこにあるのか分からないので、目についた所だけを直して、残りは気づかないまま使い続けることになります。</p>
+<p>この記事では、Anthropic社の公式AIコーディングツール <strong>Claude Code</strong> を使って、見積書や請求書、案内文などのひな形に残っている古い年や日付を探し、直す所の一覧をつくるまでの手順を、非エンジニアの方向けに整理します。先にはっきりさせておきたいのは、<strong>どの日付を直し、どの日付をそのまま残すかを決めるのは人であり、それを機械に決めさせない</strong>ということです。機械が受け持つのは、日付らしい所を探して並べ、迷う所に印をつけるところまでです。</p>
+<p>なお、共有フォルダ全体の置き方の決まり、来年の営業日カレンダー、年末年始の休みのお知らせ文は、以前の別の記事で扱いました。今回は、<strong>年明けにすぐ使うひな形の中の、年と日付</strong>に絞ります。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">ひな形に「去年のまま」が残る3つの理由</a></li><li><a href="#s2">機械に任せる範囲と、人が決める範囲</a></li><li><a href="#s3">実務5ステップ</a></li><li><a href="#s4">Claude Codeへの頼み方3原則</a></li><li><a href="#s5">よくあるつまずき5型</a></li><li><a href="#s6">業種別の使いどころ</a></li><li><a href="#s7">よくある質問</a></li><li><a href="#s8">まとめ</a></li></ul></div>
+<h2 id="s1">ひな形に「去年のまま」が残る3つの理由</h2>
+<h3>1. 年の書き方が、一つの書類の中でもそろっていない</h3>
+<p>「2026年」「令和8年」「R8」「2026/12」「26年度」。同じ年でも、書き方はいくつもあります。「2026」という文字だけを探して直すと、和暦で書いた所や、短く書いた所が残ります。</p>
+<h3>2. 前に使った書類を写して、次の書類をつくっている</h3>
+<p>ひな形を用意していても、実際には「前回の見積書を写して、数字だけ変える」という進め方になりがちです。前回の日付や有効期限が、そのまま次の書類へ引き継がれていきます。</p>
+<h3>3. 全部を新しい年に変えればよいわけではない</h3>
+<p>年明けにつくる書類でも、12月分の請求書なら、取引の日付は去年のままが正しいはずです。契約を結んだ日や、会社をつくった年も変わりません。直す所と残す所が混ざっているので、まとめて置き換えると、かえって間違いが増えます。</p>
+<h2 id="s2">機械に任せる範囲と、人が決める範囲</h2>
+<table><thead><tr><th>工程</th><th>担当</th><th>内容</th></tr></thead><tbody><tr><td>ひな形を選ぶ</td><td>人</td><td>一月に使う書類を書き出し、いま使っている版を選ぶ</td></tr><tr><td>写しを用意する</td><td>人</td><td>元のファイルとは別に、調べるための写しをつくる</td></tr><tr><td>日付を探す</td><td>機械</td><td>西暦、和暦、年度、期限、曜日を探し、場所と一緒に並べる</td></tr><tr><td>印をつける</td><td>機械</td><td>書かれた文だけでは判断できない所に「人が確かめる」と書く</td></tr><tr><td>直すか残すかを決める</td><td>人</td><td>一覧を一行ずつ見て、直す、残す、空けておく、の三つに分ける</td></tr><tr><td>ひな形を直す</td><td>人</td><td>決めた所を直し、印刷した形で確かめる</td></tr><tr><td>使い始める</td><td>人</td><td>新しいひな形の置き場所を、社内に知らせる</td></tr></tbody></table>
+<p>機械は、その日付が「書き忘れ」なのか「わざと残している」のかまでは知りません。その見分けは、書類を使っている人が行います。</p>
+<h2 id="s3">実務5ステップ</h2>
+<h3>ステップ1：一月に使う書類を、十枚まで書き出す</h3>
+<p>会社にある書類を全部調べる必要はありません。まずは、仕事始めから一月の終わりまでに使うものを、十枚までに絞ります。候補は次のとおりです。</p>
+<ul>
+<li>見積書、納品書、請求書、領収書</li>
+<li>注文書や申込書など、期限を書く欄があるもの</li>
+<li>書類に添える挨拶状や、メールの決まり文句</li>
+<li>店先や受付に貼る案内、値段の表</li>
+<li>社内で使う日報、休みの届け、点検の表</li>
+</ul>
+<p>同じ書類が何種類も見つかったら、いま実際に使っているのはどれかを先に決めます。古い版まで直しても、使う人が迷うだけです。</p>
+<h3>ステップ2：写しをつくり、お客様の情報を外す</h3>
+<p>選んだひな形の写しを、一つのフォルダに集めます。元のファイルはそのまま残しておきます。</p>
+<p>ひな形のつもりのファイルに、前回のお客様の名前や金額、振込先が入ったままになっていることがあります。<strong>写しをつくるときに一度開いて、残っていたら消しておきます</strong>。これは日付とは別に、早めに直しておきたい点でもあるので、見つかった書類の名前を控えておいてください。</p>
+<h3>ステップ3：Claude Codeに、年と日付の一覧を頼む</h3>
+<p>写しがそろったら、そのフォルダでClaude Codeを開き、探して並べるところまでを頼みます。</p>
+<p>頼み方の例です。</p>
+<pre><code>このフォルダにある書類のひな形を読んで、年や日付が書かれている所の一覧をつくってください。
+西暦だけでなく、令和などの和暦、短く書いた年、年度、有効期限、締め切り、曜日も探してください。
+列は「ファイル名」「書かれている場所」「いまの文」「日付の種類」「気になる点」の五つにしてください。
+書かれた文だけでは、直すべきか分からないものには「人が確かめる」と書いてください。
+読み取れなかったファイルや、画像になっていて文字を確かめられない所は、別の一覧に分けてください。
+ひな形のファイルは書き換えず、一覧だけを新しいファイルに保存してください。</code></pre>
+<p>大事なのは、「読み取れなかった所」を別に出してもらうことです。画像として貼った文字や、図の枠の中の文字は、拾いきれないことがあります。一覧に出ていないことと、日付が書かれていないことは同じではありません。</p>
+<h3>ステップ4：一行ずつ、三つに分ける</h3>
+<p>一覧が出てきたら、その書類を使っている人が一行ずつ見て、次の三つに分けます。</p>
+<ul>
+<li><strong>直す</strong>：新しい年に変える所。発行した年の見本、案内文の年、過ぎてしまった期限など</li>
+<li><strong>残す</strong>：去年や昔のままで正しい所。契約を結んだ日、会社をつくった年、去年の取引の日付など</li>
+<li><strong>空けておく</strong>：書くたびに変わる所。「　　年　　月　　日」のような空欄にして、使う人が書き入れる</li>
+</ul>
+<p>迷ったときに役立つのは、三つ目の「空けておく」です。ひな形に年を書き込んでおくと、来年の今ごろも同じ作業が必要になります。毎回変わる所を空欄にしておけば、直し忘れそのものが起きにくくなります。</p>
+<p>「年」と「年度」の違いにも気をつけます。会社の年度が四月に始まるなら、一月になっても年度は変わりません。「年度」と書かれた所は、自社の区切りを知っている人が決めてください。</p>
+<h3>ステップ5：人が直し、印刷した形でもう一度見る</h3>
+<p>分け終わったら、元のひな形を人が直します。直す前に、元のファイルの控えを別の場所に取っておきます。</p>
+<p>直したあとは、画面だけで終わらせず、紙に印刷するか、印刷したときの見え方の画面で確かめます。見る所は次の四つです。</p>
+<ul>
+<li>上の余白や下の余白に入れた、小さな日付</li>
+<li>二枚目以降の注意書き</li>
+<li>日付と曜日の組み合わせ</li>
+<li>有効期限の書き方が、いまのやり方と合っているか</li>
+</ul>
+<p>最後に、直した新しいひな形を決まった場所に置き、「一月からはこれを使ってください」と全員に知らせます。古いひな形は「使わない」と分かる場所へ移します。デスクトップに自分用の写しを置いている人がいないかも、このときに聞いておくと安心です。</p>
+<h2 id="s4">Claude Codeへの頼み方3原則</h2>
+<h3>原則1：「2026を2027に変えて」と頼まない</h3>
+<p>一度に置き換えると、残すべき日付まで変わってしまいます。電話番号や品番の中にたまたま同じ数字が入っていれば、それも変わりかねません。先に一覧を出してもらい、人が分けてから直します。</p>
+<h3>原則2：探してほしい書き方を、並べて伝える</h3>
+<p>「古い日付を探して」だけでは、どこまで探せばよいのかが伝わりきりません。西暦、和暦、年度、期限、曜日と、自社の書類に出てくる書き方を並べて渡します。</p>
+<h3>原則3：見つからなかった所も、報告してもらう</h3>
+<p>一覧に何も出てこなかったファイルがあれば、「日付なし」なのか「読めなかった」のかを分けて書いてもらいます。読めなかったファイルは、人が開いて確かめます。</p>
+<h2 id="s5">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>西暦だけを探す</td><td>和暦や短い書き方が残る</td><td>書き方を並べて、まとめて探してもらう</td></tr><tr><td>全部を新しい年に置き換える</td><td>契約の日や去年の取引の日まで変わる</td><td>直す、残す、空けておく、に分けてから直す</td></tr><tr><td>日付だけを直して曜日を見ない</td><td>日付と曜日が合わない案内になる</td><td>曜日も一覧に入れ、カレンダーと見比べる</td></tr><tr><td>元のひな形で、いきなり試す</td><td>直し間違えたときに戻せない</td><td>写しで調べ、元のファイルの控えも取る</td></tr><tr><td>直したことを知らせない</td><td>古い写しを使い続ける人が出る</td><td>置き場所を一つに決め、全員に伝える</td></tr></tbody></table>
+<h2 id="s6">業種別の使いどころ</h2>
+<table><thead><tr><th>業種</th><th>先に見ておきたい書類</th><th>気をつけたいこと</th></tr></thead><tbody><tr><td>工務店・設備の店</td><td>見積書の有効期限、工事の案内</td><td>工期は現場ごとに変わるので空けておく</td></tr><tr><td>町工場</td><td>納品書、検査の成績書</td><td>去年つくった品物の検査日は変えない</td></tr><tr><td>卸売り・小売店</td><td>値段の表、注文書の締め切り</td><td>値段を変えた日と、書類の日付を合わせる</td></tr><tr><td>飲食店</td><td>予約の案内、店先の貼り紙</td><td>終わった催しの案内が残っていないかを見る</td></tr><tr><td>美容室・サロン</td><td>回数券の説明、予約の案内</td><td>お渡し済みの券の期限は書き換えない</td></tr><tr><td>事務所・士業</td><td>依頼書や委任状の書式、送り状</td><td>決まった書式は、出す先の最新の版を確かめる</td></tr></tbody></table>
+<h2 id="s7">よくある質問</h2>
+<h3>WordやExcelのファイルでも調べられますか</h3>
+<p>調べられます。ただし、書類のつくり方によっては、図の枠の中や、印刷用の余白に入れた文字を拾いきれないことがあります。最初の一枚は、出てきた一覧と元の書類を並べて、抜けがないかを人が見比べてください。</p>
+<h3>直すところまで、Claude Codeに頼んでもよいですか</h3>
+<p>頼むこともできますが、最初は一覧までにしておくのがおすすめです。慣れてきたら、写しのファイルに限って、「直す」と決めた行だけを直してもらい、変えた所の一覧も一緒に出してもらいます。元のファイルを差し替えるのは、人が確かめてからにします。</p>
+<h3>間違えて書き換えられたら、元に戻せますか</h3>
+<p>Claude Codeには、<code>/rewind</code> と入力して、ファイルを前の時点に戻す機能があります。ただし、公式の説明では、変え方によっては戻せないものがあるとされています。この機能だけに頼らず、始める前に元のファイルの控えを取っておいてください。</p>
+<h3>西暦と和暦は、どちらかにそろえたほうがよいですか</h3>
+<p>社内の書類は、どちらかにそろえておくと探しやすくなります。両方を書く場合は、2027年が令和9年にあたることを確かめて、組み合わせを間違えないようにします。役所などに出す書類は、出す先の決まりに合わせてください。</p>
+<h2 id="s8">まとめ</h2>
+<ul>
+<li>年の書き間違いが起きるのは、ひな形のどこに年や日付が書いてあるのかを、一覧で持っていないことが大きな原因の一つ</li>
+<li>直すか残すかを決めるのは人。日付らしい所を探して並べ、迷う所に印をつけるのは機械の仕事</li>
+<li>実務は、十枚まで書き出す、写しをつくる、一覧を頼む、三つに分ける、人が直して印刷した形で見る、の五つ</li>
+<li>まとめて置き換えず、探してほしい書き方を並べて伝え、読めなかった所も報告してもらう</li>
+<li>まずは今日、年明け最初に使う見積書か請求書のひな形を一枚だけ開いて、年と日付が何か所あるかを数えるところから始める</li>
+</ul>
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「自分の会社のひな形を使って、この記事の手順どおりに日付の一覧をつくってみたい」「直してよい所と、残しておく所の分け方を一緒に確かめたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初のひな形一枚分の一覧づくりまでを一緒に進めます</li>
+<li>元のファイルを書き換えさせない頼み方の言葉を、その場で整理します</li>
+<li>来年の年明けにも使い回せる、ひな形の空欄のつくり方をご提案します</li>
+</ul>
+<p>ご希望の方は、下のボタンから導入サポートの詳細をご覧ください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+</body>
+</html>

@@ -9,7 +9,7 @@
 - [AI研修プログラム](https://www.piste-ai.com/training.html): 従業員向け Claude Code 実践研修（全12コマ）。厚生労働省「人材開発支援助成金」の対象
 - [愛知県・西三河の中小企業向けAI導入支援](https://www.piste-ai.com/aichi.html): 地域の事業者向けの案内
 - [代表プロフィール](https://www.piste-ai.com/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））
-- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。252記事
+- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。253記事
 - [RSS](https://www.piste-ai.com/feed.xml) / [サイトマップ](https://www.piste-ai.com/sitemap.xml)
 
 ## 料金（税込）
@@ -213,6 +213,7 @@ CLAUDE.md・権限・スキル・サブエージェントなど、Claude Code �
 
 ヒヤリハット・不良品・点検・納期・外注先・仕様変更など、現場の記録を一覧にして改善につなげる方法。一覧: https://www.piste-ai.com/blog/category-operations.html
 
+- [Claude Codeで年明け前に書類のひな形の「去年のまま」を見つける！中小企業のための見積書・請求書・案内文に残った古い年や日付を一覧にして、仕事始めの書き間違いを減らす準備ガイド](https://www.piste-ai.com/blog/claude-code-new-year-template-date-check.html) (2026-12-26): 年明けに去年の日付のまま書類を出してしまう中小企業向けに、Claude Codeで見積書や請求書のひな形に残った古い年や日付を一覧にし、「直す・残す・空けておく」に分ける手順を解説します。どの日付を直すかを決めるのは人です。
 - [店の日々の点検・手入れは何を記録する？Claude Codeで11種類の記録を1つの表にまとめる方法](https://www.piste-ai.com/blog/claude-code-store-daily-checks.html) (2026-12-25): 清掃・冷蔵庫の温度・戸締り・タオル・照明・灯油など、店の日々の点検と手入れの記録を1つの表にまとめる方法を解説。11種類それぞれの記録する項目と、Claude Codeへの頼み方の例、続けるための決まりを、非エンジニアの店長・経営者向けに整理しました。
 - [Claude Codeで年始の挨拶回りの「訪問メモ」をつくる！中小企業のための去年の約束と今年話したいことを、取引先ごとに数行でまとめる準備ガイド](https://www.piste-ai.com/blog/claude-code-new-year-greeting-visit-memo.html) (2026-12-24): 年始の挨拶回りが「今年もよろしく」だけで終わってしまう中小企業向けに、Claude Codeで去年の記録を整理し、取引先ごとに六行までの「訪問メモ」の下書きをつくる手順を解説します。伺う先や話すことを決めるのは人です。
 - [Claude Codeで年末年始の「もしもの連絡表」をつくる！中小企業のための休み中のトラブルをだれが受けて、どこへつなぐかを一枚にまとめる準備ガイド](https://www.piste-ai.com/blog/claude-code-holiday-emergency-contact-sheet.html) (2026-12-23): 年末年始の休み中に困りごとの電話が社長へ集まってしまう中小企業向けに、Claude Codeで社内のメモを整理し、だれが受けてどこへつなぐかを一枚の「もしもの連絡表」の下書きにまとめる手順を解説します。当番や急ぎの線引きを決めるのは人です。

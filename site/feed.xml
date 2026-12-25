@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Fri, 25 Dec 2026 15:23:22 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 26 Dec 2026 06:58:00 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeで年明け前に書類のひな形の「去年のまま」を見つける！中小企業のための見積書・請求書・案内文に残った古い年や日付を一覧にして、仕事始めの書き間違いを減らす準備ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-new-year-template-date-check.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-new-year-template-date-check.html</guid>
+    <pubDate>Sat, 26 Dec 2026 09:00:00 +0900</pubDate>
+    <category>業務記録・現場改善</category>
+    <description>年明けに去年の日付のまま書類を出してしまう中小企業向けに、Claude Codeで見積書や請求書のひな形に残った古い年や日付を一覧にし、「直す・残す・空けておく」に分ける手順を解説します。どの日付を直すかを決めるのは人です。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-new-year-template-date-check-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>店の日々の点検・手入れは何を記録する？Claude Codeで11種類の記録を1つの表にまとめる方法</title>
     <link>https://www.piste-ai.com/blog/claude-code-store-daily-checks.html</link>
@@ -267,15 +276,6 @@
     <category>業務記録・現場改善</category>
     <description>釣り銭の記録が締めの紙や金庫のメモや両替の控えに分かれている中小企業の店向けに、Claude Codeで日ごとの始めた額・両替・数えた人の一覧をそろえ、締めで合っている日と合わない日を見分ける材料を整える手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-change-fund-exchange-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで値札と店頭の値段の表示の記録を整える！中小企業のための品物ごとの表示した値段と変えた日と貼り替えた人の一覧づくりとレジと合っている表示・食い違いのある表示を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-price-tag-display-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-price-tag-display-records.html</guid>
-    <pubDate>Wed, 18 Nov 2026 09:00:00 +0900</pubDate>
-    <category>業務記録・現場改善</category>
-    <description>値段の表示が棚の札や品物のシールや貼り紙やレジの登録に分かれている中小企業の店向けに、Claude Codeで品物ごとの表示した値段・変えた日・貼り替えた人の一覧をそろえ、レジと合っている表示と食い違いのある表示を見分ける材料を整える手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-price-tag-display-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
