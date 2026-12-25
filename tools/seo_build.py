@@ -163,7 +163,7 @@ TITLE_OVERRIDES = {
     "claude-code-google-drive-integration": "Claude Code × Googleドライブ連携で資料整理を自動化",
     "claude-code-hotpepper-beauty-integration": "Claude Code × ホットペッパービューティーで口コミ返信を自動化",
     "claude-code-food-delivery-integration": "Claude Code × フードデリバリー連携でメニュー文を自動化",
-    "claude-code-microsoft-teams-integration": "Claude Code × Microsoft Teams連携で会議要約を自動化",
+    "claude-code-microsoft-teams-integration": "Claude Code × Microsoft Teams連携の方法｜会議の要約",
     "claude-code-rakuraku-seisan-integration": "Claude Code × 楽楽精算連携で経費精算をAI自動化",
     "claude-code-timee-integration": "Claude Code × タイミー連携で募集文・手順書をAI自動化",
     "claude-code-zoho-integration": "Claude Code × Zoho連携で顧客管理・見積請求をAI自動化",

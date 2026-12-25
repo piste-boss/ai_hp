@@ -1,1 +1,1 @@
-{"target": "弥生会計で帳簿をつけている中小企業・個人事業主", "outcome": "仕訳の下書き・勘定科目の判断・CSVチェック・月次レポートを Claude Code に任せ、人が確認して計上できる", "requirement": "Claude Code と、弥生会計や口座・カードから書き出した取引CSV"}
+{"target": "弥生会計で帳簿をつけている中小企業・個人事業主", "outcome": "仕訳の下書き・勘定科目の判断・CSVチェック・月次レポートを Claude Code に任せ、人が確認して計上できる", "requirement": "Claude Code と、口座・カードなどの取引 CSV（弥生会計 Next の公式 MCP 連携は 2026年12月以降リリース予定）"}
