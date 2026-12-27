@@ -75,7 +75,7 @@ CAT_RULES = {
         "loop-scheduler", "model-cost", "permission-security", "plan-mode", "playwright-automation",
         "remote-control", "skills-knowledge", "slash-commands", "subagent-team", "team-parallel",
         "websearch-research", "troubleshooting", "task-delegation", "confidential-data", "backup-and-recovery",
-        "deliverable-review", "automation-handover", "automation-inventory", "automation-effect", "request-phrase-book", "resume-work",
+        "deliverable-review", "automation-handover", "automation-inventory", "automation-effect", "request-phrase-book", "resume-work", "scheduled-tasks",
     ],
     "finance": [
         "cashflow", "gross-margin", "fixed-cost", "loan-repayment", "receivables", "invoice-amount",
@@ -212,6 +212,7 @@ TITLE_OVERRIDES = {
     "claude-code-new-year-greeting-visit-memo": "Claude Codeで年始の挨拶回りの訪問メモをつくる",
     "claude-code-request-phrase-book": "Claude Codeでうまくいった頼み方を「頼み方帳」に残す",
     "claude-code-new-year-template-date-check": "Claude Codeで書類のひな形に残った去年の日付を見つける",
+    "claude-code-scheduled-tasks-holiday-shutdown": "Claude Codeの定期実行は年末年始にPCを切るとどうなる？",
     "claude-code-resume-work-after-holiday": "Claude Codeのやりかけの会話を年明けに続きから始める方法",
 }
 

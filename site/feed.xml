@@ -6,7 +6,7 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Mon, 28 Dec 2026 07:43:09 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 07:43:45 +0900</lastBuildDate>
   <item>
     <title>Claude Codeでやりかけの仕事は、年明けに続きから始められる？中小企業のための「会話の残し方」と「引き継ぎメモ」のつくり方ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-resume-work-after-holiday.html</link>
@@ -15,6 +15,15 @@
     <category>Claude Codeの使い方</category>
     <description>Claude Codeのやりかけの会話は、年明けに続きから始められます。会話が残る期間、休み前に名前をつけて引き継ぎメモを残す4ステップ、再開のときに変わった所を確かめる頼み方を、中小企業向けにまとめました。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-resume-work-after-holiday-og.jpg" type="image/jpeg" length="0"/>
+  </item>
+  <item>
+    <title>Claude Codeの定期実行は、年末年始にパソコンを切るとどうなる？中小企業のための「休み前に止める予定」と「年明けに動かし直す予定」の分け方ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-scheduled-tasks-holiday-shutdown.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-scheduled-tasks-holiday-shutdown.html</guid>
+    <pubDate>Sun, 27 Dec 2026 09:00:00 +0900</pubDate>
+    <category>Claude Codeの使い方</category>
+    <description>年末年始にパソコンを切ると、Claude Codeの定期実行はどうなるのかを中小企業向けに解説します。パソコンの中の予定とクラウドの予定の動き方の違い、休み前に止めるものの分け方、年明けに抜けた日付を埋める手順をまとめました。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-scheduled-tasks-holiday-shutdown-og.jpg" type="image/jpeg" length="0"/>
   </item>
   <item>
     <title>Claude Codeで年明け前に書類のひな形の「去年のまま」を見つける！中小企業のための見積書・請求書・案内文に残った古い年や日付を一覧にして、仕事始めの書き間違いを減らす準備ガイド</title>
@@ -267,15 +276,6 @@
     <category>AI導入の基礎</category>
     <description>防犯カメラの記録が録画機や業者の控えや記憶に分かれている中小企業向けに、Claude Codeでカメラごとの映る範囲と映像の残る日数、見返した日と理由と見た人の一覧をそろえ、理由の残っている見返しと残っていない見返しを見分ける手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-security-camera-footage-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで天気と客数の記録を整える！中小企業のための日ごとの天気と気温と客数と売上の一覧づくりと天気に左右された日・左右されなかった日を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-weather-customer-count-records.html</guid>
-    <pubDate>Sun, 22 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>天気と客数の記録が締めの紙や日報やカレンダーに分かれている中小企業の店向けに、Claude Codeで日ごとの天気・気温・客数・売上・用意した量と余った量の一覧をそろえ、天気に左右された日と左右されなかった日を見分ける材料を整える手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-weather-customer-count-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
