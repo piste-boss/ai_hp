@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Sat, 26 Dec 2026 07:39:55 +0900</lastBuildDate>
+  <lastBuildDate>Mon, 28 Dec 2026 06:57:29 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeでやりかけの仕事は、年明けに続きから始められる？中小企業のための「会話の残し方」と「引き継ぎメモ」のつくり方ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-resume-work-after-holiday.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-resume-work-after-holiday.html</guid>
+    <pubDate>Mon, 28 Dec 2026 09:00:00 +0900</pubDate>
+    <category>Claude Codeの使い方</category>
+    <description>Claude Codeのやりかけの会話は、年明けに続きから始められます。会話が残る期間、休み前に名前をつけて引き継ぎメモを残す4ステップ、再開のときに変わった所を確かめる頼み方を、中小企業向けにまとめました。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-resume-work-after-holiday-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeで年明け前に書類のひな形の「去年のまま」を見つける！中小企業のための見積書・請求書・案内文に残った古い年や日付を一覧にして、仕事始めの書き間違いを減らす準備ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-new-year-template-date-check.html</link>
@@ -267,15 +276,6 @@
     <category>AI導入の基礎</category>
     <description>天気と客数の記録が締めの紙や日報やカレンダーに分かれている中小企業の店向けに、Claude Codeで日ごとの天気・気温・客数・売上・用意した量と余った量の一覧をそろえ、天気に左右された日と左右されなかった日を見分ける材料を整える手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-weather-customer-count-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeでお客様のスタンプカードとポイントの記録を整える！中小企業のためのお客様ごとの押した日と貯まった数と特典を渡した日の一覧づくりと渡し済みの特典・渡し忘れの特典を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-stamp-point-card-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-stamp-point-card-records.html</guid>
-    <pubDate>Fri, 20 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>スタンプカードとポイントの記録がお客様のカードや控えのノートや特典のメモに分かれている中小企業の店向けに、Claude Codeでお客様ごとの押した日・貯まった数・特典を渡した日の一覧をそろえ、渡し済みと渡し忘れを見分ける材料を整える手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-stamp-point-card-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
