@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Mon, 28 Dec 2026 19:03:51 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 06:58:08 +0900</lastBuildDate>
+  <item>
+    <title>Claude Codeは「去年の前提」を覚えたまま年を越す？中小企業のための「覚え書き」の年末点検ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-memory-year-end-check.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-memory-year-end-check.html</guid>
+    <pubDate>Tue, 29 Dec 2026 09:00:00 +0900</pubDate>
+    <category>Claude Codeの使い方</category>
+    <description>Claude Codeが自分で書き留める「覚え書き」は、年が変わっても自動では消えません。去年の値段や担当、終わった期限が残っていないかを一覧にして、残す・直す・消すを人が決める年末点検の4ステップを、中小企業向けにまとめました。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-memory-year-end-check-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Code × 勘定奉行連携で仕訳データの準備と点検を軽くする｜受入用CSVの作り方と確認手順</title>
     <link>https://www.piste-ai.com/blog/claude-code-kanjo-bugyo-integration.html</link>
@@ -267,15 +276,6 @@
     <category>AI導入の基礎</category>
     <description>お客様のアレルギーの申し出の記録が台帳の余白や伝票や記憶に分かれている中小企業向けに、Claude Codeで申し出ごとの受けた日と避ける食材と伝えた先の一覧をそろえ、最後まで伝わった申し出と途中で途切れた申し出を見分ける手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-allergy-request-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで贈り物の包装とのしの記録を整える！中小企業のための品物ごとの受けた日とのしの書き方と渡す日の一覧づくりと受けたとおりに渡せた品・食い違いのあった品を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-gift-wrapping-noshi-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-gift-wrapping-noshi-records.html</guid>
-    <pubDate>Wed, 25 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>贈り物の包装とのしの記録がメモや記憶に分かれている中小企業向けに、Claude Codeで品物ごとの受けた日とのしの書き方と渡す日の一覧をそろえ、受けたとおりに渡せた品と食い違いのあった品を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-gift-wrapping-noshi-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>
