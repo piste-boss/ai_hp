@@ -29,3 +29,8 @@ audit/20260910/redesign/before/
 # 認証情報
 .env
 **/.env
+
+# 重い確認用画像・ローカルのバックアップ・重複画像（手元だけに置く）
+audit/20261221-design/
+audit/local_backup_*/
+site/images/* ([0-9])*
