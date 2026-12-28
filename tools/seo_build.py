@@ -775,7 +775,7 @@ def cta_sub_block() -> str:
             "導入サポートの内容と料金を見る</a></p>"
             # 研修ページへの導線（2026-12-21）。記事から /training へのリンクが助成金記事にしかなく、流入が 0 だった
             f'<p class="seo-cta-sub seo-cta-training">社員にまとめて教えたい場合は <a href="{TRAINING_HREF}" data-cta="end">'
-            "AI研修プログラム（全12コマ・助成金の対象）</a></p><!-- /seo:ctasub -->")
+            "AI研修プログラム（全12コマ・助成金の対象になる場合あり）</a></p><!-- /seo:ctasub -->")
 
 
 def add_cta_sub(body: str) -> str:
