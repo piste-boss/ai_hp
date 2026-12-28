@@ -1062,7 +1062,7 @@ def build_blog_index(arts: list[Article], by_slug: dict):
 
 # ---------------------------------------------------------------- トップページ等の画像差し替え
 def swap_top_images():
-    for name in ("index.html", "training.html", "about.html", "claude-code-support.html", "aichi.html", "hekinan.html"):
+    for name in ("index.html", "training.html", "about.html", "claude-code-support.html", "aichi.html", "hekinan.html", "tokyo.html", "osaka.html", "yokohama.html", "nagoya.html"):
         p = ROOT / name
         if not p.exists():
             continue
@@ -1104,7 +1104,7 @@ def build_sitemap(arts: list[Article]):
     today = datetime.now(JST).strftime("%Y-%m-%d")
     latest = max(a.iso for a in arts) if arts else today
     urls = [(SITE + "/", latest, "daily", "1.0")]
-    for name, pr in (("training.html", "0.8"), ("about.html", "0.7"), ("claude-code-support.html", "0.8"), ("aichi.html", "0.6"), ("hekinan.html", "0.6")):
+    for name, pr in (("training.html", "0.8"), ("about.html", "0.7"), ("claude-code-support.html", "0.8"), ("aichi.html", "0.6"), ("hekinan.html", "0.6"), ("tokyo.html", "0.6"), ("osaka.html", "0.6"), ("yokohama.html", "0.6"), ("nagoya.html", "0.6")):
         if (ROOT / name).exists():
             urls.append((f"{SITE}/{name}", file_lastmod(ROOT / name), "monthly", pr))
     urls.append((f"{SITE}/blog/", latest, "daily", "0.9"))
@@ -1150,6 +1150,10 @@ def build_llms(arts: list[Article]):
         f"- [AI研修プログラム]({SITE}/training.html): 従業員向け Claude Code 実践研修（全12コマ）。厚生労働省「人材開発支援助成金」の対象",
         f"- [愛知県・西三河の中小企業向けAI導入支援]({SITE}/aichi.html): 地域の事業者向けの案内",
         f"- [碧南市の会社・お店向けAI導入支援]({SITE}/hekinan.html): 碧南市の事業者向けの案内（訪問・オンライン）",
+        f"- [東京の中小企業向けAI導入支援]({SITE}/tokyo.html): 東京の事業者向けの案内（オンライン）と、使える公的支援",
+        f"- [大阪の中小企業向けAI導入支援]({SITE}/osaka.html): 大阪の事業者向けの案内（オンライン）と、使える公的支援",
+        f"- [横浜の中小企業向けAI導入支援]({SITE}/yokohama.html): 横浜の事業者向けの案内（オンライン）と、使える公的支援",
+        f"- [名古屋の中小企業向けAI導入支援]({SITE}/nagoya.html): 名古屋の事業者向けの案内（訪問・オンライン）と、使える公的支援",
         f"- [代表プロフィール]({SITE}/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））",
         f"- [ブログ一覧]({SITE}/blog/): 毎日更新。{len(arts)}記事",
         f"- [RSS]({SITE}/feed.xml) / [サイトマップ]({SITE}/sitemap.xml)",

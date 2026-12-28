@@ -312,3 +312,9 @@ AIO の要点・米国調査・構造化データ・残タスクは `20260910_ai
 - **API 上限（10回/日）は GAS とローカルで共通。** 手動で `clarity_export.py --force` を使うと GAS の分と合わせて上限に達する
 - 日次の md レポート（`audit/clarity/YYYYMMDD_piste_ai_clarity.md`）は GAS 版では作られない。内訳は `detail` シートを読む
 - スクリプトの更新は Apps Script API（`~/.claude/credentials/google_script_boss_token.json`）で `projects.updateContent`。clasp は pistei.com2019 でログインしているため使えない
+
+## 地域ページ（2026-12-28）
+
+- `/aichi`・`/hekinan`・`/tokyo`・`/osaka`・`/yokohama`・`/nagoya`。地名だけを替えた複製は作らない。市ごとに業務例・公的支援を調べ、出典を付ける
+- 東京・大阪・横浜に事務所はないと明記する。訪問の案内は愛知県内だけ。所在地（JSON-LD も）は碧南市のまま
+- 助成金・補助金は年度で変わる。確認日を書き、年度替わり（3〜4月）に公式ページで見直す
