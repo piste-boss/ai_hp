@@ -21,8 +21,8 @@
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude Code × カラーミーショップ連携で受注対応を自動化</title>
-<meta name="description" content="Claude Codeとカラーミーショップの運営を組み合わせ、商品ページの説明文づくり・受注対応の文面・メルマガづくり・売上の振り返りをAI自動化する方法を解説。ネットショップ運営者・個人店が非エンジニアでも取り組める活用例・業種別シーン・導入4ステップ・注意点を紹介します。">
+<title>Claude×カラーミーショップ連携｜公式AIコネクターの使い方</title>
+<meta name="description" content="カラーミーショップ公式の「AIコネクター」で Claude とつなぐ手順を解説。受注・商品・在庫の確認と更新でできること、メルマガやレビュー返信など下書きまでにとどまること、実データを変える操作の注意点を表で整理します。">
 <meta name="keywords" content="Claude Code,カラーミーショップ,ネットショップ,EC,商品ページ,受注対応,メルマガ,個人店,売上アップ,業務効率化,AI活用">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -65,8 +65,8 @@ footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-siz
   <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
   <meta name="author" content="石川 卓">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Claude Code × カラーミーショップ連携で受注対応を自動化">
-  <meta property="og:description" content="Claude Codeとカラーミーショップの運営を組み合わせ、商品ページの説明文づくり・受注対応の文面・メルマガづくり・売上の振り返りをAI自動化する方法を解説。ネットショップ運営者・個人店が非エンジニアでも取り組める活用例・業種別シーン・導入4ステップ・注意点を紹介します。">
+  <meta property="og:title" content="Claude×カラーミーショップ連携｜公式AIコネクターの使い方">
+  <meta property="og:description" content="カラーミーショップ公式の「AIコネクター」で Claude とつなぐ手順を解説。受注・商品・在庫の確認と更新でできること、メルマガやレビュー返信など下書きまでにとどまること、実データを変える操作の注意点を表で整理します。">
   <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-colorme-integration.html">
   <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-colorme-integration-og.jpg">
   <meta property="og:image:width" content="1200">
@@ -77,10 +77,10 @@ footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-siz
   <meta property="article:author" content="https://www.piste-ai.com/about.html">
   <meta property="article:section" content="ツール連携">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Claude Code × カラーミーショップ連携で受注対応を自動化">
-  <meta name="twitter:description" content="Claude Codeとカラーミーショップの運営を組み合わせ、商品ページの説明文づくり・受注対応の文面・メルマガづくり・売上の振り返りをAI自動化する方法を解説。ネットショップ運営者・個人店が非エンジニアでも取り組める活用例・業種別シーン・導入4ステップ・注意点を紹介します。">
+  <meta name="twitter:title" content="Claude×カラーミーショップ連携｜公式AIコネクターの使い方">
+  <meta name="twitter:description" content="カラーミーショップ公式の「AIコネクター」で Claude とつなぐ手順を解説。受注・商品・在庫の確認と更新でできること、メルマガやレビュー返信など下書きまでにとどまること、実データを変える操作の注意点を表で整理します。">
   <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-colorme-integration-og.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-colorme-integration.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-colorme-integration.html"},"url":"https://www.piste-ai.com/blog/claude-code-colorme-integration.html","headline":"Claude Code × カラーミーショップ連携で商品ページ・受注対応・メルマガをAI自動化！ネットショップ運営者の売上アップガイド","alternativeHeadline":"Claude Code × カラーミーショップ連携で受注対応を自動化","description":"Claude Codeとカラーミーショップの運営を組み合わせ、商品ページの説明文づくり・受注対応の文面・メルマガづくり・売上の振り返りをAI自動化する方法を解説。ネットショップ運営者・個人店が非エンジニアでも取り組める活用例・業種別シーン・導入4ステップ・注意点を紹介します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-colorme-integration-og.jpg","width":1200,"height":800},"datePublished":"2026-07-20T09:00:00+09:00","dateModified":"2026-09-10T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"ツール連携","keywords":["Claude Code","カラーミーショップ","ネットショップ","EC","商品ページ","受注対応","メルマガ","個人店","売上アップ","業務効率化","AI活用"],"wordCount":3364,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"ツール連携","item":"https://www.piste-ai.com/blog/category-tool-integration.html"},{"@type":"ListItem","position":4,"name":"Claude Code × カラーミーショップ連携で受注対応を自動化","item":"https://www.piste-ai.com/blog/claude-code-colorme-integration.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-colorme-integration.html#faq","mainEntity":[{"@type":"Question","name":"プログラミングの知識がなくても使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Claude Codeは日本語で指示するだけで文章づくりやデータの整理を手伝ってくれます。難しい専門用語を覚える必要はなく、普段の言葉で「こうしたい」と伝えるだけで十分です。"}},{"@type":"Question","name":"文章づくりが苦手でも大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"できます。Claude Codeに「この商品の魅力を分かりやすく伝えて」と伝えれば、複数の言い回しを提案してくれます。その中から自店に合うものを選んで整えるだけです。"}},{"@type":"Question","name":"導入にどのくらい時間がかかりますか？","acceptedAnswer":{"@type":"Answer","text":"1つの課題に絞れば、数日で形になります。最初から全部をやろうとせず、小さく始めて使いながら広げていくのが失敗しないコツです。"}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-colorme-integration.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-colorme-integration.html"},"url":"https://www.piste-ai.com/blog/claude-code-colorme-integration.html","headline":"Claude Code × カラーミーショップ連携で商品ページ・受注対応・メルマガをAI自動化！ネットショップ運営者の売上アップガイド","alternativeHeadline":"Claude×カラーミーショップ連携｜公式AIコネクターの使い方","description":"カラーミーショップ公式の「AIコネクター」で Claude とつなぐ手順を解説。受注・商品・在庫の確認と更新でできること、メルマガやレビュー返信など下書きまでにとどまること、実データを変える操作の注意点を表で整理します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-colorme-integration-og.jpg","width":1200,"height":800},"datePublished":"2026-07-20T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"ツール連携","keywords":["Claude Code","カラーミーショップ","ネットショップ","EC","商品ページ","受注対応","メルマガ","個人店","売上アップ","業務効率化","AI活用"],"wordCount":4383,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"ツール連携","item":"https://www.piste-ai.com/blog/category-tool-integration.html"},{"@type":"ListItem","position":4,"name":"Claude×カラーミーショップ連携｜公式AIコネクターの使い方","item":"https://www.piste-ai.com/blog/claude-code-colorme-integration.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-colorme-integration.html#faq","mainEntity":[{"@type":"Question","name":"プログラミングの知識がなくても使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Claude Codeは日本語で指示するだけで文章づくりやデータの整理を手伝ってくれます。難しい専門用語を覚える必要はなく、普段の言葉で「こうしたい」と伝えるだけで十分です。"}},{"@type":"Question","name":"カラーミーショップの公式コネクターはありますか？","acceptedAnswer":{"@type":"Answer","text":"あります。2026年3月に始まった「カラーミーショップ AIコネクター」です。アプリストアから追加でき、受注・商品・顧客などの確認と更新を Claude に頼めます。"}},{"@type":"Question","name":"文章づくりが苦手でも大丈夫ですか？","acceptedAnswer":{"@type":"Answer","text":"できます。Claude Codeに「この商品の魅力を分かりやすく伝えて」と伝えれば、複数の言い回しを提案してくれます。その中から自店に合うものを選んで整えるだけです。"}},{"@type":"Question","name":"導入にどのくらい時間がかかりますか？","acceptedAnswer":{"@type":"Answer","text":"コネクターの追加と接続は画面の案内に沿って進みます。その後は1つの課題に絞り、結果を見ながら指示を直していきます。最初から全部をやろうとせず、小さく始めて使いながら広げていくのが失敗しないコツです。"}}]}]}</script>
   <style id="seo-style">
 .seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
 .seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
@@ -136,7 +136,7 @@ body > footer{color:#a9a9a9}
 <h1>Claude Code × カラーミーショップ連携で商品ページ・受注対応・メルマガをAI自動化！ネットショップ運営者の売上アップガイド</h1>
 <!-- seo:meta -->
 <nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-tool-integration.html">ツール連携</a></nav>
-<p class="seo-postmeta"><time datetime="2026-07-20">公開日：2026年7月20日</time><time datetime="2026-09-10">更新日：2026年9月10日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<p class="seo-postmeta"><time datetime="2026-07-20">公開日：2026年7月20日</time><time datetime="2026-12-28">更新日：2026年12月28日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
 <!-- /seo:meta -->
 
 <div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
@@ -144,10 +144,27 @@ body > footer{color:#a9a9a9}
 </div>
 
 <!-- seo:points -->
-<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>カラーミーショップを少人数で運営しているネットショップの店主</li><li><strong>できるようになること：</strong>商品説明文・受注連絡文・メルマガの下書きを Claude Code に作らせ、人が確認して公開する運用を始められる</li><li><strong>必要なもの：</strong>Claude Code と、商品情報・注文データ・過去のメルマガの記録</li></ul></div>
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>カラーミーショップを少人数で運営しているネットショップの店主</li><li><strong>できるようになること：</strong>公式の AIコネクターで Claude とつなぎ、受注・在庫の確認や商品ページの下書きを頼める。任せてよい操作と、人が確認する操作を分けられる</li><li><strong>必要なもの：</strong>カラーミーショップのアカウントと、Claude の有料プラン（公式の案内は Pro 以上）。つながずに CSV を渡す方法でも可</li></ul></div>
 <!-- /seo:points -->
 <p class="lead">「カラーミーショップでネットショップを運営しているけれど、商品ページの説明文づくりに時間がとられる」「受注対応やメルマガ配信まで手が回らない」——そんな悩みを抱えるネットショップ運営者や個人店の店主は少なくありません。カラーミーショップは自由なカスタマイズに強いクラウド型のECサービスで、こだわりのある店づくりをしたい事業者に選ばれています。本記事では、Anthropic公式のAIコーディングエージェント<strong>Claude Code</strong>と<strong>カラーミーショップ</strong>の運営を組み合わせ、商品ページ・受注対応・メルマガづくりを、プログラミング不要で効率化する方法を解説します。</p>
 
+<h2 id="connect">Claude とカラーミーショップはどう連携しますか？</h2>
+<p><strong>カラーミーショップ公式の「カラーミーショップ AIコネクター」を使うと、受注・商品・在庫・顧客・クーポンなどの確認と更新を、Claude に日本語で頼めます。</strong>2026年3月に始まった機能で、アプリストアから追加します。コネクターはカラーミーショップの全プランで無料ですが、公式の案内では Claude の有料プラン（Pro 以上）が必要とされています。</p>
+<table>
+<thead><tr><th>やりたいこと</th><th>つなぎ方</th><th>注意</th></tr></thead>
+<tbody>
+<tr><td>受注・売上・在庫・アクセスの確認</td><td>AIコネクター</td><td>見るだけなので、最初に試すのに向いている</td></tr>
+<tr><td>商品の登録・更新、クーポンの作成</td><td>AIコネクター</td><td>ショップの実データが変わる。実行前に内容を人が確認する</td></tr>
+<tr><td>受注の更新・キャンセル、受注に関するメールの送信</td><td>AIコネクター</td><td>お客様に影響する。慣れるまでは下書きだけ頼み、操作は管理画面で行う</td></tr>
+<tr><td>メルマガ・レビューへの返信</td><td>文面の下書きだけ Claude に頼む</td><td>公式の機能一覧に、メルマガの配信とレビューへの返信投稿は見当たらない</td></tr>
+<tr><td>つながずに試す</td><td>商品・受注などの CSV を書き出して Claude Code に渡す</td><td>顧客の氏名や住所など、不要な列は消してから渡す</td></tr>
+</tbody>
+</table>
+<h3>つなぐ手順</h3>
+<ol><li>カラーミーショップのアプリストアで「カラーミーショップ AIコネクター」を追加する</li><li>アプリの設定画面で、接続用の URL を確認する</li><li>Claude の設定の「コネクタ」で、カスタムコネクタとしてその URL を追加する</li><li>画面の案内に沿って、ショップへの接続を承認する</li></ol>
+<h3>最初に試す指示の例</h3>
+<blockquote style="padding:14px 20px;margin:16px 0 20px">先月の受注を商品ごとに集計して、売れた数の多い順に表にしてください。確認だけで、商品や受注のデータは変更しないでください。</blockquote>
+<p>※2026年12月28日時点で、カラーミーショップの公式ページ（<a href="https://shop-pro.jp/news/20260309-aiconnector/" target="_blank" rel="noopener">AIコネクターのお知らせ</a>・<a href="https://app.shop-pro.jp/apps/956/" target="_blank" rel="noopener">アプリストア</a>）を確認した内容です。手順は公式の案内に基づくもので、当社で動作を検証したものではありません。</p>
 <div class="toc">
 <h2>目次</h2>
 <ul>
@@ -165,6 +182,9 @@ body > footer{color:#a9a9a9}
 <p>商品を登録するたびに、商品ページや在庫、注文のデータが蓄積されます。さらに、メルマガ配信やクーポン、レビューといった集客・リピート施策の仕組みもあり、ファンづくりに使えます。</p>
 <p>一方で、商品ページの説明文を一つずつ書いたり、注文のたびにお礼や発送の連絡文を用意したり、メルマガのネタを毎回考えたりする作業は、少人数で運営する店舗にとって後回しになりがちです。この繰り返し作業こそ、Claude Codeで効率化できる部分です。</p>
 
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">カラーミーショップとの連携は、まず Claude Code のセットアップから</p><p>カラーミーショップとつなぐ前に必要なインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます。業務への組み込みは継続プランで伴走します。</p><p>ご相談は無料です。フォームでも LINE でも受け付けています。</p><div class="seo-midcta-actions"><a class="seo-midcta-btn" href="../#contact" data-cta="mid">無料で相談する</a><a class="seo-midcta-line" href="https://lin.ee/Pul5f6V" target="_blank" rel="noopener" data-cta="mid">LINEで相談する</a></div><p class="seo-midcta-more"><a href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></p></aside>
+<!-- /seo:midcta -->
 <h2 id="s2">2. Claude Code はカラーミーショップ運営の何を手伝えますか？</h2>
 
 <div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
@@ -179,16 +199,13 @@ body > footer{color:#a9a9a9}
 <tbody>
 <tr><td>商品ページづくり</td><td>商品の特徴やターゲットを伝えると、魅力が伝わる説明文を店舗らしいトーンで複数パターン作成</td></tr>
 <tr><td>受注対応の文面</td><td>注文のお礼、発送のお知らせ、問い合わせへの返信の下書きを丁寧に作成</td></tr>
-<tr><td>メルマガづくり</td><td>季節やイベントに合わせた配信のネタ出しから、本文の下書きまでを用意</td></tr>
+<tr><td>メルマガづくり</td><td>季節やイベントに合わせた配信のネタ出しから、本文の下書きまでを用意（配信は管理画面で行う）</td></tr>
 <tr><td>売上の振り返り</td><td>書き出した注文データから、売れ筋や購入の傾向を整理して見える化</td></tr>
-<tr><td>レビュー対応</td><td>寄せられた声への返信文や、口コミを踏まえた改善のヒントを整理</td></tr>
+<tr><td>レビュー対応</td><td>寄せられた声の整理と、返信文の下書き（投稿は人が行う）</td></tr>
 </tbody>
 </table>
-<p>ポイントは、Claude Codeが作るのはあくまで「たたき台」だということです。最終的な公開や配信の判断は人が行うことで、店舗らしさを保ちながら手間だけを大きく減らせます。</p>
+<p>AIコネクターでつなぐと、商品の更新や受注のキャンセルのように、実際のデータを変える操作も頼めます。変える操作は、内容を表示させて人が確かめてから実行する、と決めておいてください。</p>
 
-<!-- seo:midcta -->
-<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">カラーミーショップとの連携は、まず Claude Code のセットアップから</p><p>カラーミーショップとつなぐ前に必要なインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます。業務への組み込みは継続プランで伴走します。</p><p>ご相談は無料です。フォームでも LINE でも受け付けています。</p><div class="seo-midcta-actions"><a class="seo-midcta-btn" href="../#contact" data-cta="mid">無料で相談する</a><a class="seo-midcta-line" href="https://lin.ee/Pul5f6V" target="_blank" rel="noopener" data-cta="mid">LINEで相談する</a></div><p class="seo-midcta-more"><a href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></p></aside>
-<!-- /seo:midcta -->
 <h2 id="s3">3. 業種別の活用シーン</h2>
 
 <div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
@@ -208,7 +225,7 @@ body > footer{color:#a9a9a9}
 <h3>ステップ1：解きたい課題を1つに絞る</h3>
 <p>「新商品の説明文づくりを早くしたい」「メルマガを続けられるようにしたい」など、まずは最初に解きたい課題を1つに決めます。目的が定まると、Claude Codeへの指示も明確になり、作業の方向性がぶれません。</p>
 <h3>ステップ2：材料を準備する</h3>
-<p>カラーミーショップの商品情報や注文データ、これまでのメルマガやお知らせの記録などを手元にまとめます。Claude Codeにこうした材料を渡すことで、自店の世界観に合った文章がつくりやすくなります。個人が特定できる情報は必要な範囲だけにとどめましょう。</p>
+<p>AIコネクターでつなぐか、管理画面から CSV を書き出します。あわせて、カラーミーショップの商品情報や注文データ、これまでのメルマガやお知らせの記録などを手元にまとめます。Claude Codeにこうした材料を渡すことで、自店の世界観に合った文章がつくりやすくなります。個人が特定できる情報は必要な範囲だけにとどめましょう。</p>
 <h3>ステップ3：たたき台を作って整える</h3>
 <p>「この商品の説明文を3パターン作って」「発送完了のお知らせ文を丁寧に作って」と指示し、出てきた下書きを確認しながら実際の店舗運営に反映していきます。最初から完璧を目指さず、試しながら育てるのがコツです。</p>
 <h3>ステップ4：発信のリズムを決める</h3>
@@ -226,10 +243,12 @@ body > footer{color:#a9a9a9}
 <h2 id="s6">6. よくある質問（FAQ）</h2>
 <h3>Q. プログラミングの知識がなくても使えますか？</h3>
 <p>はい。Claude Codeは日本語で指示するだけで文章づくりやデータの整理を手伝ってくれます。難しい専門用語を覚える必要はなく、普段の言葉で「こうしたい」と伝えるだけで十分です。</p>
+<h3>Q. カラーミーショップの公式コネクターはありますか？</h3>
+<p>あります。2026年3月に始まった「カラーミーショップ AIコネクター」です。アプリストアから追加でき、受注・商品・顧客などの確認と更新を Claude に頼めます。</p>
 <h3>Q. 文章づくりが苦手でも大丈夫ですか？</h3>
 <p>できます。Claude Codeに「この商品の魅力を分かりやすく伝えて」と伝えれば、複数の言い回しを提案してくれます。その中から自店に合うものを選んで整えるだけです。</p>
 <h3>Q. 導入にどのくらい時間がかかりますか？</h3>
-<p>1つの課題に絞れば、数日で形になります。最初から全部をやろうとせず、小さく始めて使いながら広げていくのが失敗しないコツです。</p>
+<p>コネクターの追加と接続は画面の案内に沿って進みます。その後は1つの課題に絞り、結果を見ながら指示を直していきます。最初から全部をやろうとせず、小さく始めて使いながら広げていくのが失敗しないコツです。</p>
 
 <div class="cta" id="cta">
 <h2>Claude Code導入サポートのご案内</h2>

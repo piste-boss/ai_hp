@@ -1,1 +1,1 @@
-{"target": "Dropbox の命名や共有リンクの管理が属人化している中小企業", "outcome": "案件フォルダの自動生成、書類の自動仕分け、共有リンクの棚卸しなどを Claude Code に指示して定例化できる", "requirement": "Claude Code と、Dropbox App（API）のアクセストークン"}
+{"target": "Dropbox の命名や共有リンクの管理が担当者まかせになっている中小企業", "outcome": "Dropbox 公式の接続口で Claude とつなぎ、ファイルの検索・仕分け・名前の統一・共有リンクの一覧づくりを頼める。画面で行う作業も区別できる", "requirement": "Claude Code と Dropbox のアカウント（APIアプリの自作・アクセストークンは不要）"}

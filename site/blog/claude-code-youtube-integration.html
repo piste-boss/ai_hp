@@ -21,8 +21,8 @@
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude Code × YouTube連携で動画運用をAI自動化</title>
-<meta name="description" content="Claude CodeとYouTubeを連携し、概要欄・タグ作成、タイトル案、字幕・チャプター整形、コメント返信、動画台本、再生分析を非エンジニアでも自動化する方法を解説。動画運用が続かない中小企業向けの活用シーンと導入4ステップを紹介。">
+<title>ClaudeとYouTubeは連携できる？動画の読み込みと字幕の渡し方</title>
+<meta name="description" content="Claude は YouTube 動画の映像や音声をそのまま見られません。自社動画の字幕と再生データを YouTube Studio から書き出して渡し、要約・概要欄・チャプター・分析の下書きを作る手順を、できること・できないことの表と指示の例で解説します。">
 <meta name="keywords" content="Claude Code,YouTube,動画マーケティング,概要欄,字幕,チャプター,動画運用,業務自動化,生成AI,DX">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -55,8 +55,8 @@ th{background:var(--dark);color:var(--gold-light);}
   <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
   <meta name="author" content="石川 卓">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Claude Code × YouTube連携で動画運用をAI自動化">
-  <meta property="og:description" content="Claude CodeとYouTubeを連携し、概要欄・タグ作成、タイトル案、字幕・チャプター整形、コメント返信、動画台本、再生分析を非エンジニアでも自動化する方法を解説。動画運用が続かない中小企業向けの活用シーンと導入4ステップを紹介。">
+  <meta property="og:title" content="ClaudeとYouTubeは連携できる？動画の読み込みと字幕の渡し方">
+  <meta property="og:description" content="Claude は YouTube 動画の映像や音声をそのまま見られません。自社動画の字幕と再生データを YouTube Studio から書き出して渡し、要約・概要欄・チャプター・分析の下書きを作る手順を、できること・できないことの表と指示の例で解説します。">
   <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-youtube-integration.html">
   <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-youtube-integration-og.jpg">
   <meta property="og:image:width" content="1200">
@@ -67,10 +67,10 @@ th{background:var(--dark);color:var(--gold-light);}
   <meta property="article:author" content="https://www.piste-ai.com/about.html">
   <meta property="article:section" content="ツール連携">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Claude Code × YouTube連携で動画運用をAI自動化">
-  <meta name="twitter:description" content="Claude CodeとYouTubeを連携し、概要欄・タグ作成、タイトル案、字幕・チャプター整形、コメント返信、動画台本、再生分析を非エンジニアでも自動化する方法を解説。動画運用が続かない中小企業向けの活用シーンと導入4ステップを紹介。">
+  <meta name="twitter:title" content="ClaudeとYouTubeは連携できる？動画の読み込みと字幕の渡し方">
+  <meta name="twitter:description" content="Claude は YouTube 動画の映像や音声をそのまま見られません。自社動画の字幕と再生データを YouTube Studio から書き出して渡し、要約・概要欄・チャプター・分析の下書きを作る手順を、できること・できないことの表と指示の例で解説します。">
   <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-youtube-integration-og.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-youtube-integration.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-youtube-integration.html"},"url":"https://www.piste-ai.com/blog/claude-code-youtube-integration.html","headline":"Claude Code × YouTube連携で動画運用をAI自動化！中小企業の概要欄・字幕・分析レポート作成ガイド","alternativeHeadline":"Claude Code × YouTube連携で動画運用をAI自動化","description":"Claude CodeとYouTubeを連携し、概要欄・タグ作成、タイトル案、字幕・チャプター整形、コメント返信、動画台本、再生分析を非エンジニアでも自動化する方法を解説。動画運用が続かない中小企業向けの活用シーンと導入4ステップを紹介。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-youtube-integration-og.jpg","width":1200,"height":800},"datePublished":"2026-06-06T09:00:00+09:00","dateModified":"2026-09-10T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"ツール連携","keywords":["Claude Code","YouTube","動画マーケティング","概要欄","字幕","チャプター","動画運用","業務自動化","生成AI","DX"],"wordCount":3756,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"ツール連携","item":"https://www.piste-ai.com/blog/category-tool-integration.html"},{"@type":"ListItem","position":4,"name":"Claude Code × YouTube連携で動画運用をAI自動化","item":"https://www.piste-ai.com/blog/claude-code-youtube-integration.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-youtube-integration.html#faq","mainEntity":[{"@type":"Question","name":"プログラミングの知識がなくても使えますか。","acceptedAnswer":{"@type":"Answer","text":"はい。Claude Codeは日本語の指示で操作でき、初期設定さえ整えれば非エンジニアの方でも運用できます。設定部分はサポートを利用すると安心です。"}},{"@type":"Question","name":"すでに公開している動画にも活用できますか。","acceptedAnswer":{"@type":"Answer","text":"これまでに公開した動画の情報や書き起こしを読み込み、概要欄の改善や字幕の整形に活用できます。新しい動画だけでなく、過去の動画の見直しにも使えます。"}},{"@type":"Question","name":"概要欄やタイトルの公開までAIに任せて大丈夫ですか。","acceptedAnswer":{"@type":"Answer","text":"下書き作成までをAIに任せ、公開前に人が確認・修正する運用を推奨します。これにより効率と品質を両立できます。"}},{"@type":"Question","name":"どれくらいの工数削減になりますか。","acceptedAnswer":{"@type":"Answer","text":"概要欄づくり・字幕整形・コメント対応・分析にかけていた時間を中心に、月数時間〜十数時間の削減が見込めるケースが多く、空いた時間を撮影や企画に回せます。"}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-youtube-integration.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-youtube-integration.html"},"url":"https://www.piste-ai.com/blog/claude-code-youtube-integration.html","headline":"Claude Code × YouTube連携で動画運用をAI自動化！中小企業の概要欄・字幕・分析レポート作成ガイド","alternativeHeadline":"ClaudeとYouTubeは連携できる？動画の読み込みと字幕の渡し方","description":"Claude は YouTube 動画の映像や音声をそのまま見られません。自社動画の字幕と再生データを YouTube Studio から書き出して渡し、要約・概要欄・チャプター・分析の下書きを作る手順を、できること・できないことの表と指示の例で解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-youtube-integration-og.jpg","width":1200,"height":800},"datePublished":"2026-06-06T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"ツール連携","keywords":["Claude Code","YouTube","動画マーケティング","概要欄","字幕","チャプター","動画運用","業務自動化","生成AI","DX"],"wordCount":4679,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"ツール連携","item":"https://www.piste-ai.com/blog/category-tool-integration.html"},{"@type":"ListItem","position":4,"name":"ClaudeとYouTubeは連携できる？動画の読み込みと字幕の渡し方","item":"https://www.piste-ai.com/blog/claude-code-youtube-integration.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-youtube-integration.html#faq","mainEntity":[{"@type":"Question","name":"プログラミングの知識がなくても使えますか。","acceptedAnswer":{"@type":"Answer","text":"はい。Claude Codeは日本語の指示で操作でき、初期設定さえ整えれば非エンジニアの方でも運用できます。設定部分はサポートを利用すると安心です。"}},{"@type":"Question","name":"すでに公開している動画にも活用できますか。","acceptedAnswer":{"@type":"Answer","text":"自社のチャンネルの動画なら、字幕をダウンロードして渡すことで、概要欄の改善や字幕の整形に活用できます。新しい動画だけでなく、過去の動画の見直しにも使えます。"}},{"@type":"Question","name":"概要欄やタイトルの公開までAIに任せて大丈夫ですか。","acceptedAnswer":{"@type":"Answer","text":"下書き作成までをAIに任せ、公開前に人が確認・修正する運用を推奨します。これにより効率と品質を両立できます。"}},{"@type":"Question","name":"YouTube の URL を貼れば、Claude が動画を見て要約してくれますか。","acceptedAnswer":{"@type":"Answer","text":"映像や音声をそのまま見ることはできません。URL だけでは、題名や説明文から推測した答えになることがあります。字幕のテキストを渡してください。"}},{"@type":"Question","name":"どれくらいの工数削減になりますか。","acceptedAnswer":{"@type":"Answer","text":"動画の本数や長さで変わります。まず1本で、概要欄とチャプターを作る時間を、今までと比べてみてください。"}}]}]}</script>
   <style id="seo-style">
 .seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
 .seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
@@ -123,7 +123,7 @@ body > footer{color:#a9a9a9}
 <h1>Claude Code × YouTube連携で動画運用をAI自動化！中小企業の概要欄・字幕・分析レポート作成ガイド</h1>
 <!-- seo:meta -->
 <nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-tool-integration.html">ツール連携</a></nav>
-<p class="seo-postmeta"><time datetime="2026-06-06">公開日：2026年6月6日</time><time datetime="2026-09-10">更新日：2026年9月10日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<p class="seo-postmeta"><time datetime="2026-06-06">公開日：2026年6月6日</time><time datetime="2026-12-28">更新日：2026年12月28日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
 <!-- /seo:meta -->
 
 <div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
@@ -131,10 +131,26 @@ body > footer{color:#a9a9a9}
 </div>
 
 <!-- seo:points -->
-<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>YouTubeで集客したいが公開後の付帯作業に追われている中小企業</li><li><strong>できるようになること：</strong>概要欄・タグ・タイトル案・字幕・チャプター・コメント返信・再生データ分析の下書きを Claude Code に任せられる</li><li><strong>必要なもの：</strong>Claude Code と、動画の書き起こしテキスト・再生データの書き出し</li></ul></div>
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>YouTubeで集客したいが、公開後の概要欄づくりや分析に手が回らない中小企業</li><li><strong>できるようになること：</strong>自社動画の字幕と再生データを Claude に渡し、概要欄・チャプター・コメント返信・分析の下書きを作れる。できないこと（動画の視聴）も分かる</li><li><strong>必要なもの：</strong>Claude Code と、YouTube Studio からダウンロードした字幕・書き出した再生データ</li></ul></div>
 <!-- /seo:points -->
-<p>「集客のためにYouTubeを始めたものの、動画を出した後の概要欄づくりやタイトル付けに時間を取られている」「字幕やチャプターを入れたいが、手作業では追いつかない」「再生数は見ているが、どの動画が効いているのか分析まで手が回らない」――動画マーケティングに取り組む中小企業の多くが、撮影そのものよりも、その後の編集まわりの事務作業に疲れてしまいます。AnthropicのAIコーディングツール「<strong>Claude Code</strong>」とYouTubeを連携させれば、タイトル・概要欄・タグの作成から、字幕やチャプターの下書き、コメント対応文の作成、再生データの分析レポートまでを非エンジニアでも自動化できます。本記事ではその仕組みと活用法を、専門知識がない方にもわかる形で解説します。</p>
+<p>「集客のためにYouTubeを始めたものの、動画を出した後の概要欄づくりやタイトル付けに時間を取られている」「字幕やチャプターを入れたいが、手作業では追いつかない」「再生数は見ているが、どの動画が効いているのか分析まで手が回らない」――動画マーケティングに取り組む中小企業の多くが、撮影そのものよりも、その後の編集まわりの事務作業に疲れてしまいます。AnthropicのAIコーディングツール「<strong>Claude Code</strong>」に自社動画の字幕と再生データを渡せば、タイトル・概要欄・タグの作成から、字幕やチャプターの下書き、コメント対応文の作成、再生データの分析レポートまで、日本語の指示で進められます。本記事ではその仕組みと活用法を、専門知識がない方にもわかる形で解説します。</p>
 
+<h2 id="connect">Claude と YouTube は連携できますか？動画は読み込めますか？</h2>
+<p><strong>Claude は動画の映像や音声をそのまま見ることはできません。字幕（文字起こし）のテキストと、YouTube Studio から書き出した数値を渡す方法が確実です。</strong>Google 公式の YouTube 用の接続口（MCP）は、2026年12月28日時点で確認できませんでした。</p>
+<table>
+<thead><tr><th>やりたいこと</th><th>渡すもの</th><th>注意</th></tr></thead>
+<tbody>
+<tr><td>動画の要約・概要欄・チャプターの下書き</td><td>自社動画の字幕ファイル</td><td>自動字幕は誤字が混じるため、固有名詞を確認する</td></tr>
+<tr><td>再生データの分析</td><td>YouTube Studio から書き出した表</td><td>書き出しは500行まで</td></tr>
+<tr><td>他社の動画の要約</td><td>公式の API では他人の動画の字幕を取得できない</td><td>URL を貼るだけでは、題名や説明文だけから答えることがある</td></tr>
+<tr><td>動画情報の一括取得</td><td>YouTube Data API（自分で設定）</td><td>既定は1日10,000ユニットまで。視聴維持率などは別の API か書き出しを使う</td></tr>
+</tbody>
+</table>
+<h3>字幕と数値の用意のしかた</h3>
+<ol><li><strong>字幕</strong>：YouTube Studio で自社の動画を開き、字幕のメニューからダウンロードする</li><li><strong>数値</strong>：YouTube Studio のアナリティクス（インサイト）で「詳細モード」を開き、「現在のビューをエクスポート」で書き出す</li><li>2つのファイルを同じフォルダに置き、Claude Code でそのフォルダを開いて指示する</li></ol>
+<h3>最初に試す指示の例</h3>
+<blockquote style="padding:14px 20px;margin:16px 0 20px">この字幕から、概要欄の文章とチャプターの案を作ってください。チャプターは 00:00 から始め、3つ以上、それぞれ10秒以上にしてください。聞き取りがあやしい固有名詞は「要確認」と書いてください。</blockquote>
+<p>※2026年12月28日時点で、Google と Anthropic の公式ページ（<a href="https://support.google.com/youtube/answer/2734705?hl=ja" target="_blank" rel="noopener">YouTube の字幕</a>・<a href="https://support.google.com/youtube/answer/9717005?hl=ja" target="_blank" rel="noopener">データの書き出し</a>・<a href="https://developers.google.com/youtube/v3/docs/captions/download" target="_blank" rel="noopener">字幕 API</a>・<a href="https://support.claude.com/en/articles/8241126-what-kinds-of-documents-can-i-upload-to-claude" target="_blank" rel="noopener">Claude が読めるファイル</a>）を確認した内容です。手順は公式の案内に基づくもので、当社で動作を検証したものではありません。</p>
 <h2>1. YouTube運用が続かなくなる理由</h2>
 <p>YouTubeは無料で始められ、検索にも強い集客チャネルとして中小企業にも広がっています。一方で、動画を撮ること以上に、公開後の付帯作業を続けることが難しく、次のような理由で更新が止まりがちです。</p>
 <ul>
@@ -146,6 +162,9 @@ body > footer{color:#a9a9a9}
 </ul>
 <p>これらは「文章を考える」「書き起こしを整える」「データから傾向をまとめる」という、まさにAIが得意とする作業です。</p>
 
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">YouTubeとの連携は、まず Claude Code のセットアップから</p><p>YouTubeとつなぐ前に必要なインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。業務への組み込みは継続プランで伴走します。</p><p>ご相談は無料です。フォームでも LINE でも受け付けています。</p><div class="seo-midcta-actions"><a class="seo-midcta-btn" href="../#contact" data-cta="mid">無料で相談する</a><a class="seo-midcta-line" href="https://lin.ee/Pul5f6V" target="_blank" rel="noopener" data-cta="mid">LINEで相談する</a></div><p class="seo-midcta-more"><a href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></p></aside>
+<!-- /seo:midcta -->
 <h2>2. Claude Code は YouTube 運用の何を自動化できますか？</h2>
 
 <div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
@@ -166,9 +185,6 @@ body > footer{color:#a9a9a9}
 </table>
 <p>Claude Codeは「指示→計画→データ処理→結果報告」を一連の流れでこなすため、動画ごとに付帯作業を手作業で繰り返す必要がなく、専用の管理ツールを開発するよりはるかに少ない工数で導入できます。</p>
 
-<!-- seo:midcta -->
-<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">YouTubeとの連携は、まず Claude Code のセットアップから</p><p>YouTubeとつなぐ前に必要なインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。業務への組み込みは継続プランで伴走します。</p><p>ご相談は無料です。フォームでも LINE でも受け付けています。</p><div class="seo-midcta-actions"><a class="seo-midcta-btn" href="../#contact" data-cta="mid">無料で相談する</a><a class="seo-midcta-line" href="https://lin.ee/Pul5f6V" target="_blank" rel="noopener" data-cta="mid">LINEで相談する</a></div><p class="seo-midcta-more"><a href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></p></aside>
-<!-- /seo:midcta -->
 <h2>3. 動画運用を効率化する活用6選</h2>
 
 <div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
@@ -205,7 +221,7 @@ body > footer{color:#a9a9a9}
 <h2>5. 非エンジニアが YouTube 連携を始める手順は？</h2>
 <ol>
 <li><strong>業務の棚卸し</strong>：まず「概要欄づくり」「字幕整形」「再生分析」など、どの作業を自動化したいかを一つに絞ります。</li>
-<li><strong>YouTube側の準備</strong>：動画情報の取得（<a href="https://developers.google.com/youtube/v3?hl=ja" target="_blank" rel="noopener">YouTube Data API</a>）や、書き起こし・再生データの書き出しを必要最小限の範囲で整えます。設定が不安な場合はサポートを利用すると確実です。</li>
+<li><strong>YouTube側の準備</strong>：<a href="#connect">上の手順</a>で、自社動画の字幕と再生データを書き出します。動画情報を定期的に集めたくなった段階で、<a href="https://developers.google.com/youtube/v3?hl=ja" target="_blank" rel="noopener">YouTube Data API</a> を検討します。設定が不安な場合はサポートを利用すると確実です。</li>
 <li><strong>Claude Codeへの業務指示</strong>：「この要点で概要欄とタグを作って」「この書き起こしを字幕に整えて」といった指示を、テンプレートとして登録します。他のツールとの受け渡しを自動化したい場合は<a href="claude-code-zapier-integration.html">Zapier との連携</a>が選択肢になります。</li>
 <li><strong>定期運用と人による最終確認</strong>：下書き作成までをAIに任せ、公開前に必ず人が内容を確認します。これを習慣化することで無理なく継続できます。</li>
 </ol>
@@ -221,12 +237,13 @@ body > footer{color:#a9a9a9}
 
 <h2>7. よくある質問</h2>
 <p><strong>Q. プログラミングの知識がなくても使えますか。</strong><br>はい。Claude Codeは日本語の指示で操作でき、初期設定さえ整えれば非エンジニアの方でも運用できます。設定部分はサポートを利用すると安心です。</p>
-<p><strong>Q. すでに公開している動画にも活用できますか。</strong><br>これまでに公開した動画の情報や書き起こしを読み込み、概要欄の改善や字幕の整形に活用できます。新しい動画だけでなく、過去の動画の見直しにも使えます。</p>
+<p><strong>Q. すでに公開している動画にも活用できますか。</strong><br>自社のチャンネルの動画なら、字幕をダウンロードして渡すことで、概要欄の改善や字幕の整形に活用できます。新しい動画だけでなく、過去の動画の見直しにも使えます。</p>
 <p><strong>Q. 概要欄やタイトルの公開までAIに任せて大丈夫ですか。</strong><br>下書き作成までをAIに任せ、公開前に人が確認・修正する運用を推奨します。これにより効率と品質を両立できます。</p>
-<p><strong>Q. どれくらいの工数削減になりますか。</strong><br>概要欄づくり・字幕整形・コメント対応・分析にかけていた時間を中心に、月数時間〜十数時間の削減が見込めるケースが多く、空いた時間を撮影や企画に回せます。</p>
+<p><strong>Q. YouTube の URL を貼れば、Claude が動画を見て要約してくれますか。</strong><br>映像や音声をそのまま見ることはできません。URL だけでは、題名や説明文から推測した答えになることがあります。字幕のテキストを渡してください。</p>
+<p><strong>Q. どれくらいの工数削減になりますか。</strong><br>動画の本数や長さで変わります。まず1本で、概要欄とチャプターを作る時間を、今までと比べてみてください。</p>
 
 <!-- seo:related -->
-<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-slack-integration.html"><img src="../images/blog-claude-code-slack-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">Claude Code × Slack連携で社内コミュニケーションをAI自動化</span></a><a class="seo-related-card" href="claude-code-zapier-integration.html"><img src="../images/blog-claude-code-zapier-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">Claude Code × Zapier連携で業務自動化を10倍加速</span></a><a class="seo-related-card" href="claude-code-kintone-integration.html"><img src="../images/blog-claude-code-kintone-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">Claude Code × kintone連携で業務アプリをAI自動運用</span></a></div>
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-slack-integration.html"><img src="../images/blog-claude-code-slack-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">ClaudeとSlackの連携方法｜公式コネクタでできること</span></a><a class="seo-related-card" href="claude-code-zapier-integration.html"><img src="../images/blog-claude-code-zapier-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">Claude Code × Zapier連携で業務自動化を10倍加速</span></a><a class="seo-related-card" href="claude-code-kintone-integration.html"><img src="../images/blog-claude-code-kintone-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">Claude Code × kintone連携で業務アプリをAI自動運用</span></a></div>
 <p class="seo-related-more"><a href="category-tool-integration.html">「ツール連携」の記事一覧を見る</a></p></section>
 <!-- /seo:related -->
 <div class="cta">

@@ -172,6 +172,7 @@ SEOの後処理が組み込まれていないため、**新しい記事ほど検
   （1時間でできるのはインストール・認証・最初の指示・安全な設定まで。業務への組み込みは継続プラン）。
   クリックは GA4 / Clarity のイベント `support_page_click`（`cta_position` = mid / end）で計測する（`site/js/analytics.js`）。
   背景: 記事流入 4 週 618 セッションに対し、同ページへの到達が 2 週で 0。記事から同ページへのリンクが 1 本もなかった（`20261123_seo_check.md`）。
+- **流入の多い連携記事10本は、冒頭にも相談と LINE の枠を置く**（2026-12-28、`seo:topcta`）。対象は `tools/seo_build.py` の `TOPCTA_SLUGS`。目次の直前に入り、中盤の枠は本文 60% 地点へ下がる。クリックは `contact_click`・`line_click` の `cta_position` = top で分けて見る。
 - **AI 研修のページ（`/training`）への導線**（2026-12-21）。`tools/seo_build.py` が末尾相談枠の `seo:ctasub` の中に「AI研修プログラム（全12コマ・助成金の対象）」のリンクを生成する（手で書かない。助成金記事は相談枠そのものが研修ページ行きなので対象外）。
   クリックは GA4 / Clarity のイベント `training_page_click` で計測する。`cta_kind` はこの自動リンクを除いて相談枠の行き先を判定する。
 - 自社フォーム行きの相談枠の料金は「1時間 ¥10,000（税込）」。ココナラの出品料金（税込3,000円）は**ココナラへ送る枠にだけ**書く。seo_build.py が旧表記を置き換える。
@@ -263,7 +264,7 @@ GA4/Clarity・canonical・OGP・Article(BlogPosting)・BreadcrumbList（4階層�
 |---|---|
 | `spot_view` | トップの導入サポート（1時間 ¥10,000）`#spot` |
 | `plans_view` | トップの継続プラン `#plans`、`/claude-code-support` の `#price`、`/training` の `#cost` |
-| `line_view` | トップの LINE 案内 `#line-cta`、記事の中ほどの LINE ボタン `.seo-midcta-line` |
+| `line_view` | トップの LINE 案内 `#line-cta`、記事の案内枠の LINE ボタン `.seo-midcta-line`（冒頭の枠がある記事は冒頭のボタンで数える） |
 | `contact_view` | トップのお問い合わせ `#contact` |
 
 手順（結果は点検レポートに「料金・LINE への到達」の章として書く）:
@@ -272,6 +273,8 @@ GA4/Clarity・canonical・OGP・Article(BlogPosting)・BreadcrumbList（4階層�
 2. Clarity のヒートマップ（トップ・`/claude-code-support`、PC とモバイル別、30日）のスクロール表で到達率を、クリック表で「料金プラン」「LINE」のクリック数を読む。イベントで絞り込むと、料金を見た人の録画だけを見られる
 3. スクロール表の % と欄の位置を対応させる。トップの位置（2026-12-28、PC／スマホ）: 導入サポート 30〜34%／26〜31%、継続プラン 34〜41%／31〜40%、LINE 案内 79〜88%／81〜88%、お問い合わせ 88〜96%／88〜95%。**トップの構成を変えたら測り直す**
 4. 右下の固定 LINE ボタン（`.line-float`）はトップの先頭では隠れ、下へ進むと出る。固定ボタンのクリックは LINE 案内への到達とは別に数える
+
+問い合わせフォームは 2026-12-28 の変更で「ご相談内容」を任意にした（必須は名前とメールだけ。空欄は `contact.mjs` が「（ご相談内容の記入なし）」を補って送る）。
 
 `*_view` はキーイベントにしない（見ただけで成果ではないため）。欄の id・クラスを変えるときは analytics.js の `sections` も直す。Clarity の Data Export API では欄ごとの到達は取れない（ページ平均のスクロール深度だけ）。
 

@@ -1,1 +1,1 @@
-{"target": "PayPayを導入している飲食店・サロン・小売店などの実店舗経営者", "outcome": "PayPayの売上データを曜日別・時間帯別に整理し、クーポンや告知文の下書きを用意できる", "requirement": "Claude Code と、PayPay管理画面から書き出した売上データ"}
+{"target": "PayPayを導入している飲食店・サロン・小売店などの実店舗経営者", "outcome": "PayPay for Business から取引履歴の CSV を書き出し、曜日別・時間帯別の売上集計と告知文の下書きを作れる", "requirement": "Claude Code と、PayPay for Business の取引履歴 CSV（ブランドオーナーか「取引の閲覧」の権限）"}

@@ -30,3 +30,14 @@ test('success requires a positive upstream acknowledgement', async () => {
     assert.equal((await contact(request())).status, 502);
   } finally { global.fetch = old; }
 });
+test('an empty message is accepted and forwarded with a note, name and email stay required', async () => {
+  const old = global.fetch;
+  let sent;
+  global.fetch = async (_url, opts) => { sent = JSON.parse(opts.body); return Response.json({ status: 'ok' }); };
+  try {
+    assert.equal((await contact(request({ ...body, message: '  ', category: '' }))).status, 200);
+    assert.equal(sent.message, '（ご相談内容の記入なし）');
+    assert.equal((await contact(request({ ...body, name: '' }))).status, 400);
+    assert.equal((await contact(request({ ...body, email: '' }))).status, 400);
+  } finally { global.fetch = old; }
+});

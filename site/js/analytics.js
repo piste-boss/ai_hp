@@ -27,7 +27,7 @@
     if (!allowed.has(name)) return;
     const safe = { page_location: cleanLocation };
     if (parameters.method === 'contact_form') safe.method = 'contact_form';
-    if (['mid', 'end'].includes(parameters.cta_position)) safe.cta_position = parameters.cta_position;
+    if (['top', 'mid', 'end'].includes(parameters.cta_position)) safe.cta_position = parameters.cta_position;
     window.gtag('event', name, safe);
     window.clarity('event', name);
   };

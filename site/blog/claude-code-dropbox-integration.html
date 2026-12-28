@@ -21,8 +21,8 @@
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude Code × Dropbox連携で社内ファイル管理・共有をAI自動化</title>
-<meta name="description" content="Claude CodeとDropboxを連携し、ファイル整理・共有リンク発行・契約書管理・バックアップ運用を非エンジニアでも自動化できる方法を解説。資料が散らかりがちな中小企業向け活用7選と4ステップ導入。">
+<title>ClaudeとDropboxの連携方法｜公式MCPでできること</title>
+<meta name="description" content="Claude と Dropbox を公式の MCP サーバーでつなぐ手順を解説。ファイルの検索・移動・名前の変更・共有リンクの作成はでき、リンクの無効化や権限の解除は画面で行います。中小企業のファイル整理の始め方を表と指示の例で紹介します。">
 <meta name="keywords" content="Claude Code,Dropbox連携,ファイル管理,クラウドストレージ,ファイル共有自動化,契約書管理,中小企業,DX,生成AI,業務自動化">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -55,8 +55,8 @@ th{background:var(--dark);color:var(--gold-light);}
   <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
   <meta name="author" content="石川 卓">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Claude Code × Dropbox連携で社内ファイル管理・共有をAI自動化">
-  <meta property="og:description" content="Claude CodeとDropboxを連携し、ファイル整理・共有リンク発行・契約書管理・バックアップ運用を非エンジニアでも自動化できる方法を解説。資料が散らかりがちな中小企業向け活用7選と4ステップ導入。">
+  <meta property="og:title" content="ClaudeとDropboxの連携方法｜公式MCPでできること">
+  <meta property="og:description" content="Claude と Dropbox を公式の MCP サーバーでつなぐ手順を解説。ファイルの検索・移動・名前の変更・共有リンクの作成はでき、リンクの無効化や権限の解除は画面で行います。中小企業のファイル整理の始め方を表と指示の例で紹介します。">
   <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-dropbox-integration.html">
   <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-dropbox-integration-og.jpg">
   <meta property="og:image:width" content="1200">
@@ -67,10 +67,10 @@ th{background:var(--dark);color:var(--gold-light);}
   <meta property="article:author" content="https://www.piste-ai.com/about.html">
   <meta property="article:section" content="ツール連携">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Claude Code × Dropbox連携で社内ファイル管理・共有をAI自動化">
-  <meta name="twitter:description" content="Claude CodeとDropboxを連携し、ファイル整理・共有リンク発行・契約書管理・バックアップ運用を非エンジニアでも自動化できる方法を解説。資料が散らかりがちな中小企業向け活用7選と4ステップ導入。">
+  <meta name="twitter:title" content="ClaudeとDropboxの連携方法｜公式MCPでできること">
+  <meta name="twitter:description" content="Claude と Dropbox を公式の MCP サーバーでつなぐ手順を解説。ファイルの検索・移動・名前の変更・共有リンクの作成はでき、リンクの無効化や権限の解除は画面で行います。中小企業のファイル整理の始め方を表と指示の例で紹介します。">
   <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-dropbox-integration-og.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-dropbox-integration.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-dropbox-integration.html"},"url":"https://www.piste-ai.com/blog/claude-code-dropbox-integration.html","headline":"Claude Code × Dropbox連携で社内ファイル管理・共有・自動整理をAI自動化！中小企業のクラウドストレージ運用ガイド","alternativeHeadline":"Claude Code × Dropbox連携で社内ファイル管理・共有をAI自動化","description":"Claude CodeとDropboxを連携し、ファイル整理・共有リンク発行・契約書管理・バックアップ運用を非エンジニアでも自動化できる方法を解説。資料が散らかりがちな中小企業向け活用7選と4ステップ導入。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-dropbox-integration-og.jpg","width":1200,"height":800},"datePublished":"2026-05-29T09:00:00+09:00","dateModified":"2026-09-10T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"ツール連携","keywords":["Claude Code","Dropbox連携","ファイル管理","クラウドストレージ","ファイル共有自動化","契約書管理","中小企業","DX","生成AI","業務自動化"],"wordCount":3803,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"ツール連携","item":"https://www.piste-ai.com/blog/category-tool-integration.html"},{"@type":"ListItem","position":4,"name":"Claude Code × Dropbox連携で社内ファイル管理・共有をAI自動化","item":"https://www.piste-ai.com/blog/claude-code-dropbox-integration.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-dropbox-integration.html#faq","mainEntity":[{"@type":"Question","name":"1. Dropboxの料金プランは何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"個人プランでも基本的なAPI連携は可能ですが、ビジネスプランの方が権限管理・監査ログ・容量の面で安心です。社内で複数人が使う場合はビジネスプランを推奨します。"}},{"@type":"Question","name":"2. 既存のフォルダ階層を壊してしまわないか不安です。","acceptedAnswer":{"@type":"Answer","text":"Claude Codeは事前に「移動先・新フォルダ作成内容」を提示し、確認後に実行する運用が可能です。試験運用フェーズでは「ドライラン（提案だけして実行しない）」モードで動かすのがおすすめです。"}},{"@type":"Question","name":"3. 非エンジニアでも本当に使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。基本操作は日本語のチャット指示で完結します。導入時のAPI設定・初期ルール作成だけ伴走支援を受ければ、その後は社内の事務担当者がそのまま運用できます。"}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-dropbox-integration.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-dropbox-integration.html"},"url":"https://www.piste-ai.com/blog/claude-code-dropbox-integration.html","headline":"Claude Code × Dropbox連携で社内ファイル管理・共有・自動整理をAI自動化！中小企業のクラウドストレージ運用ガイド","alternativeHeadline":"ClaudeとDropboxの連携方法｜公式MCPでできること","description":"Claude と Dropbox を公式の MCP サーバーでつなぐ手順を解説。ファイルの検索・移動・名前の変更・共有リンクの作成はでき、リンクの無効化や権限の解除は画面で行います。中小企業のファイル整理の始め方を表と指示の例で紹介します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-dropbox-integration-og.jpg","width":1200,"height":800},"datePublished":"2026-05-29T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"ツール連携","keywords":["Claude Code","Dropbox連携","ファイル管理","クラウドストレージ","ファイル共有自動化","契約書管理","中小企業","DX","生成AI","業務自動化"],"wordCount":4749,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"ツール連携","item":"https://www.piste-ai.com/blog/category-tool-integration.html"},{"@type":"ListItem","position":4,"name":"ClaudeとDropboxの連携方法｜公式MCPでできること","item":"https://www.piste-ai.com/blog/claude-code-dropbox-integration.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-dropbox-integration.html#faq","mainEntity":[{"@type":"Question","name":"1. Dropboxの料金プランは何が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"公式の接続口に必要なプランは、確認した範囲のヘルプには明記がありませんでした。まずお使いのアカウントで接続できるかを確かめてください。共有リンクの有効期限のように、プランによって使えない機能もあります。"}},{"@type":"Question","name":"2. 既存のフォルダ階層を壊してしまわないか不安です。","acceptedAnswer":{"@type":"Answer","text":"Claude Codeは事前に「移動先・新フォルダ作成内容」を提示し、確認後に実行する運用が可能です。試験運用フェーズでは「ドライラン（提案だけして実行しない）」モードで動かすのがおすすめです。"}},{"@type":"Question","name":"3. 非エンジニアでも本当に使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。基本操作は日本語のチャット指示で完結します。接続と初期ルールづくりで迷う場合は、最初だけ支援を受ける方法もあります。"}}]}]}</script>
   <style id="seo-style">
 .seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
 .seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
@@ -123,7 +123,7 @@ body > footer{color:#a9a9a9}
 <h1>Claude Code × Dropbox連携で社内ファイル管理・共有・自動整理をAI自動化！中小企業のクラウドストレージ運用ガイド</h1>
 <!-- seo:meta -->
 <nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-tool-integration.html">ツール連携</a></nav>
-<p class="seo-postmeta"><time datetime="2026-05-29">公開日：2026年5月29日</time><time datetime="2026-09-10">更新日：2026年9月10日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<p class="seo-postmeta"><time datetime="2026-05-29">公開日：2026年5月29日</time><time datetime="2026-12-28">更新日：2026年12月28日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
 <!-- /seo:meta -->
 
 <div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
@@ -131,10 +131,28 @@ body > footer{color:#a9a9a9}
 </div>
 
 <!-- seo:points -->
-<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>Dropbox の命名や共有リンクの管理が属人化している中小企業</li><li><strong>できるようになること：</strong>案件フォルダの自動生成、書類の自動仕分け、共有リンクの棚卸しなどを Claude Code に指示して定例化できる</li><li><strong>必要なもの：</strong>Claude Code と、Dropbox App（API）のアクセストークン</li></ul></div>
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>Dropbox の命名や共有リンクの管理が担当者まかせになっている中小企業</li><li><strong>できるようになること：</strong>Dropbox 公式の接続口で Claude とつなぎ、ファイルの検索・仕分け・名前の統一・共有リンクの一覧づくりを頼める。画面で行う作業も区別できる</li><li><strong>必要なもの：</strong>Claude Code と Dropbox のアカウント（APIアプリの自作・アクセストークンは不要）</li></ul></div>
 <!-- /seo:points -->
-<p>「契約書や請求書がどこに保存されているか分からない」「クライアント別フォルダの命名がバラバラで検索が大変」「共有リンクを毎回手作業で発行し、有効期限を管理しきれない」――Dropboxを使っているのに、結局フォルダの中はカオスになっていませんか。Anthropic公式のAIコーディングツール <strong>Claude Code</strong> と <strong>Dropbox</strong> を連携させれば、ファイル整理・共有リンクの一括発行・契約書の自動仕分け・社内アーカイブの定期メンテナンスまでをAIに任せられます。本記事では、非エンジニアでも導入できる具体的な活用法と運用ステップを解説します。</p>
+<p>「契約書や請求書がどこに保存されているか分からない」「クライアント別フォルダの命名がバラバラで検索が大変」「共有リンクを毎回手作業で発行し、有効期限を管理しきれない」――Dropboxを使っているのに、結局フォルダの中はカオスになっていませんか。Anthropic公式のAIコーディングツール <strong>Claude Code</strong> と <strong>Dropbox</strong> を連携させれば、ファイルの検索と整理・契約書の仕分け・共有リンクの一覧づくりをAIに任せられます。本記事では、非エンジニアでも導入できる具体的な活用法と運用ステップを解説します。</p>
 
+<h2 id="connect">Claude と Dropbox はどう連携しますか？</h2>
+<p><strong>Dropbox 公式の MCP サーバー（AI とつなぐための接続口）を使うと、Claude からファイルの検索・閲覧・移動・名前の変更・共有リンクの作成ができます。</strong>API アプリの自作やアクセストークンの発行は不要で、Dropbox の画面で承認すればつながります。Dropbox のヘルプではベータ版とされています。</p>
+<table>
+<thead><tr><th>やりたいこと</th><th>公式の接続口でできるか</th><th>注意</th></tr></thead>
+<tbody>
+<tr><td>ファイルの検索・一覧・本文の読み取り</td><td>できる</td><td>一覧は1回100件、本文の読み取りは5MBまで</td></tr>
+<tr><td>フォルダの作成、ファイルの移動・コピー・名前の変更</td><td>できる</td><td>移動先と新しい名前の一覧を先に出させ、確認してから実行する</td></tr>
+<tr><td>削除</td><td>できる（「削除したファイル」へ移る）</td><td>慣れるまでは、削除せず保管用フォルダへ移す</td></tr>
+<tr><td>共有リンクの作成・一覧</td><td>できる</td><td>有効期限を付けられるかは Dropbox のプランによる</td></tr>
+<tr><td>共有リンクの無効化、メンバーの権限の解除</td><td>公式の機能一覧にない</td><td>一覧を Claude に作らせ、無効化と解除は Dropbox の画面で行う</td></tr>
+</tbody>
+</table>
+<h3>Claude Code からつなぐ手順</h3>
+<ol><li>Claude Code を入れたパソコンのターミナルで <code>claude mcp add --transport http DropboxMCP https://mcp.dropbox.com/mcp</code> を実行する</li><li>Claude Code で <code>/mcp</code> を開き、Dropbox を選んで認証に進む</li><li>ブラウザに表示される Dropbox の画面で、接続を承認する</li><li>影響の小さいフォルダを1つ選び、一覧の作成から試す</li></ol>
+<p>claude.ai のコネクタ一覧から追加する方法もあります。会社の Dropbox では、管理者が外部アプリの接続を制限している場合があります。</p>
+<h3>最初に試す指示の例</h3>
+<blockquote style="padding:14px 20px;margin:16px 0 20px">「2026_案件」フォルダの中を一覧にして、名前の付け方がそろっていないファイルと、新しい名前の案を表にしてください。まだ変更はしないでください。</blockquote>
+<p>※2026年12月28日時点で、Dropbox の公式ページ（<a href="https://help.dropbox.com/integrations/connect-dropbox-mcp-server" target="_blank" rel="noopener">Dropbox MCP サーバーの接続方法</a>）と、<a href="https://claude.com/marketplace/connectors/dropbox" target="_blank" rel="noopener">Claude のコネクタ一覧</a>を確認した内容です。手順は公式の案内に基づくもので、当社で動作を検証したものではありません。</p>
 <h2>目次</h2>
 <ol>
 <li><a href="#toc-1">中小企業のファイル管理にありがちな3つの壁</a></li>
@@ -155,14 +173,17 @@ body > footer{color:#a9a9a9}
 <tr><td>過去ファイルの肥大化</td><td>3年以上前の作業中ファイルが残り続け、容量・検索性ともに低下</td></tr>
 </table>
 
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">Dropboxとの連携は、まず Claude Code のセットアップから</p><p>Dropboxとつなぐ前に必要なインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。業務への組み込みは継続プランで伴走します。</p><p>ご相談は無料です。フォームでも LINE でも受け付けています。</p><div class="seo-midcta-actions"><a class="seo-midcta-btn" href="../#contact" data-cta="mid">無料で相談する</a><a class="seo-midcta-line" href="https://lin.ee/Pul5f6V" target="_blank" rel="noopener" data-cta="mid">LINEで相談する</a></div><p class="seo-midcta-more"><a href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></p></aside>
+<!-- /seo:midcta -->
 <h2 id="toc-2">2. Claude Code は Dropbox の何を自動化できますか？</h2>
-<p>Claude CodeはMCP（Model Context Protocol）やDropbox API経由でフォルダ・ファイル操作を直接実行できます。API を直接扱わずにつなぎたい場合は、<a href="claude-code-zapier-integration.html">Zapier との連携</a>を間に挟む方法もあります。社長や事務担当者は「Dropboxの○○フォルダを整理して」「先月末以降の請求書だけをまとめて」とチャットで指示するだけで、AIが代わりに動きます。</p>
+<p>Claude Codeは、<a href="#connect">Dropbox 公式の接続口</a>を通してフォルダ・ファイルを操作できます。ほかのツールの動きをきっかけに処理を始めたい場合は、<a href="claude-code-zapier-integration.html">Zapier との連携</a>を間に挟む方法もあります。社長や事務担当者は「Dropboxの○○フォルダを整理して」「先月末以降の請求書だけをまとめて」とチャットで指示するだけで、AIが代わりに動きます。</p>
 <ul>
 <li>フォルダ階層の自動リネーム・移動・統合</li>
-<li>ファイル内容に基づくタグ付け・カテゴリ仕分け</li>
-<li>共有リンクの一括発行・有効期限設定・棚卸し</li>
+<li>ファイル内容に基づく種別ごとの仕分け</li>
+<li>共有リンクの作成と、発行済みリンクの一覧づくり</li>
 <li>契約書・請求書・議事録などの自動分類とインデックス作成</li>
-<li>長期間アクセスのない古いファイルのアーカイブ提案</li>
+<li>更新日が古いファイルのアーカイブ提案</li>
 <li>顧客別・案件別フォルダの自動生成と初期テンプレ展開</li>
 </ul>
 
@@ -174,8 +195,8 @@ body > footer{color:#a9a9a9}
 <h3>3-2. 契約書・請求書の自動仕分け</h3>
 <p>受信フォルダにアップロードされたPDFをAIが内容判定し、契約書・請求書・見積書などの種別ごとに正しいフォルダへ自動移動。ファイル名も「日付_取引先名_書類種別」のルールで一括リネームできます。</p>
 
-<h3>3-3. 共有リンクの棚卸しと一括無効化</h3>
-<p>「3か月以上アクセスのない共有リンクを一覧化し、まとめて無効化したい」――こうした作業もChatで指示するだけ。退職者・解約済み顧客との共有リンクをAIが洗い出し、表にして提示します。</p>
+<h3>3-3. 共有リンクの棚卸し</h3>
+<p>発行済みの共有リンクを一覧にし、フォルダ名や取引先名と並べて「もう要らないかもしれないリンク」を拾い出します。リンクの最終アクセス日は一覧から分からないため、取引が続いているかどうかで判断します。無効化は、一覧を見ながら Dropbox の画面で行います。</p>
 
 <h3>3-4. 議事録・打ち合わせメモの自動アーカイブ</h3>
 <p>議事録フォルダに保存されたMDやテキストファイルをAIが要約し、四半期ごとのサマリーを自動生成。古い議事録は年度別アーカイブフォルダへ自動移動できるため、検索性を落とさず履歴を残せます。</p>
@@ -183,22 +204,19 @@ body > footer{color:#a9a9a9}
 <h3>3-5. 顧客提案資料のバージョン管理</h3>
 <p>「提案書_v1〜v8まで散らばっているので、最新版だけ顧客フォルダに残して旧版をarchiveへ」といった整理も自動化。AIがファイル名と更新日時から最新版を判定し、提案途中の古いバージョンは履歴フォルダに退避します。</p>
 
-<h3>3-6. 月次バックアップと差分レポート</h3>
-<p>毎月末、AIが指定フォルダのファイル数・容量・新規追加分をスキャンし、差分レポートを生成。経営者は「今月の更新があったのはどこか」を一覧で確認できます。バックアップ漏れの早期発見にも有効です。</p>
+<h3>3-6. 月次の差分レポート</h3>
+<p>毎月末、AIが指定フォルダのファイル数・容量・新規追加分をスキャンし、差分レポートを生成。経営者は「今月の更新があったのはどこか」を一覧で確認できます。この一覧はバックアップの代わりにはならないので、バックアップは別に用意してください。</p>
 
 <h3>3-7. 退職・契約終了時の権限棚卸し</h3>
-<p>社員の退職・業務委託契約の終了タイミングで、対象アカウントが持つアクセス権限と共有リンクを一覧化し、不要なものを一括解除。属人化したアクセス管理を、AIに任せて常に最新の状態へ保てます。</p>
+<p>社員の退職や業務委託契約の終了に合わせて、確認するフォルダと共有リンクの一覧をつくります。アクセス権の解除は、Dropbox の管理者が管理画面で行います。確認した日と担当者を一覧に残しておくと、解除の漏れを見つけやすくなります。</p>
 
-<!-- seo:midcta -->
-<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">Dropboxとの連携は、まず Claude Code のセットアップから</p><p>Dropboxとつなぐ前に必要なインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます（1時間 ¥10,000・税込）。業務への組み込みは継続プランで伴走します。</p><p>ご相談は無料です。フォームでも LINE でも受け付けています。</p><div class="seo-midcta-actions"><a class="seo-midcta-btn" href="../#contact" data-cta="mid">無料で相談する</a><a class="seo-midcta-line" href="https://lin.ee/Pul5f6V" target="_blank" rel="noopener" data-cta="mid">LINEで相談する</a></div><p class="seo-midcta-more"><a href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></p></aside>
-<!-- /seo:midcta -->
 <h2 id="toc-4">4. Claude Code と Dropbox の連携はどう始めますか？</h2>
 
-<h3>ステップ1：Dropbox API（Dropbox App）の発行</h3>
-<p><a href="https://www.dropbox.com/developers" target="_blank" rel="noopener">Dropbox 開発者向け管理画面</a>で社内専用のアプリを作成し、フォルダ操作に必要な権限（ファイル読み書き、共有リンク管理など）を許可します。アクセストークンは社内の管理者のみが扱い、運用ログを残します。</p>
+<h3>ステップ1：つなぐアカウントと範囲を決める</h3>
+<p>どの Dropbox アカウントでつなぐかを決めます。会社で契約している場合は、外部アプリの接続が許可されているかを管理者に確かめます。公式の接続口を使う場合、アプリの作成とトークンの発行は不要です。</p>
 
 <h3>ステップ2：Claude Codeのインストールと設定</h3>
-<p>業務PCにClaude Codeをセットアップし、Dropbox APIキーを安全な場所に格納。アクセス対象のフォルダや禁止操作（例：個人フォルダの書き換え禁止）を初期ルールとしてAIに記憶させます。</p>
+<p>業務PCにClaude Codeをセットアップし、<a href="#connect">上の手順</a>で Dropbox を承認します。アクセス対象のフォルダや禁止操作（例：個人フォルダの書き換え禁止）を初期ルールとしてAIに記憶させます。</p>
 
 <h3>ステップ3：小さなフォルダで試験運用</h3>
 <p>いきなり全社フォルダに適用せず、特定の案件フォルダや議事録フォルダなど影響範囲の小さい場所から開始。AIが行う整理結果を担当者が目視確認し、ルールの過不足を洗い出します。</p>
@@ -218,19 +236,19 @@ body > footer{color:#a9a9a9}
 <h2 id="toc-6">6. よくある質問（FAQ）</h2>
 
 <h3>Q1. Dropboxの料金プランは何が必要ですか？</h3>
-<p>個人プランでも基本的なAPI連携は可能ですが、ビジネスプランの方が権限管理・監査ログ・容量の面で安心です。社内で複数人が使う場合はビジネスプランを推奨します。</p>
+<p>公式の接続口に必要なプランは、確認した範囲のヘルプには明記がありませんでした。まずお使いのアカウントで接続できるかを確かめてください。共有リンクの有効期限のように、プランによって使えない機能もあります。</p>
 
 <h3>Q2. 既存のフォルダ階層を壊してしまわないか不安です。</h3>
 <p>Claude Codeは事前に「移動先・新フォルダ作成内容」を提示し、確認後に実行する運用が可能です。試験運用フェーズでは「ドライラン（提案だけして実行しない）」モードで動かすのがおすすめです。</p>
 
 <h3>Q3. 非エンジニアでも本当に使えますか？</h3>
-<p>はい。基本操作は日本語のチャット指示で完結します。導入時のAPI設定・初期ルール作成だけ伴走支援を受ければ、その後は社内の事務担当者がそのまま運用できます。</p>
+<p>はい。基本操作は日本語のチャット指示で完結します。接続と初期ルールづくりで迷う場合は、最初だけ支援を受ける方法もあります。</p>
 
 <h2>7. まとめ：ファイル管理を「片付け業務」から「AIに任せる業務」へ</h2>
 <p>Dropboxは便利な反面、放っておくとフォルダのカオス化が進み、検索・引き継ぎ・監査の足を引っ張ります。Claude Codeと連携させることで、ファイル整理・共有管理・アーカイブ運用を日常的に自動化でき、本業に集中できる体制が作れます。属人化していたファイル管理を仕組み化したい中小企業ほど、効果を実感しやすい領域です。</p>
 
 <!-- seo:related -->
-<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-slack-integration.html"><img src="../images/blog-claude-code-slack-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">Claude Code × Slack連携で社内コミュニケーションをAI自動化</span></a><a class="seo-related-card" href="claude-code-zapier-integration.html"><img src="../images/blog-claude-code-zapier-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">Claude Code × Zapier連携で業務自動化を10倍加速</span></a><a class="seo-related-card" href="claude-code-kintone-integration.html"><img src="../images/blog-claude-code-kintone-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">Claude Code × kintone連携で業務アプリをAI自動運用</span></a></div>
+<section class="seo-related" aria-labelledby="seo-related-h"><h2 id="seo-related-h">関連記事</h2><div class="seo-related-grid"><a class="seo-related-card" href="claude-code-slack-integration.html"><img src="../images/blog-claude-code-slack-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">ClaudeとSlackの連携方法｜公式コネクタでできること</span></a><a class="seo-related-card" href="claude-code-zapier-integration.html"><img src="../images/blog-claude-code-zapier-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">Claude Code × Zapier連携で業務自動化を10倍加速</span></a><a class="seo-related-card" href="claude-code-kintone-integration.html"><img src="../images/blog-claude-code-kintone-integration-card.webp" alt="" loading="lazy" width="640" height="427"><span class="seo-related-cat">ツール連携</span><span class="seo-related-title">Claude Code × kintone連携で業務アプリをAI自動運用</span></a></div>
 <p class="seo-related-more"><a href="category-tool-integration.html">「ツール連携」の記事一覧を見る</a></p></section>
 <!-- /seo:related -->
 <div class="cta">

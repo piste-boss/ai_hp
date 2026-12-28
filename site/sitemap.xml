@@ -8,25 +8,31 @@
   </url>
   <url>
     <loc>https://www.piste-ai.com/training.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.piste-ai.com/about.html</loc>
-    <lastmod>2026-09-14</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.piste-ai.com/claude-code-support.html</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.piste-ai.com/aichi.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.piste-ai.com/hekinan.html</loc>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -38,7 +44,7 @@
   </url>
   <url>
     <loc>https://www.piste-ai.com/blog/category-tool-integration.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -70,6 +76,12 @@
     <loc>https://www.piste-ai.com/blog/category-ai-basics.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.piste-ai.com/blog/claude-code-kanjo-bugyo-integration.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
@@ -974,13 +986,13 @@
   </url>
   <url>
     <loc>https://www.piste-ai.com/blog/claude-code-colorme-integration.html</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.piste-ai.com/blog/claude-code-paypay-integration.html</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1214,7 +1226,7 @@
   </url>
   <url>
     <loc>https://www.piste-ai.com/blog/claude-code-youtube-integration.html</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1268,7 +1280,7 @@
   </url>
   <url>
     <loc>https://www.piste-ai.com/blog/claude-code-dropbox-integration.html</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -1388,7 +1400,7 @@
   </url>
   <url>
     <loc>https://www.piste-ai.com/blog/claude-code-slack-integration.html</loc>
-    <lastmod>2026-09-10</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -21,8 +21,8 @@
 
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude Code × PayPay連携で売上集計・キャッシュレス対応をAI自動化</title>
-<meta name="description" content="Claude CodeとQRコード決済PayPayの売上データを組み合わせ、売上集計・傾向の振り返り・クーポンや告知文づくりをAI自動化する方法を解説。実店舗・小規模事業者が非エンジニアでも取り組める活用例・業種別シーン・導入4ステップ・注意点を紹介します。">
+<title>ClaudeとPayPayは連携できる？売上CSVを集計する手順</title>
+<meta name="description" content="PayPay と Claude を直接つなぐ公式コネクタは確認できず、PayPay for Business の取引履歴 CSV を渡して集計します。書き出しの手順と期間の上限、曜日別・時間帯別の集計の指示例、CSV だけでは分からないことを解説します。">
 <meta name="keywords" content="Claude Code,PayPay,ペイペイ,キャッシュレス,QRコード決済,店舗集客,売上分析,クーポン,実店舗,小規模事業者,業務効率化,AI活用">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
@@ -65,8 +65,8 @@ footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-siz
   <link rel="alternate" type="application/rss+xml" title="Piste AI EVANGELISTS ブログ" href="https://www.piste-ai.com/feed.xml">
   <meta name="author" content="石川 卓">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Claude Code × PayPay連携で売上集計・キャッシュレス対応をAI自動化">
-  <meta property="og:description" content="Claude CodeとQRコード決済PayPayの売上データを組み合わせ、売上集計・傾向の振り返り・クーポンや告知文づくりをAI自動化する方法を解説。実店舗・小規模事業者が非エンジニアでも取り組める活用例・業種別シーン・導入4ステップ・注意点を紹介します。">
+  <meta property="og:title" content="ClaudeとPayPayは連携できる？売上CSVを集計する手順">
+  <meta property="og:description" content="PayPay と Claude を直接つなぐ公式コネクタは確認できず、PayPay for Business の取引履歴 CSV を渡して集計します。書き出しの手順と期間の上限、曜日別・時間帯別の集計の指示例、CSV だけでは分からないことを解説します。">
   <meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-paypay-integration.html">
   <meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-paypay-integration-og.jpg">
   <meta property="og:image:width" content="1200">
@@ -77,10 +77,10 @@ footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-siz
   <meta property="article:author" content="https://www.piste-ai.com/about.html">
   <meta property="article:section" content="ツール連携">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Claude Code × PayPay連携で売上集計・キャッシュレス対応をAI自動化">
-  <meta name="twitter:description" content="Claude CodeとQRコード決済PayPayの売上データを組み合わせ、売上集計・傾向の振り返り・クーポンや告知文づくりをAI自動化する方法を解説。実店舗・小規模事業者が非エンジニアでも取り組める活用例・業種別シーン・導入4ステップ・注意点を紹介します。">
+  <meta name="twitter:title" content="ClaudeとPayPayは連携できる？売上CSVを集計する手順">
+  <meta name="twitter:description" content="PayPay と Claude を直接つなぐ公式コネクタは確認できず、PayPay for Business の取引履歴 CSV を渡して集計します。書き出しの手順と期間の上限、曜日別・時間帯別の集計の指示例、CSV だけでは分からないことを解説します。">
   <meta name="twitter:image" content="https://www.piste-ai.com/images/blog-claude-code-paypay-integration-og.jpg">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-paypay-integration.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-paypay-integration.html"},"url":"https://www.piste-ai.com/blog/claude-code-paypay-integration.html","headline":"Claude Code × PayPay連携で売上集計・キャッシュレス対応・クーポン販促をAI自動化！実店舗・小規模事業者の店頭集客効率化ガイド","alternativeHeadline":"Claude Code × PayPay連携で売上集計・キャッシュレス対応をAI自動化","description":"Claude CodeとQRコード決済PayPayの売上データを組み合わせ、売上集計・傾向の振り返り・クーポンや告知文づくりをAI自動化する方法を解説。実店舗・小規模事業者が非エンジニアでも取り組める活用例・業種別シーン・導入4ステップ・注意点を紹介します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-paypay-integration-og.jpg","width":1200,"height":800},"datePublished":"2026-07-19T09:00:00+09:00","dateModified":"2026-09-10T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"ツール連携","keywords":["Claude Code","PayPay","ペイペイ","キャッシュレス","QRコード決済","店舗集客","売上分析","クーポン","実店舗","小規模事業者","業務効率化","AI活用"],"wordCount":3313,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"ツール連携","item":"https://www.piste-ai.com/blog/category-tool-integration.html"},{"@type":"ListItem","position":4,"name":"Claude Code × PayPay連携で売上集計・キャッシュレス対応をAI自動化","item":"https://www.piste-ai.com/blog/claude-code-paypay-integration.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-paypay-integration.html#faq","mainEntity":[{"@type":"Question","name":"プログラミングの知識がなくても使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Claude Codeは日本語で指示するだけでデータの整理や文章づくりを手伝ってくれます。難しい専門用語を覚える必要はなく、普段の言葉で「こうしたい」と伝えるだけで十分です。"}},{"@type":"Question","name":"数字が苦手でも分析できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。Claude Codeに「この数字を分かりやすくまとめて」と伝えれば、表や箇条書きで整理してくれます。細かい計算を自分で行う必要はありません。"}},{"@type":"Question","name":"導入にどのくらい時間がかかりますか？","acceptedAnswer":{"@type":"Answer","text":"1つの課題に絞れば、数日で形になります。最初から全部をやろうとせず、小さく始めて使いながら広げていくのが失敗しないコツです。"}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.piste-ai.com/#organization","name":"株式会社Piste","alternateName":"Piste AI EVANGELISTS","url":"https://www.piste-ai.com/","logo":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/logo.png","width":640,"height":640},"image":"https://www.piste-ai.com/images/ogp.jpg","email":"info@piste-ai.com","telephone":"+81-566-48-6580","address":{"@type":"PostalAddress","postalCode":"447-0042","addressRegion":"愛知県","addressLocality":"碧南市","streetAddress":"中後町3-3 中央ビル1F","addressCountry":"JP"},"areaServed":[{"@type":"Country","name":"日本"},{"@type":"AdministrativeArea","name":"愛知県"}],"founder":{"@id":"https://www.piste-ai.com/about.html#person"},"sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"],"knowsAbout":["AI導入コンサルティング","Claude Code","業務自動化","AI研修","中小企業のDX"],"description":"中小企業のためのAI導入コンサルティング。Claude Code を中心に、相談・実装・定着までマンツーマンで伴走します。Anthropic 公式パートナーネットワーク認定企業。"},{"@type":"Person","@id":"https://www.piste-ai.com/about.html#person","name":"石川 卓","alternateName":"いしかわ すぐる","url":"https://www.piste-ai.com/about.html","image":"https://www.piste-ai.com/images/profile.jpg","jobTitle":"代表取締役 / AIコンサルタント","worksFor":{"@id":"https://www.piste-ai.com/#organization"},"alumniOf":{"@type":"CollegeOrUniversity","name":"岐阜大学大学院 工学研究科"},"knowsAbout":["Claude Code","生成AIの業務活用","中小企業のAI導入","業務自動化","AI研修"],"description":"岐阜大学工学部修士課程修了後、大手鉄鋼メーカーで約8年エンジニアとして勤務。独立後、AIエンジニア・コンサルタントとして400社以上のAI導入を支援（2026年9月時点）。フィットネスクラブ経営者としても自社業務をAIで自動化している。","sameAs":["https://x.com/piste_ai_boss","https://www.instagram.com/piste_ai","https://www.threads.com/@piste_ai","https://coconala.com/users/2208051","https://lin.ee/Pul5f6V"]},{"@type":"WebSite","@id":"https://www.piste-ai.com/#website","url":"https://www.piste-ai.com/","name":"Piste AI EVANGELISTS","publisher":{"@id":"https://www.piste-ai.com/#organization"},"inLanguage":"ja"},{"@type":"BlogPosting","@id":"https://www.piste-ai.com/blog/claude-code-paypay-integration.html#article","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.piste-ai.com/blog/claude-code-paypay-integration.html"},"url":"https://www.piste-ai.com/blog/claude-code-paypay-integration.html","headline":"Claude Code × PayPay連携で売上集計・キャッシュレス対応・クーポン販促をAI自動化！実店舗・小規模事業者の店頭集客効率化ガイド","alternativeHeadline":"ClaudeとPayPayは連携できる？売上CSVを集計する手順","description":"PayPay と Claude を直接つなぐ公式コネクタは確認できず、PayPay for Business の取引履歴 CSV を渡して集計します。書き出しの手順と期間の上限、曜日別・時間帯別の集計の指示例、CSV だけでは分からないことを解説します。","image":{"@type":"ImageObject","url":"https://www.piste-ai.com/images/blog-claude-code-paypay-integration-og.jpg","width":1200,"height":800},"datePublished":"2026-07-19T09:00:00+09:00","dateModified":"2026-12-28T09:00:00+09:00","author":{"@id":"https://www.piste-ai.com/about.html#person"},"publisher":{"@id":"https://www.piste-ai.com/#organization"},"isPartOf":{"@id":"https://www.piste-ai.com/#website"},"inLanguage":"ja","articleSection":"ツール連携","keywords":["Claude Code","PayPay","ペイペイ","キャッシュレス","QRコード決済","店舗集客","売上分析","クーポン","実店舗","小規模事業者","業務効率化","AI活用"],"wordCount":4335,"isAccessibleForFree":true,"audience":{"@type":"BusinessAudience","audienceType":"中小企業・個人事業主"},"about":[{"@type":"SoftwareApplication","name":"Claude Code","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Windows, Linux","creator":{"@type":"Organization","name":"Anthropic","url":"https://www.anthropic.com/"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://www.piste-ai.com/"},{"@type":"ListItem","position":2,"name":"ブログ","item":"https://www.piste-ai.com/blog/"},{"@type":"ListItem","position":3,"name":"ツール連携","item":"https://www.piste-ai.com/blog/category-tool-integration.html"},{"@type":"ListItem","position":4,"name":"ClaudeとPayPayは連携できる？売上CSVを集計する手順","item":"https://www.piste-ai.com/blog/claude-code-paypay-integration.html"}]},{"@type":"FAQPage","@id":"https://www.piste-ai.com/blog/claude-code-paypay-integration.html#faq","mainEntity":[{"@type":"Question","name":"プログラミングの知識がなくても使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。Claude Codeは日本語で指示するだけでデータの整理や文章づくりを手伝ってくれます。難しい専門用語を覚える必要はなく、普段の言葉で「こうしたい」と伝えるだけで十分です。"}},{"@type":"Question","name":"Claude が PayPay の売上を自動で取りに行けますか？","acceptedAnswer":{"@type":"Answer","text":"直接つなぐ公式のコネクタは確認できませんでした。管理画面から CSV を書き出し、Claude Code に渡して集計します。PayPay の API は決済をサイトやアプリに組み込むためのもので、加盟店の登録と審査が必要です。"}},{"@type":"Question","name":"数字が苦手でも分析できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。Claude Codeに「この数字を分かりやすくまとめて」と伝えれば、表や箇条書きで整理してくれます。細かい計算を自分で行う必要はありません。"}},{"@type":"Question","name":"導入にどのくらい時間がかかりますか？","acceptedAnswer":{"@type":"Answer","text":"CSV を書き出して集計するところまでは、その場で試せます。最初から全部をやろうとせず、小さく始めて使いながら広げていくのが失敗しないコツです。"}}]}]}</script>
   <style id="seo-style">
 .seo-breadcrumb{font-size:13px;color:#9a9a9a;margin:0 0 6px;line-height:1.6}
 .seo-breadcrumb a{color:#c4a24e;text-decoration:none;margin:0;font-size:13px}
@@ -136,7 +136,7 @@ body > footer{color:#a9a9a9}
 <h1>Claude Code × PayPay連携で売上集計・キャッシュレス対応・クーポン販促をAI自動化！実店舗・小規模事業者の店頭集客効率化ガイド</h1>
 <!-- seo:meta -->
 <nav class="seo-breadcrumb" aria-label="パンくずリスト"><a href="../index.html">ホーム</a> › <a href="index.html">ブログ</a> › <a href="category-tool-integration.html">ツール連携</a></nav>
-<p class="seo-postmeta"><time datetime="2026-07-19">公開日：2026年7月19日</time><time datetime="2026-09-10">更新日：2026年9月10日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
+<p class="seo-postmeta"><time datetime="2026-07-19">公開日：2026年7月19日</time><time datetime="2026-12-28">更新日：2026年12月28日</time><span>著者：<a href="../about.html" rel="author">石川 卓</a>（株式会社Piste）</span></p>
 <!-- /seo:meta -->
 
 <div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
@@ -144,10 +144,28 @@ body > footer{color:#a9a9a9}
 </div>
 
 <!-- seo:points -->
-<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>PayPayを導入している飲食店・サロン・小売店などの実店舗経営者</li><li><strong>できるようになること：</strong>PayPayの売上データを曜日別・時間帯別に整理し、クーポンや告知文の下書きを用意できる</li><li><strong>必要なもの：</strong>Claude Code と、PayPay管理画面から書き出した売上データ</li></ul></div>
+<div class="seo-keypoints"><p class="seo-keypoints-title">この記事の要点</p><ul><li><strong>対象：</strong>PayPayを導入している飲食店・サロン・小売店などの実店舗経営者</li><li><strong>できるようになること：</strong>PayPay for Business から取引履歴の CSV を書き出し、曜日別・時間帯別の売上集計と告知文の下書きを作れる</li><li><strong>必要なもの：</strong>Claude Code と、PayPay for Business の取引履歴 CSV（ブランドオーナーか「取引の閲覧」の権限）</li></ul></div>
 <!-- /seo:points -->
 <p class="lead">「PayPay（ペイペイ）を導入したけれど、売上データを見返す余裕がない」「クーポンやキャンペーンを打ちたいが、文面を考える時間がない」——そんな悩みを抱える実店舗の経営者や小規模事業者は少なくありません。PayPayはQRコード決済として全国に広がり、店頭のキャッシュレス対応には欠かせない存在になりました。本記事では、Anthropic公式のAIコーディングエージェント<strong>Claude Code</strong>と<strong>PayPay</strong>の売上データを組み合わせ、売上集計・販促文づくり・振り返りを、プログラミング不要で効率化する方法を解説します。</p>
 
+<h2 id="connect">Claude と PayPay は連携できますか？</h2>
+<p><strong>PayPay と Claude を直接つなぐ公式のコネクタは、2026年12月28日時点で確認できませんでした。加盟店向けの管理画面「PayPay for Business」から取引履歴の CSV を書き出し、Claude Code に渡して集計します。</strong>プログラミングも API の契約も要りません。</p>
+<table>
+<thead><tr><th>やりたいこと</th><th>できるか</th><th>方法・注意</th></tr></thead>
+<tbody>
+<tr><td>日別・曜日別・時間帯別の売上集計</td><td>できる</td><td>取引履歴の CSV に取引日時と金額がある</td></tr>
+<tr><td>店舗ごとの比較</td><td>できる</td><td>CSV の店舗名で分ける</td></tr>
+<tr><td>売れ筋の商品を知る</td><td>PayPay のデータだけではできない</td><td>商品名がないため、レジ（POS）のデータを使う</td></tr>
+<tr><td>PayPay 以外も含めた全体の売上</td><td>PayPay のデータだけではできない</td><td>現金・カードなど、ほかの売上と合わせる</td></tr>
+<tr><td>クーポンの発行</td><td>Claude からはできない</td><td>文面の案まで。発行は PayPay の管理画面で行い、有料プランへの加入と審査が必要</td></tr>
+</tbody>
+</table>
+<h3>取引履歴の CSV を書き出す手順</h3>
+<ol><li>パソコンのブラウザで PayPay for Business にログインする（アプリ版では書き出せない）</li><li>「取引」を開き、期間を選ぶ（過去865日まで、一度に最大365日）</li><li>「ダウンロードファイルを作成する」から CSV を選んで保存する</li><li>ZIP を開き、中の CSV を作業用のフォルダに置く（1,000件ごとに分かれる）</li></ol>
+<p>書き出せるのは、ブランドオーナーか「取引の閲覧」の権限がある人です。入金の履歴は取引履歴とは別の画面にあります。</p>
+<h3>集計の指示の例</h3>
+<blockquote style="padding:14px 20px;margin:16px 0 20px">このフォルダの取引履歴を1つにまとめて、曜日別と時間帯別の件数・金額を表にしてください。返金やキャンセルの行は分けて数え、列の意味があいまいなものは先に質問してください。</blockquote>
+<p>※2026年12月28日時点で、PayPay の公式ヘルプ（<a href="https://paypay.ne.jp/help-merchant/b0058/" target="_blank" rel="noopener">取引履歴のダウンロード</a>・<a href="https://paypay.ne.jp/help-merchant/b0392/" target="_blank" rel="noopener">入金履歴のダウンロード</a>）を確認した内容です。手順は公式の案内に基づくもので、当社で動作を検証したものではありません。</p>
 <div class="toc">
 <h2>目次</h2>
 <ul>
@@ -162,9 +180,12 @@ body > footer{color:#a9a9a9}
 
 <h2 id="s1">1. PayPayが実店舗の集客に向いている理由</h2>
 <p><a href="https://paypay.ne.jp/store/" target="_blank" rel="noopener">PayPay</a>は、スマートフォンのQRコードで支払いができるキャッシュレス決済サービスです。利用者が多く、レジまわりの現金対応を減らせるため、少人数で回している店舗ほど導入の効果を感じやすいのが特徴です。</p>
-<p>決済のたびに売上データが記録されるため、「いつ・どのくらい売れたか」を後から振り返る材料がそろいます。さらに、店舗向けのクーポンやスタンプといった販促の仕組みもあり、リピーターづくりや新規のお客さま呼び込みに使えます。</p>
+<p>決済のたびに売上データが記録されるため、「いつ・どのくらい売れたか」を後から振り返る材料がそろいます。さらに、店舗向けのクーポンといった販促の仕組み（有料プランへの加入が必要）もあり、リピーターづくりや新規のお客さま呼び込みに使えます。</p>
 <p>一方で、こうしたデータを見返して分析したり、クーポンの案内文を毎回考えたりする作業は、日々の営業に追われる店主にとって後回しになりがちです。この繰り返し作業こそ、Claude Codeで効率化できる部分です。</p>
 
+<!-- seo:midcta -->
+<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">PayPayとの連携は、まず Claude Code のセットアップから</p><p>PayPayとつなぐ前に必要なインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます。業務への組み込みは継続プランで伴走します。</p><p>ご相談は無料です。フォームでも LINE でも受け付けています。</p><div class="seo-midcta-actions"><a class="seo-midcta-btn" href="../#contact" data-cta="mid">無料で相談する</a><a class="seo-midcta-line" href="https://lin.ee/Pul5f6V" target="_blank" rel="noopener" data-cta="mid">LINEで相談する</a></div><p class="seo-midcta-more"><a href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></p></aside>
+<!-- /seo:midcta -->
 <h2 id="s2">2. Claude Code は PayPay の売上データで何ができますか？</h2>
 
 <div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
@@ -186,9 +207,6 @@ body > footer{color:#a9a9a9}
 </table>
 <p>ポイントは、Claude Codeが作るのはあくまで「たたき台」だということです。最終的な数字の確認や販促の判断は人が行うことで、精度を保ちながら手間だけを大きく減らせます。</p>
 
-<!-- seo:midcta -->
-<aside class="seo-midcta" aria-label="Claude Code 導入サポートのご案内"><p class="seo-midcta-lead">PayPayとの連携は、まず Claude Code のセットアップから</p><p>PayPayとつなぐ前に必要なインストール・認証・安全な設定を、画面共有でマンツーマンで一緒に進めます。業務への組み込みは継続プランで伴走します。</p><p>ご相談は無料です。フォームでも LINE でも受け付けています。</p><div class="seo-midcta-actions"><a class="seo-midcta-btn" href="../#contact" data-cta="mid">無料で相談する</a><a class="seo-midcta-line" href="https://lin.ee/Pul5f6V" target="_blank" rel="noopener" data-cta="mid">LINEで相談する</a></div><p class="seo-midcta-more"><a href="../claude-code-support.html" data-cta="mid">導入サポートの内容と料金を見る</a></p></aside>
-<!-- /seo:midcta -->
 <h2 id="s3">3. 業種別の活用シーン</h2>
 
 <div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
@@ -197,20 +215,20 @@ body > footer{color:#a9a9a9}
 
 <ul>
 <li><strong>飲食店・カフェ</strong>：ランチとディナーの売上を時間帯別に整理し、空いている時間を埋めるクーポンの案内文を用意する。</li>
-<li><strong>美容室・サロン</strong>：平日と土日の来店傾向を振り返り、平日限定のお得な案内を作って予約の平準化につなげる。</li>
-<li><strong>小売店・雑貨店</strong>：売れ筋の傾向を整理し、季節のセールやまとめ買いクーポンの告知文を短時間で用意する。</li>
+<li><strong>美容室・サロン</strong>：平日と土日の来店傾向を振り返り、空いている曜日に向けた案内文を作って予約の平準化につなげる。</li>
+<li><strong>小売店・雑貨店</strong>：売上の多い曜日と時間帯を整理し、季節のセールやまとめ買いクーポンの告知文を短時間で用意する。</li>
 <li><strong>移動販売・イベント出店</strong>：出店日ごとの売上を書き出して比較し、次の出店先や時間帯を判断する材料にする。</li>
-<li><strong>整体・治療院</strong>：初回来店のきっかけを振り返り、再来店を促す回数券の案内文づくりに活用する。</li>
+<li><strong>整体・治療院</strong>：売上の多い時間帯を振り返り、再来店を促す案内文づくりに活用する。</li>
 </ul>
 <p>いずれも、「データを活かしたいが手が回らない」という共通の課題を、Claude Codeの整理力で乗り越えるイメージです。店頭のクーポン案内をブログでも発信したい場合は、<a href="claude-code-ameblo-integration.html">アメブロとの連携</a>で記事の下書きまで同じ流れで用意できます。</p>
 
 <h2 id="s4">4. 導入はどんな手順で進めればよいですか？</h2>
 <h3>ステップ1：知りたいことを1つに絞る</h3>
-<p>「一番売れる時間帯を知りたい」「リピーターを増やしたい」など、まずは最初に解きたい課題を1つに決めます。目的が定まると、Claude Codeへの指示も明確になり、分析の方向性がぶれません。</p>
+<p>「一番売れる時間帯を知りたい」「雨の多い月と比べたい」など、まずは最初に解きたい課題を1つに決めます。目的が定まると、Claude Codeへの指示も明確になり、分析の方向性がぶれません。</p>
 <h3>ステップ2：材料を準備する</h3>
-<p>PayPayの管理画面から書き出した売上のデータや、店舗の基本情報、過去に打った販促の記録などを手元にまとめます。Claude Codeにこうした材料を渡すことで、自店の実態に合った整理がしやすくなります。</p>
+<p><a href="#connect">上の手順</a>で PayPay for Business から書き出した取引履歴や、店舗の基本情報、過去に打った販促の記録などを手元にまとめます。Claude Codeにこうした材料を渡すことで、自店の実態に合った整理がしやすくなります。</p>
 <h3>ステップ3：たたき台を作って整える</h3>
-<p>「この売上データを曜日別にまとめて」「平日限定クーポンの案内文を3パターン作って」と指示し、出てきた下書きを確認しながら実際の販促に反映していきます。最初から完璧を目指さず、試しながら育てるのがコツです。</p>
+<p>「この売上データを曜日別にまとめて」「平日の昼に来てもらうための案内文を3パターン作って」と指示し、出てきた下書きを確認しながら実際の販促に反映していきます。最初から完璧を目指さず、試しながら育てるのがコツです。</p>
 <h3>ステップ4：振り返りのリズムを決める</h3>
 <p>「毎週末に一週間の売上を振り返る」「月初に前月の傾向を確認する」など、簡単な振り返りのリズムを決めます。データを定期的に見返してこそ、次の一手につながります。振り返りの予定そのものを忘れないようにするには、<a href="claude-code-todoist-integration.html">Todoistとの連携</a>でタスクとして登録しておく方法もあります。</p>
 
@@ -226,10 +244,12 @@ body > footer{color:#a9a9a9}
 <h2 id="s6">6. よくある質問（FAQ）</h2>
 <h3>Q. プログラミングの知識がなくても使えますか？</h3>
 <p>はい。Claude Codeは日本語で指示するだけでデータの整理や文章づくりを手伝ってくれます。難しい専門用語を覚える必要はなく、普段の言葉で「こうしたい」と伝えるだけで十分です。</p>
+<h3>Q. Claude が PayPay の売上を自動で取りに行けますか？</h3>
+<p>直接つなぐ公式のコネクタは確認できませんでした。管理画面から CSV を書き出し、Claude Code に渡して集計します。PayPay の API は決済をサイトやアプリに組み込むためのもので、加盟店の登録と審査が必要です。</p>
 <h3>Q. 数字が苦手でも分析できますか？</h3>
 <p>できます。Claude Codeに「この数字を分かりやすくまとめて」と伝えれば、表や箇条書きで整理してくれます。細かい計算を自分で行う必要はありません。</p>
 <h3>Q. 導入にどのくらい時間がかかりますか？</h3>
-<p>1つの課題に絞れば、数日で形になります。最初から全部をやろうとせず、小さく始めて使いながら広げていくのが失敗しないコツです。</p>
+<p>CSV を書き出して集計するところまでは、その場で試せます。最初から全部をやろうとせず、小さく始めて使いながら広げていくのが失敗しないコツです。</p>
 
 <div class="cta" id="cta">
 <h2>Claude Code導入サポートのご案内</h2>

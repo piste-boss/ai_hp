@@ -19,7 +19,9 @@ export default async function contact(req) {
       if (typeof input[key] !== 'string' || input[key].length > max) return json({ status: 'error' }, 400);
       data[key] = input[key].trim();
     }
-    if (!data.name || !data.message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return json({ status: 'error' }, 400);
+    if (!data.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return json({ status: 'error' }, 400);
+    // 相談内容は任意（2026-12-28）。受け側（GAS）は空欄を想定していないので、空のときは文言を補う
+    data.message ||= '（ご相談内容の記入なし）';
   } catch { return json({ status: 'error' }, 400); }
   try {
     const upstream = await fetch(endpoint, {

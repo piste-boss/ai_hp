@@ -31,7 +31,7 @@
 
 <link href="css/style.css?v=20260910-1" rel="stylesheet"/>
 <script defer="" src="/js/analytics.js"></script>
-<link href="/css/redesign-20260910.css?v=20261221-header1" rel="stylesheet"/>
+<link href="/css/redesign-20260910.css?v=20261228-hero3" rel="stylesheet"/>
 <script defer src="/js/hero-flight.js?v=20261221-mail3"></script>
 <link rel="stylesheet" href="/css/piste-theme.css?v=20260914-1">
 </head>
@@ -83,11 +83,15 @@
           <p aria-hidden="true">何度も届く、同じようなお問い合わせ。<br/>まずは過去のメールを一緒に見ながら、<br/>よくある質問と回答を整理します。</p>
           <p aria-hidden="true">御社の業務に合わせてAIを導入。<br/>現場で使いこなせるまで、<br/>Pisteが伴走します。</p>
         </div>
+        <ul class="rd-hero-facts">
+          <li>中小企業・個人事業主向け</li>
+          <li><strong>1時間 ¥10,000</strong>（税込）から</li>
+          <li>Anthropic 公式パートナーネットワーク認定企業</li>
+        </ul>
         <div class="rd-hero-actions">
           <a class="btn-primary" href="#contact">まずは無料で相談する</a>
-          <a class="rd-text-link" href="#services">支援内容を見る</a>
+          <a class="rd-price-link" href="#spot">料金を見る</a>
         </div>
-        <p class="rd-hero-note">中小企業・個人事業主のための、マンツーマンAI導入支援</p>
       </div>
     </div>
     <button type="button" class="rd-playback" aria-controls="hero-flight" hidden>
@@ -426,6 +430,16 @@
 </div>
 <div class="blog-grid">
 <article class="blog-card fade-in">
+<a href="blog/claude-code-kanjo-bugyo-integration.html" style="display:block;">
+<div class="blog-thumb"><img src="images/blog-claude-code-kanjo-bugyo-integration-card.webp" alt="Claude Code × 勘定奉行連携で仕訳データの準備と点検を軽くする" loading="lazy" width="640" height="427"></div>
+<div class="blog-body">
+<p class="blog-date">2026.12.28</p>
+<h3>Claude Code × 勘定奉行連携で仕訳データの準備と点検を軽くする｜受入用CSVの作り方と確認手順</h3>
+<p>勘定奉行と Claude を直接つなぐ公式コネクタは確認できず、仕訳の受入用CSVを Claude Code で作り、人が確認して取り込む方...</p>
+</div>
+</a>
+</article>
+<article class="blog-card fade-in">
 <a href="blog/claude-code-resume-work-after-holiday.html" style="display:block;">
 <div class="blog-thumb"><img src="images/blog-claude-code-resume-work-after-holiday-card.webp" alt="Claude Codeのやりかけの会話を年明けに続きから始める方法" loading="lazy" width="640" height="427"></div>
 <div class="blog-body">
@@ -452,16 +466,6 @@
 <p class="blog-date">2026.12.26</p>
 <h3>Claude Codeで年明け前に書類のひな形の「去年のまま」を見つける！中小企業のための見積書・請求書・案内文に残った古い年や日付を一覧にして、仕事始めの書き間違いを減らす準備ガイド</h3>
 <p>年明けに去年の日付のまま書類を出してしまう中小企業向けに、Claude Codeで見積書や請求書のひな形に残った古い年や日付を一覧にし、「直...</p>
-</div>
-</a>
-</article>
-<article class="blog-card fade-in">
-<a href="blog/claude-code-request-phrase-book.html" style="display:block;">
-<div class="blog-thumb"><img src="images/blog-claude-code-request-phrase-book-card.webp" alt="Claude Codeでうまくいった頼み方を「頼み方帳」に残す" loading="lazy" width="640" height="427"></div>
-<div class="blog-body">
-<p class="blog-date">2026.12.25</p>
-<h3>Claude Codeで今年の頼みごとを振り返り、「頼み方帳」をつくる！中小企業のためのうまくいった頼み方を一冊に残し、年明けから社内の誰でも使える形にする準備ガイド</h3>
-<p>同じように頼んだのに出来上がりがばらつく中小企業向けに、Claude Codeで今年の頼みごとを振り返り、うまくいった頼み方を「頼み方帳」一...</p>
 </div>
 </a>
 </article>
@@ -533,7 +537,7 @@
 <input id="name" name="name" placeholder="山田 太郎" required="" type="text"/>
 </div>
 <div class="form-group">
-<label for="company">会社名</label>
+<label for="company">会社名 <span class="optional">任意</span></label>
 <input id="company" name="company" placeholder="株式会社○○" type="text"/>
 </div>
 <div class="form-group">
@@ -541,7 +545,7 @@
 <input id="email" name="email" placeholder="info@example.com" required="" type="email"/>
 </div>
 <div class="form-group">
-<label for="category">ご相談内容</label>
+<label for="category">ご相談の種類 <span class="optional">任意</span></label>
 <select id="category" name="category">
 <option value="">選択してください</option>
 <option value="claude-code">Claude Code 導入サポート</option>
@@ -554,10 +558,11 @@
 </select>
 </div>
 <div class="form-group">
-<label for="message">メッセージ <span class="required">必須</span></label>
-<textarea id="message" name="message" placeholder="ご相談内容をお書きください" required=""></textarea>
+<label for="message">ご相談内容 <span class="optional">任意</span></label>
+<textarea id="message" name="message" placeholder="例：請求書づくりに時間がかかっている。まだ決まっていなければ空欄で大丈夫です。"></textarea>
 </div>
 <button class="btn-primary" type="submit">送信する</button>
+<p class="form-line">入力が面倒なときは、<a href="https://lin.ee/Pul5f6V" rel="noopener" target="_blank">LINEで相談する</a></p>
 </form>
 </div>
 </section></main>
@@ -582,6 +587,7 @@
 <a href="blog/">ブログ</a>
 <a href="about">代表プロフィール</a>
 <a href="aichi">愛知県の企業様へ</a>
+<a href="hekinan">碧南市の企業様へ</a>
 </nav>
 <nav>
 <h3>その他</h3>

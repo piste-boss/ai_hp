@@ -106,6 +106,15 @@ def categorize(slug: str) -> str:
 
 # ---------------------------------------------------------------- 短縮タイトル
 TITLE_OVERRIDES = {
+    # 2026-12-28: 検索語（「claude teams 連携」等）と「できること・できないこと」に合わせた題名。効果は Search Console で前後比較する
+    "claude-code-colorme-integration": "Claude×カラーミーショップ連携｜公式AIコネクターの使い方",
+    "claude-code-slack-integration": "ClaudeとSlackの連携方法｜公式コネクタでできること",
+    "claude-code-dropbox-integration": "ClaudeとDropboxの連携方法｜公式MCPでできること",
+    "claude-code-youtube-integration": "ClaudeとYouTubeは連携できる？動画の読み込みと字幕の渡し方",
+    "claude-code-paypay-integration": "ClaudeとPayPayは連携できる？売上CSVを集計する手順",
+    "claude-code-microsoft-teams-integration": "ClaudeとMicrosoft Teamsの連携方法｜できること・設定手順",
+    "claude-code-instagram-integration": "ClaudeとInstagramの連携方法｜コネクタ・API・手入力",
+    "claude-code-kanjo-bugyo-integration": "Claude Code×勘定奉行連携｜仕訳CSVの作成と点検",
     "claude-code-store-daily-checks": "店の日々の点検・手入れの記録表の作り方｜Claude Code",
     "claude-code-king-of-time-integration": "Claude Code×KING OF TIME連携｜勤怠の締め作業",
     # 自動短縮で意味が落ちるものは手で指定
@@ -165,14 +174,12 @@ TITLE_OVERRIDES = {
     "claude-code-google-drive-integration": "Claude Code × Googleドライブ連携で資料整理を自動化",
     "claude-code-hotpepper-beauty-integration": "Claude Code × ホットペッパービューティーで口コミ返信を自動化",
     "claude-code-food-delivery-integration": "Claude Code × フードデリバリー連携でメニュー文を自動化",
-    "claude-code-microsoft-teams-integration": "Claude Code × Microsoft Teams連携の方法｜会議の要約",
     "claude-code-rakuraku-seisan-integration": "Claude Code × 楽楽精算連携で経費精算をAI自動化",
     "claude-code-timee-integration": "Claude Code × タイミー連携で募集文・手順書をAI自動化",
     "claude-code-zoho-integration": "Claude Code × Zoho連携で顧客管理・見積請求をAI自動化",
     "claude-code-etsy-integration": "Claude Code × Etsy連携で海外販売・英語商品ページを自動化",
     "claude-code-linkedin-integration": "Claude Code × LinkedIn連携で情報発信・B2Bリード獲得を自動化",
     "claude-code-wantedly-integration": "Claude Code × Wantedly連携で採用広報・記事作成を自動化",
-    "claude-code-colorme-integration": "Claude Code × カラーミーショップ連携で受注対応を自動化",
     "claude-code-jalan-integration": "Claude Code × じゃらん連携で宿泊プラン・口コミ返信を自動化",
     "claude-code-andpad-integration": "Claude Code × ANDPAD連携で工事日報・写真整理を自動化",
     "claude-code-make-integration": "Claude Code × Make連携で複数ステップの業務自動化を設計",
@@ -396,7 +403,7 @@ class Article:
             self.thumb_base = "ogp"
         body = s.split("<body", 1)[1] if "<body" in s else s
         # 生成した導線ブロックは本文の文字数・見出しに数えない（実行のたびに wordCount が変わらないように）
-        body = re.sub(r"<!-- seo:(midcta|ctasub|floatcta) -->.*?<!-- /seo:\1 -->", "", body, flags=re.S)
+        body = re.sub(r"<!-- seo:(topcta|midcta|ctasub|floatcta) -->.*?<!-- /seo:\1 -->", "", body, flags=re.S)
         self.h2s = [strip_tags(x) for x in re.findall(r"<h2[^>]*>(.*?)</h2>", body, re.S)]
         self.points = [h for h in self.h2s if h and not re.search(r"目次|よくある|まとめ|導入サポート|関連記事|相談", h)][:3]
         self.faq = self._faq(body)
@@ -782,6 +789,35 @@ def add_cta_sub(body: str) -> str:
     return body[:sp[0]] + seg + body[sp[1]:]
 
 
+# 流入の多い連携記事（2026-12-28、GA4 と Search Console の上位）。記事から入った人の問い合わせ完了が 28 日で 0 件だったため、
+# 冒頭の答えの直後（目次の前）にも相談と LINE の入口を置く。効果を見て対象を増減する。
+TOPCTA_SLUGS = {f"claude-code-{t}-integration" for t in (
+    "lineworks", "cybozu-office", "microsoft-teams", "yayoi", "amazon-seller",
+    "jobcan", "base", "smarthr", "instagram", "airregi")}
+
+
+def add_topcta(body: str, a: Article) -> str:
+    """目次（なければ最初の H2）の直前に置く短い案内枠。1時間で約束する範囲は midcta_block と同じ。"""
+    if a.slug not in TOPCTA_SLUGS or cta_kind(body) != "contact":
+        return body
+    start = re.search(r"</h1>", body)
+    pos = start.end() if start else 0
+    m = (re.compile(r'<(?:div|nav) class="toc').search(body, pos)
+         or re.compile(r"<h2\b[^>]*>\s*目次").search(body, pos) or re.compile(r"<h2\b").search(body, pos))
+    if not m:
+        return body
+    topic = cta_topic(a)[1] or "業務ツール"
+    block = ("<!-- seo:topcta -->\n"
+             '<aside class="seo-midcta seo-topcta" aria-label="無料相談と無料ガイドのご案内">'
+             f'<p class="seo-midcta-lead">{esc(topic)}で試す前の準備を、1時間で一緒に済ませませんか</p>'
+             f'<p>Claude Code のインストール・認証・安全な設定を、画面共有でマンツーマンで進めます（1時間 ¥10,000・税込）。'
+             "自分で進めたい方には、画面つきのセットアップガイド（PDF・全11ページ）を LINE で無料でお渡ししています。</p>"
+             f'<div class="seo-midcta-actions"><a class="seo-midcta-btn" href="{CONTACT_HREF}" data-cta="top">無料で相談する</a>'
+             f'<a class="seo-midcta-line" href="{LINE_HREF}" target="_blank" rel="noopener" data-cta="top">LINEで無料ガイドを受け取る</a></div></aside>\n'
+             "<!-- /seo:topcta -->\n")
+    return body[:m.start()] + block + body[m.start():]
+
+
 def midcta_block(a: Article, kind: str) -> str:
     """記事中盤の案内枠。1時間でできる範囲はサービスページの FAQ に合わせる
     （インストール・認証・最初の指示・安全な設定まで。業務への組み込みは継続プラン）。"""
@@ -830,7 +866,7 @@ def add_midcta(body: str, a: Article) -> str:
              if not SKIP_H2_RE.search(strip_tags(m.group(1)))]
     target = None
     for i, m in enumerate(cands):
-        if i >= 1 and textlen(body[start:start + m.start()]) >= total * 0.4:
+        if i >= 1 and textlen(body[start:start + m.start()]) >= total * (0.6 if a.slug in TOPCTA_SLUGS else 0.4):
             target = start + m.start()
             break
     if target is None:  # 見出しが少ない記事は FAQ の直前、それもなければ相談枠の直前
@@ -889,7 +925,7 @@ def process_article(a: Article, arts: list[Article]) -> str:
     s = normalize_head(a, rel)
     head, body = s.split("</head>", 1)
     for pat in (r"<!-- seo:meta -->.*?<!-- /seo:meta -->\n?", r"<!-- seo:points -->.*?<!-- /seo:points -->\n?", r"<!-- seo:related -->.*?<!-- /seo:related -->\n?", r"<!-- seo:floatcta -->.*?<!-- /seo:floatcta -->\n?",
-                r"<!-- seo:midcta -->.*?<!-- /seo:midcta -->\n?", r"\n?<!-- seo:ctasub -->.*?<!-- /seo:ctasub -->"):
+                r"<!-- seo:topcta -->.*?<!-- /seo:topcta -->\n?", r"<!-- seo:midcta -->.*?<!-- /seo:midcta -->\n?", r"\n?<!-- seo:ctasub -->.*?<!-- /seo:ctasub -->"):
         body = re.sub(pat, "", body, flags=re.S)
     # メタ（h1 直後）
     body = re.sub(r"(</h1>)", r"\1\n" + meta_block(a).replace("\\", "\\\\"), body, count=1)
@@ -923,6 +959,7 @@ def process_article(a: Article, arts: list[Article]) -> str:
     body = normalize_cta_price(body)
     body = add_cta_sub(body)
     body = add_midcta(body, a)
+    body = add_topcta(body, a)  # 冒頭に枠がある記事は、中盤の枠を 60% 地点へ下げて間隔を空ける
     body = body.replace("</body>", float_cta_block(body) + "</body>", 1)
     # 画像
     body = swap_images(body, "../images/", first_eager=True)
@@ -1025,7 +1062,7 @@ def build_blog_index(arts: list[Article], by_slug: dict):
 
 # ---------------------------------------------------------------- トップページ等の画像差し替え
 def swap_top_images():
-    for name in ("index.html", "training.html", "about.html", "claude-code-support.html", "aichi.html"):
+    for name in ("index.html", "training.html", "about.html", "claude-code-support.html", "aichi.html", "hekinan.html"):
         p = ROOT / name
         if not p.exists():
             continue
@@ -1067,7 +1104,7 @@ def build_sitemap(arts: list[Article]):
     today = datetime.now(JST).strftime("%Y-%m-%d")
     latest = max(a.iso for a in arts) if arts else today
     urls = [(SITE + "/", latest, "daily", "1.0")]
-    for name, pr in (("training.html", "0.8"), ("about.html", "0.7"), ("claude-code-support.html", "0.8"), ("aichi.html", "0.6")):
+    for name, pr in (("training.html", "0.8"), ("about.html", "0.7"), ("claude-code-support.html", "0.8"), ("aichi.html", "0.6"), ("hekinan.html", "0.6")):
         if (ROOT / name).exists():
             urls.append((f"{SITE}/{name}", file_lastmod(ROOT / name), "monthly", pr))
     urls.append((f"{SITE}/blog/", latest, "daily", "0.9"))
@@ -1112,6 +1149,7 @@ def build_llms(arts: list[Article]):
         f"- [Claude Code 導入サポート]({SITE}/claude-code-support.html): Claude Code のセットアップから業務への組み込みまでのマンツーマン支援（¥10,000税込/1時間）",
         f"- [AI研修プログラム]({SITE}/training.html): 従業員向け Claude Code 実践研修（全12コマ）。厚生労働省「人材開発支援助成金」の対象",
         f"- [愛知県・西三河の中小企業向けAI導入支援]({SITE}/aichi.html): 地域の事業者向けの案内",
+        f"- [碧南市の会社・お店向けAI導入支援]({SITE}/hekinan.html): 碧南市の事業者向けの案内（訪問・オンライン）",
         f"- [代表プロフィール]({SITE}/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））",
         f"- [ブログ一覧]({SITE}/blog/): 毎日更新。{len(arts)}記事",
         f"- [RSS]({SITE}/feed.xml) / [サイトマップ]({SITE}/sitemap.xml)",
