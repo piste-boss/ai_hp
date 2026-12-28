@@ -21,7 +21,8 @@
   heatmap.async = true;
   heatmap.src = 'https://www.clarity.ms/tag/w54yutjekb';
   document.head.append(heatmap);
-  const allowed = new Set(['generate_lead', 'line_click', 'coconala_click', 'begin_checkout', 'support_page_click', 'training_page_click', 'contact_click']);
+  const allowed = new Set(['generate_lead', 'line_click', 'coconala_click', 'begin_checkout', 'support_page_click', 'training_page_click', 'contact_click',
+    'spot_view', 'plans_view', 'line_view', 'contact_view']);
   window.pisteTrack = (name, parameters = {}) => {
     if (!allowed.has(name)) return;
     const safe = { page_location: cleanLocation };
@@ -48,4 +49,28 @@
     else if (url.hostname === location.hostname && /^\/training(\.html)?$/.test(url.pathname) && location.pathname !== url.pathname)
       window.pisteTrack('training_page_click', { cta_position: anchor.getAttribute?.('data-cta') });
   });
+
+  // 料金・LINE・お問い合わせの欄まで読まれたかを測る。画面の中央付近に1秒以上映ったら、1ページ表示につき1回だけ送る
+  // （メニューからの移動やすばやいスクロールで通り過ぎただけの欄は数えない）
+  const sections = {
+    '/': { spot_view: '#spot', plans_view: '#plans', line_view: '#line-cta', contact_view: '#contact' },
+    '/claude-code-support': { plans_view: '#price' },
+    '/training': { plans_view: '#cost' },
+  }[location.pathname.replace(/(index)?\.html$/, '')] || (location.pathname.startsWith('/blog/') ? { line_view: '.seo-midcta-line' } : {});
+  const watchSections = () => {
+    if (!window.IntersectionObserver) return;
+    for (const [name, selector] of Object.entries(sections)) {
+      const target = document.querySelector(selector);
+      if (!target) continue;
+      let timer;
+      const observer = new IntersectionObserver(entries => {
+        clearTimeout(timer);
+        if (!entries[entries.length - 1].isIntersecting) return;
+        timer = setTimeout(() => { observer.disconnect(); window.pisteTrack(name); }, 1000);
+      }, { rootMargin: '-25% 0px -25% 0px' });
+      observer.observe(target);
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchSections);
+  else watchSections();
 })();

@@ -65,3 +65,27 @@ test('clicks to the contact section and LINE are counted with their position onl
   assert.equal(contact[0][2].cta_position, 'mid');
   assert.equal(e.sandbox.dataLayer.filter(x => x[1] === 'line_click')[0][2].cta_position, 'mid');
 });
+test('price and LINE sections count once, only after staying in view for a second', () => {
+  const e = environment('www.piste-ai.com');
+  const observers = [], timers = new Map();
+  let id = 0;
+  e.sandbox.location.pathname = '/';
+  e.sandbox.setTimeout = fn => { timers.set(++id, fn); return id; };
+  e.sandbox.clearTimeout = key => timers.delete(key);
+  e.sandbox.document.readyState = 'complete';
+  e.sandbox.document.querySelector = selector => ({ selector });
+  e.sandbox.IntersectionObserver = class {
+    constructor(callback) { this.callback = callback; observers.push(this); }
+    observe(target) { this.target = target; }
+    disconnect() { this.done = true; }
+  };
+  vm.runInContext(code, e.sandbox);
+  assert.deepEqual(observers.map(o => o.target.selector), ['#spot', '#plans', '#line-cta', '#contact']);
+  const plans = observers[1], line = observers[2];
+  const run = () => { for (const [key, fn] of [...timers]) { timers.delete(key); fn(); } };
+  line.callback([{ isIntersecting: true }]); line.callback([{ isIntersecting: false }]); run();
+  assert.equal(e.sandbox.dataLayer.filter(x => x[1] === 'line_view').length, 0);
+  plans.callback([{ isIntersecting: true }]); run();
+  assert.equal(e.sandbox.dataLayer.filter(x => x[1] === 'plans_view').length, 1);
+  assert.equal(plans.done, true);
+});
