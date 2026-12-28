@@ -22,6 +22,7 @@ import os
 import re
 import sys
 from datetime import datetime, timezone, timedelta
+import subprocess
 from pathlib import Path
 
 from PIL import Image
@@ -1052,6 +1053,14 @@ def swap_top_images():
 
 # ---------------------------------------------------------------- sitemap / feed / llms.txt
 def file_lastmod(p: Path) -> str:
+    # ビルドで書き直すだけで mtime は今日になる。未変更なら最後にコミットした日を使う
+    try:
+        run = lambda *a: subprocess.run(["git", *a, "--", p.name], cwd=p.parent, capture_output=True, text=True, check=True).stdout.strip()
+        if not run("status", "--porcelain"):
+            committed = run("log", "-1", "--format=%cs")
+            if committed: return committed
+    except (OSError, subprocess.CalledProcessError):
+        pass
     return datetime.fromtimestamp(p.stat().st_mtime, JST).strftime("%Y-%m-%d")
 
 def build_sitemap(arts: list[Article]):
@@ -1066,7 +1075,8 @@ def build_sitemap(arts: list[Article]):
         cat_latest = max([a.iso for a in arts if a.category == slug] or [latest])
         urls.append((f"{SITE}/blog/category-{slug}.html", cat_latest, "weekly", "0.7"))
     for a in sorted(arts, key=lambda x: x.iso, reverse=True):
-        urls.append((a.url, a.iso, "monthly", "0.7"))
+        # 公開日ではなく実質的な更新日（tools/modified.json → dateModified）を伝える
+        urls.append((a.url, max(a.iso, a.modified_dt[:10]), "monthly", "0.7"))
     for name in ("privacy.html", "terms.html", "tokushoho.html"):
         if (ROOT / name).exists():
             urls.append((f"{SITE}/{name}", file_lastmod(ROOT / name), "yearly", "0.3"))

@@ -9,7 +9,7 @@ import json
 import sys
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -49,13 +49,18 @@ def main():
             return str(int(v))
         return str(v)
 
-    values = [fields] + [[cell(v) for v in r] for r in values[1:]]
+    def day(v):
+        # シートが日付型だと 46378 のような連番で返るので YYYY-MM-DD に戻す
+        t = cell(v)
+        return (date(1899, 12, 30) + timedelta(days=int(t))).isoformat() if t.isdigit() else t
+
+    values = [fields] + [[day(r[0])] + [cell(v) for v in r[1:]] for r in values[1:] if r]
     sheet_rows = {r[0]: dict(zip(fields, r + [""] * (len(fields) - len(r)))) for r in values[1:] if r}
 
     rows = {}
     if CSV_PATH.exists():
         with CSV_PATH.open(newline="") as f:
-            rows = {r["date"]: r for r in csv.DictReader(f)}
+            rows = {r["date"]: r for r in csv.DictReader(f) if not r["date"].isdigit()}  # 過去に連番で入った重複行は捨てる
     added = [d for d in sheet_rows if d not in rows]
     rows.update(sheet_rows)  # シートを正とする
     with CSV_PATH.open("w", newline="") as f:
