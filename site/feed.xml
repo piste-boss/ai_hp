@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Tue, 29 Dec 2026 07:34:29 +0900</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 06:59:14 +0900</lastBuildDate>
+  <item>
+    <title>Claude Code × freee人事労務連携で給与計算の前の点検を軽くする！中小企業のための公式の接続手順と任せる範囲の決め方ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-freee-hr-integration.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-freee-hr-integration.html</guid>
+    <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+    <category>ツール連携</category>
+    <description>freee人事労務は、公式の「freee-mcp」でClaude Codeとつなげます。つなぐ手順、給与計算の前に頼める勤怠の抜け・残業と有休・明細の点検、読み取りだけに絞る権限の決め方を、非エンジニア向けにまとめました。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-freee-hr-integration-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Codeは「去年の前提」を覚えたまま年を越す？中小企業のための「覚え書き」の年末点検ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-memory-year-end-check.html</link>
@@ -267,15 +276,6 @@
     <category>AI導入の基礎</category>
     <description>お客様の採寸とお直しの記録が預かり伝票や品物に留めた紙や職人の手帳に分かれている中小企業向けに、Claude Codeで品物ごとの測った日と寸法と仕上げた日の一覧をそろえ、受けたとおりに仕上がった品とやり直しになった品を見分ける手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-measurement-alteration-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeでお客様のアレルギーの申し出の記録を整える！中小企業のための申し出ごとの受けた日と避ける食材と伝えた先の一覧づくりと最後まで伝わった申し出・途中で途切れた申し出を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-allergy-request-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-allergy-request-records.html</guid>
-    <pubDate>Thu, 26 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>お客様のアレルギーの申し出の記録が台帳の余白や伝票や記憶に分かれている中小企業向けに、Claude Codeで申し出ごとの受けた日と避ける食材と伝えた先の一覧をそろえ、最後まで伝わった申し出と途中で途切れた申し出を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-allergy-request-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

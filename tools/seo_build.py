@@ -115,6 +115,7 @@ TITLE_OVERRIDES = {
     "claude-code-microsoft-teams-integration": "ClaudeとMicrosoft Teamsの連携方法｜できること・設定手順",
     "claude-code-instagram-integration": "ClaudeとInstagramの連携方法｜コネクタ・API・手入力",
     "claude-code-kanjo-bugyo-integration": "Claude Code×勘定奉行連携｜仕訳CSVの作成と点検",
+    "claude-code-freee-hr-integration": "Claude Code×freee人事労務連携｜給与計算前の点検",
     "claude-code-store-daily-checks": "店の日々の点検・手入れの記録表の作り方｜Claude Code",
     "claude-code-king-of-time-integration": "Claude Code×KING OF TIME連携｜勤怠の締め作業",
     # 自動短縮で意味が落ちるものは手で指定
