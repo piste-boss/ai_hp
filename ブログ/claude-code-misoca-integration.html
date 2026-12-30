@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code × Misoca連携で請求書づくりと未入金の確認を軽くする！中小企業・一人社長のための公式の接続手順と頼み方ガイド</title>
+<meta name="description" content="Misocaは、弥生公式の「Misoca MCP」でClaudeとつなげます。つなぐ手順、未入金の一覧や請求書づくりの頼み方、無料プランでも使えるCSVの方法、人が確かめる所を、非エンジニア向けにまとめました。">
+<meta name="keywords" content="Claude Code,Misoca,ミソカ,Misoca MCP,Misoca連携,弥生,請求書作成,未入金,入金確認,請求漏れ,中小企業">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Code×Misoca連携｜請求書づくりと未入金の確認">
+<meta property="og:description" content="Misocaは、弥生公式の「Misoca MCP」でClaudeとつなげます。つなぐ手順、未入金の一覧や請求書づくりの頼み方、無料プランでも使えるCSVの方法、人が確かめる所を、非エンジニア向けにまとめました。">
+<meta property="og:url" content="https://www.piste-ai.com/blog/claude-code-misoca-integration.html">
+<meta property="og:image" content="https://www.piste-ai.com/images/blog-claude-code-misoca-integration-og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--black:#1a1a1a;--dark:#2c2c2c;--gold:#c4a24e;--gold-light:#d4b96a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans JP','Inter',sans-serif;background:var(--black);color:#eee;line-height:1.9;}
+header{background:var(--dark);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #444;position:sticky;top:0;z-index:10;}
+header img{height:40px;}
+nav a{color:#ddd;text-decoration:none;margin-left:22px;font-size:14px;}
+nav a:hover{color:var(--gold-light);}
+.wrap{max-width:820px;margin:0 auto;padding:48px 22px 80px;}
+h1{font-size:30px;line-height:1.5;color:#fff;margin-bottom:22px;border-left:5px solid var(--gold);padding-left:18px;}
+.lead{font-size:16px;color:#cfcfcf;margin-bottom:38px;}
+h2{font-size:23px;color:var(--gold-light);margin:46px 0 18px;padding-bottom:8px;border-bottom:1px solid #3a3a3a;}
+h3{font-size:18px;color:#fff;margin:30px 0 12px;}
+p{margin-bottom:16px;color:#e2e2e2;}
+ul,ol{margin:0 0 18px 22px;}
+li{margin-bottom:8px;}
+.toc{background:var(--dark);border:1px solid #444;border-radius:10px;padding:22px 26px;margin-bottom:40px;}
+.toc h2{border:none;margin:0 0 12px;font-size:18px;color:var(--gold);}
+.toc a{color:#ddd;text-decoration:none;}
+.toc a:hover{color:var(--gold-light);}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+th,td{border:1px solid #4a4a4a;padding:10px 12px;text-align:left;}
+th{background:var(--dark);color:var(--gold-light);}
+blockquote{border-left:3px solid var(--gold);background:#232323;padding:14px 18px;margin:18px 0;color:#d8d8d8;}
+.cta{background:linear-gradient(135deg,#2c2c2c,#222);border:1px solid var(--gold);border-radius:12px;padding:34px;margin:50px 0 10px;text-align:center;}
+.cta h2{border:none;color:var(--gold);margin-top:0;}
+.cta .price{font-size:30px;color:#fff;font-weight:700;margin:10px 0;}
+.cta a{display:inline-block;background:var(--gold);color:#1a1a1a;font-weight:700;text-decoration:none;padding:14px 38px;border-radius:8px;margin-top:14px;}
+.cta a:hover{background:var(--gold-light);}
+pre{background:#000;padding:20px;border-radius:5px;overflow-x:auto;margin:20px 0;color:#e2e2e2;font-size:14px;line-height:1.7;}
+footer{background:var(--dark);text-align:center;padding:26px;color:#888;font-size:13px;border-top:1px solid #444;}
+</style>
+</head>
+<body>
+<header>
+<a href="../index.html"><img src="../images/logo.png" alt="Piste ロゴ"></a>
+<nav>
+<a href="../index.html#about">私たちについて</a>
+<a href="../index.html#service">サービス</a>
+<a href="../index.html#blog">ブログ</a>
+<a href="../index.html#contact">お問い合わせ</a>
+</nav>
+</header>
+
+
+<div class="wrap">
+<h1>Claude Code × Misoca連携で請求書づくりと未入金の確認を軽くする！中小企業・一人社長のための公式の接続手順と頼み方ガイド</h1>
+<div class="blog-hero-image" style="margin: 30px 0; border-radius: 12px; overflow: hidden;">
+  <img src="../images/blog-claude-code-misoca-integration.jpg" alt="紙の請求書とノートパソコンの請求書の一覧が、一本の線でつながる机のイメージ" style="width: 100%; height: auto; display: block;" loading="eager" width="1200" height="800">
+</div>
+<p class="lead"><strong>2026年12月31日 ・ 読了目安 約8分</strong></p>
+<p>「月末になると、同じような請求書を一枚ずつ作っている」「入金がまだの請求書を、一覧と通帳を行き来して探している」「AIに請求書を任せたいけれど、まちがった金額のままお客様に届くのが怖い」。Misoca（ミソカ）で請求書を出している会社や一人社長の方から、よく出てくる悩みです。</p>
+<p>先に答えを書きます。<strong>Misocaには、弥生公式のつなぎ役「Misoca MCP」があり、有償プランならClaudeの会話から請求書の作成や一覧の確認を頼めます。</strong> Claudeに登録したつなぎ役は、同じアカウントでログインしたClaude Codeからも使えます。一方で、請求書の直しやメールの送付には対応していません。だから、<strong>「作る・調べる」はClaude Code、「直す・送る」は人がMisocaの画面で行う</strong>、という分け方が自然に作れます。</p>
+<p>この記事では、つなぐ手順、毎月の請求で頼めること、無料プランの方向けのCSVを使う方法を、非エンジニアの方向けにまとめます。内容は、2026年12月31日時点で確かめた弥生とClaude Codeの公式の説明をもとにしています。筆者が実際の請求データで動かした結果ではないので、画面の名前や動き方は、お使いの環境で確かめてください。</p>
+<div class="toc"><h2>目次</h2><ul><li><a href="#s1">何ができて、何ができないのか</a></li><li><a href="#s2">つなぐ前に確かめる三つのこと</a></li><li><a href="#s3">Claude CodeとMisocaをつなぐ手順</a></li><li><a href="#s4">毎月の請求で頼める三つのこと</a></li><li><a href="#s5">無料プランや、件数が多い会社はCSVを使う</a></li><li><a href="#s6">任せる範囲を、ルールの紙に書いておく</a></li><li><a href="#s7">よくあるつまずき5型</a></li><li><a href="#s8">よくある質問</a></li><li><a href="#s9">まとめ</a></li></ul></div>
+<h2 id="s1">何ができて、何ができないのか</h2>
+<p><a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=31438" target="_blank" rel="noopener">弥生の公式サポートページ</a>と<a href="https://www.misoca.jp/blog/update_20260915" target="_blank" rel="noopener">提供開始のお知らせ</a>に載っている範囲を、表にしました。</p>
+<table><thead><tr><th>やりたいこと</th><th>Misoca MCPの対応</th><th>はじめのおすすめ</th></tr></thead><tbody><tr><td>請求書の一覧、詳細を見る</td><td>できる</td><td>任せてよい</td></tr><tr><td>請求済・未請求、入金済・未入金を見る</td><td>できる</td><td>任せてよい</td></tr><tr><td>請求済、入金済などの印を変える</td><td>できる</td><td>人が画面で行う</td></tr><tr><td>取引先・送り先の一覧、詳細を見る</td><td>できる</td><td>任せてよい</td></tr><tr><td>請求書を新しく作る</td><td>できる</td><td>下書きの表を見てから</td></tr><tr><td>取引先・送り先を新しく登録する</td><td>できる</td><td>似た名前がないか見てから</td></tr><tr><td>請求書をごみ箱へ移す、戻す</td><td>できる</td><td>人が画面で行う</td></tr><tr><td>請求書の内容を直す、削除する</td><td>できない</td><td>人が画面で行う</td></tr><tr><td>請求書をメールで送る</td><td>できない</td><td>人が画面で行う</td></tr><tr><td>見積書、納品書、領収書の操作</td><td>できない</td><td>人が画面で行う</td></tr></tbody></table>
+<p>二つ目と三つ目の違いに気をつけてください。弥生のお知らせには、請求書の印（ステータス）の変更もできると書かれています。まちがって「入金済」に変わると、まだ払われていない請求書が未入金の一覧から抜け落ちます。</p>
+<p>請求書のPDFを取り出す機能もあります。ただし、会話の中で受け取れるかどうかは、使うAIツールによって変わると説明されています。受け取れないときは、Misocaの画面から取り出します。</p>
+<p>「送れないなら不便では」と思うかもしれません。けれども、請求書でいちばん困るのは、まちがったものがお客様に届くことです。送る前に必ず人の目が入る形は、むしろ安心材料になります。</p>
+<h2 id="s2">つなぐ前に確かめる三つのこと</h2>
+<h3>1. 有償プランを使っているか</h3>
+<p>Misoca MCPの対象は、有償プランの契約者です。<a href="https://www.yayoi-kk.co.jp/seikyusho/price/" target="_blank" rel="noopener">公式の料金ページ</a>には、次のように載っています。</p>
+<table><thead><tr><th>プラン</th><th>1か月に作れる請求書</th><th>料金（税抜）</th><th>Misoca MCP</th></tr></thead><tbody><tr><td>無料プラン</td><td>10通まで</td><td>無料</td><td>使えない</td></tr><tr><td>プラン15</td><td>15通まで</td><td>年8,800円</td><td>使える</td></tr><tr><td>プラン100</td><td>100通まで</td><td>年33,500円</td><td>使える</td></tr><tr><td>プラン1000</td><td>1,000通まで</td><td>年114,000円</td><td>使える</td></tr></tbody></table>
+<p>有償プランで作成できる数を超えた分は、1通70円（税抜）がかかると案内されています。無料プランの方は、後半の「CSVを使う方法」へ進んでください。</p>
+<p><strong>これからMisocaを始める方は、申し込みの受付に注意が要ります。</strong> 弥生は2026年12月25日から、<a href="https://www.yayoi-kk.co.jp/news/detail.20261225-03/" target="_blank" rel="noopener">Misocaの無料体験プランの新規申し込みを一時停止</a>しています。無料プランは、無料体験の期間が終わると切り替わる仕組みなので、新しく無料で始めることは、いまはできません。有償プランは通常どおり申し込めます。すでに使っている方は、無料体験プランも含めて、そのまま使えると案内されています。再開の時期は、2026年12月31日の時点ではまだ示されていません。料金や受付の状況は変わるので、契約の前に公式の画面で見直してください。</p>
+<h3>2. だれのアカウントでつなぐか</h3>
+<p>できる操作は、Misocaにログインしている人の権限の範囲内です。<strong>もともと請求書を作っている人が、自分のアカウントでつなぐ</strong>のが基本の形です。</p>
+<p>Claudeを会社向けの契約（TeamやEnterprise）で使っている場合は、個人でつなぎ役を追加できません。先に、組織の管理者がMisoca MCPを登録する必要があります。</p>
+<h3>3. 取引先の情報をAIに渡してよいか</h3>
+<p>会話でやり取りした内容は、AIツールとその提供元に送られます。国外に送られる場合があることも、公式の注意書きにあります。入力した内容がAIの学習に使われない設定になっているかは、利用者が自分で確かめるものとされています。取引先との約束で外に出せない情報があるときは、つなぐ前に範囲を決めておきましょう。線の引き方は、<a href="claude-code-confidential-data-rules.html">機密情報の取り扱いの記事</a>にまとめています。</p>
+<h2 id="s3">Claude CodeとMisocaをつなぐ手順</h2>
+<p>弥生の説明ページには、ClaudeのWeb版とデスクトップ版での手順が載っています。Claude Codeの名前は出てきませんが、<a href="https://code.claude.com/docs/en/mcp" target="_blank" rel="noopener">Claude Codeの公式の説明・英語</a>では、Claudeのアカウントでログインしていれば、Claudeに追加したつなぎ役（コネクタ）がClaude Codeでも使えるとされています。なお、<a href="https://www.yayoi-kk.co.jp/seikyusho/scene/mcp/" target="_blank" rel="noopener">弥生の紹介ページ</a>では、いまはベータ機能（試験的な提供）で、画面や手順が変わることがあると案内されています。次の順で進めます。</p>
+<ol>
+<li>弥生の公式サポートで<a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=31438" target="_blank" rel="noopener">「Misoca MCPを利用する」</a>というページを開き、載っている接続先のアドレスをコピーします</li>
+<li>Claudeの「カスタマイズ」から「コネクタ」を開き、「追加」「カスタムコネクタを追加」と進みます</li>
+<li>名前に「Misoca MCP」と入れ、コピーしたアドレスを貼り付けて進みます</li>
+<li>確認の画面で、認証が「常に必須」になっていることなど、公式ページの説明と同じ表示かを見てから追加します</li>
+<li>「連携」を選び、Misocaのログイン画面でログインして、承認します</li>
+<li>Claude Codeを開き、<code>/mcp</code> と打って、一覧にMisocaが出ているかを見ます</li>
+</ol>
+<p>接続先のアドレスは、<strong>必ず弥生の公式ページからコピーしてください。</strong> 検索で見つけた別のページのものは使いません。パスワードはMisocaのログイン画面にだけ入れ、会話の中には書きません。</p>
+<p>一覧に出てこないときは、Claude Codeに同じClaudeのアカウントでログインしているかを、まず確かめます。</p>
+<h3>つないだら、最初に確かめること</h3>
+<pre><code>Misocaにつながっているか確かめます。読み取りだけを行ってください。
+1. 登録されている取引先の名前を5件
+2. 2026年12月に作った請求書の件数
+3. そのうち、一番新しい1件の請求書番号、取引先名、金額
+請求書や取引先の作成、入金済などの印の変更、ごみ箱への移動は行わないでください。</code></pre>
+<p>三つ目の答えを、Misocaの画面と見比べます。番号も金額も同じなら、正しい会社のデータにつながっています。</p>
+<h2 id="s4">毎月の請求で頼める三つのこと</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-misoca-integration-01.jpg" alt="請求書の一覧と別の表を並べ、気になる行に印をつけて見比べるイメージ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="675">
+</div>
+<h3>1. 入金がまだの請求書を一覧にする</h3>
+<p>いちばん先に試してほしいのがこれです。読むだけなので、元のデータは変わりません。</p>
+<pre><code>Misocaの請求書のうち、入金ステータスが「未入金」のものを一覧にしてください。
+読み取りだけを行ってください。
+列は「取引先名、請求書番号、請求日、支払期限、金額、期限を過ぎた日数」にしてください。
+今日は2026年12月31日として数えてください。
+期限が書かれていないものは空欄にし、推測で埋めないでください。
+期限を過ぎた日数が多い順に並べてください。</code></pre>
+<p>ここで一つ気をつけたいことがあります。<strong>「未入金」は、Misocaの上での印です。</strong> 振り込まれていても、入金済に変えていなければ「未入金」と出ます。催促の連絡をする前に、必ず通帳や入出金の明細と見比べてください。入金済のお客様に催促を送ってしまうと、信用に関わります。催促の文面の作り方は、<a href="claude-code-receivables-payment-check.html">入金確認と督促の記事</a>で説明しています。</p>
+<h3>2. 請求がまだの仕事がないかを見つける</h3>
+<pre><code>作業フォルダの「12月の仕事一覧.csv」と、Misocaの2026年12月の請求書を見比べてください。
+読み取りだけを行ってください。
+1. 仕事の一覧にあるのに、請求書が見つからないもの
+2. 請求書はあるが、金額が一覧と違うもの
+3. 取引先名の書き方が違い、同じ相手か判断できないもの
+この三つに分けて表にしてください。
+三つ目は、勝手に同じ相手と決めないでください。</code></pre>
+<p>公式の注意でも、似た取引先名やあいまいな指示は、AIが取り違えることがあるとされています。「株式会社」の有無や、支店名の違いは、人が見て決める所です。</p>
+<h3>3. 請求書を作る前に、表で見せてもらう</h3>
+<p>作成を頼むときは、いきなり作らせず、二段に分けます。まず表だけを出してもらいます。</p>
+<pre><code>次の内容で請求書を作る準備をします。まだ作成しないでください。
+・取引先: 〇〇工務店
+・件名: 12月分 定期点検
+・品目: 定期点検 1回 30,000円（税抜）
+・請求日: 2026年12月31日
+・支払期限: 2027年1月31日
+Misocaの取引先から該当する相手を探し、候補が二つ以上あれば全部見せてください。
+税抜の小計、消費税、合計を表にしてください。
+足りない情報があれば、推測せずに質問してください。</code></pre>
+<p>表を見て、取引先名、金額、日付が合っていたら、次のように頼みます。</p>
+<pre><code>この表のとおりに、請求書を1件だけ作ってください。
+作ったあとで、請求書番号、取引先名、合計、支払期限を読み直して見せてください。</code></pre>
+<p><strong>最初の月は、1件ずつ作るのがおすすめです。</strong> まとめて10件を頼むと、一つの勘違いが10件に広がります。また、作った請求書の中身を直す操作は、Misoca MCPにはありません。まちがいに気づいたら、Misocaの画面で直します。</p>
+<p>請求書の数は、毎月1日から末日までに作った数で数えると案内されています。試しに作った分をごみ箱へ移したときに、その数から引かれるかどうかは、確かめた公式ページでは見つけられませんでした。作成数の少ないプランの方は、練習で何枚も作らないほうが安心です。</p>
+<h2 id="s5">無料プランや、件数が多い会社はCSVを使う</h2>
+<p>Misocaには、CSV（表の形をしたファイル）を読み込んで、請求書をまとめて作る機能もあります。この方法なら、Claude CodeをMisocaに直接つながなくても、表の準備と点検を任せられます。</p>
+<ol>
+<li>Misocaの請求書一覧から「一括作成/郵送」を選び、記入用のテンプレートをダウンロードします</li>
+<li>テンプレートと、仕事の一覧を同じ作業フォルダに置きます</li>
+<li>Claude Codeに、テンプレートの形に合わせた表を作ってもらいます</li>
+<li>人が中身を確かめ、Misocaの画面から読み込みます</li>
+</ol>
+<pre><code>「テンプレート.csv」の1行目の見出しは、消したり変えたりしないでください。
+「12月の仕事一覧.csv」の内容を、このテンプレートの形に合わせて、
+「請求書_取り込み用.csv」という新しいファイルに書き出してください。
+元の二つのファイルは変更しないでください。
+どの列に何を入れたかの対応表と、件数、合計金額も出してください。
+入れる場所が分からない項目は、空欄にして一覧で教えてください。</code></pre>
+<p>気をつける所は三つあります。</p>
+<ul>
+<li><strong>見出しの行は変えない</strong>: <a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=22137" target="_blank" rel="noopener">公式の説明</a>でも、1行目の見出しは削除や変更をしないよう案内されています</li>
+<li><strong>文字の種類を合わせる</strong>: テンプレートは二種類あります。Windows版のExcelで開くなら、Shift-JIS版を選びます</li>
+<li><strong>管理コードを使う</strong>: 取引先に管理コードを付けてCSVにも書くと、作った請求書が取引先と結びつきます。同じコードを二つの取引先に付けるとエラーになります</li>
+</ul>
+<p>テンプレートを読み込む画面には、続けて郵送の手続きへ進む選択肢もあります。はじめは選ばず、作られた請求書を画面で見てから、送り方を決めてください。無料プランで作れる数は、CSVを使っても変わりません。</p>
+<h2 id="s6">任せる範囲を、ルールの紙に書いておく</h2>
+<div class="blog-section-image" style="margin: 25px 0; border-radius: 8px; overflow: hidden;">
+  <img src="../images/blog-claude-code-misoca-integration-02.jpg" alt="作られた請求書の内容を、送る前に人が確かめているイメージ" style="width: 100%; height: auto; display: block;" loading="lazy" width="1200" height="675">
+</div>
+<p>毎回守ってほしいことは、作業フォルダのCLAUDE.md（ルールの紙）に書いておきます。書き方は、<a href="claude-code-claudemd-memory-guide.html">CLAUDE.mdの記事</a>で説明しています。</p>
+<pre><code>Misocaの作業では、次を守る。
+請求書を作る前に、取引先名、品目、税抜の小計、消費税、合計、支払期限を表で見せ、返事を待つ。
+作成は1件ずつ行う。
+ごみ箱への移動、入金済などの印の変更、取引先の新規登録は、頼まれたときだけ行う。
+取引先の候補が二つ以上あるときは、選ばずに聞く。</code></pre>
+<p>ただし、ルールの紙はお願いであって、必ず止める仕掛けではありません。Claude Codeが道具を使う許可を求めてきたら、<strong>何をする道具か、どの取引先の、いくらの請求書か</strong>を読んでから許可します。作成、印の変更、ごみ箱への移動については、「今後は確認しない」を選ばないでください。</p>
+<p>もう一つ、Misocaには請求書を決まった日に自動で作り、自動でメール送信まで行う予約の機能があります。初めの設定では、メールは送らないようになっています。この予約を使っている取引先は、Claude Codeで同じ月の請求書を作ると二重になるおそれがあります。先に、予約の一覧を画面で見ておきましょう。</p>
+<h2 id="s7">よくあるつまずき5型</h2>
+<table><thead><tr><th>つまずき</th><th>起きること</th><th>手当て</th></tr></thead><tbody><tr><td>無料プランのままつなごうとする</td><td>Misoca MCPが使えない</td><td>プランを確かめるか、CSVの方法を使う</td></tr><tr><td>似た名前の取引先を選んでしまう</td><td>別の会社あての請求書ができる</td><td>候補を全部見せてもらい、人が選ぶ</td></tr><tr><td>「未入金」をそのまま信じる</td><td>入金済の相手に催促してしまう</td><td>通帳や明細と見比べる</td></tr><tr><td>税込か税抜かを言わずに頼む</td><td>合計がずれる</td><td>「税抜」と書き、合計を表で見る</td></tr><tr><td>作ったあとで直しを頼む</td><td>会話からは直せない</td><td>作る前に表で確かめ、直しは画面で行う</td></tr></tbody></table>
+<h2 id="s8">よくある質問</h2>
+<h3>見積書も作れますか</h3>
+<p>2026年12月31日時点の公式の説明では、見積書、納品書、領収書の操作には対応していません。見積書は、Claude Codeで品目と金額の下書きを作り、Misocaの画面で入力する形になります。</p>
+<h3>弥生会計も一緒につながりますか</h3>
+<p>この記事で紹介したMisoca MCPで扱えるのは、請求書と、取引先・送り先です。会計ソフトへの仕訳の連携は、Misocaの画面にある別の機能として用意されています。弥生会計での仕訳や記帳の頼み方は、<a href="claude-code-yayoi-integration.html">弥生会計との連携の記事</a>をご覧ください。</p>
+<h3>うまく動かないとき、弥生に聞けますか</h3>
+<p>公式ページでは、個別の設定や使い方、Misoca MCPを通したエラーについての問い合わせは、原則として受け付けていないとされています。急ぎの請求で困らないよう、画面で作るいつもの手順も残しておいてください。</p>
+<h3>使うのをやめたいときは、どうしますか</h3>
+<p>Claudeの「カスタマイズ」の「コネクタ」から、Misocaとの連携を切ります。そのあと、Claude Codeで <code>/mcp</code> を開き、使えない状態になったかを確かめると安心です。</p>
+<h2 id="s9">まとめ</h2>
+<ul>
+<li>Misocaは、公式の「Misoca MCP」でClaudeとつなげる。対象は有償プラン</li>
+<li>請求書の作成、一覧、入金の状態の確認はできる。直しとメールの送付は、人が画面で行う</li>
+<li>最初に頼むなら「未入金の一覧」。催促の前に、通帳や明細と必ず見比べる</li>
+<li>作成は、表で確かめてから1件ずつ。取引先の取り違えに気をつける</li>
+<li>無料プランや件数の多い会社は、CSVのテンプレートに合わせた表づくりを任せる</li>
+</ul>
+<div class="cta">
+<h2>Claude Code導入サポートのご案内</h2>
+<p>「Misocaとつなぐ所を一緒に進めてほしい」「自社の請求の流れに合わせて、任せる所と人が見る所を分けたい」という方向けに、Claude Codeの導入サポートを承っています。</p>
+<p class="price">Claude Code導入サポート 1時間 ¥10,000（税込）</p>
+<ul>
+<li>Claude Codeのセットアップから、最初の作業を一つ進めるところまでを一緒に行います</li>
+<li>未入金の一覧や請求書の頼み方と、ルールの紙をその場で整えます</li>
+<li>人が確かめる所と、任せてよい所の分け方をご提案します</li>
+</ul>
+<p>ご希望の方は、このページの「導入サポートに申し込む」ボタンからお申し込みください。ご不明な点も、同じボタンの先からお気軽にお尋ねください。</p>
+<a href="../index.html#contact">導入サポートに申し込む</a>
+</div>
+</div>
+<footer>&copy; 2026 Piste. All rights reserved.</footer>
+</body>
+</html>
