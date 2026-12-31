@@ -14,7 +14,7 @@
 - [横浜の中小企業向けAI導入支援](https://www.piste-ai.com/yokohama.html): 横浜の事業者向けの案内（オンライン）と、使える公的支援
 - [名古屋の中小企業向けAI導入支援](https://www.piste-ai.com/nagoya.html): 名古屋の事業者向けの案内（訪問・オンライン）と、使える公的支援
 - [代表プロフィール](https://www.piste-ai.com/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））
-- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。260記事
+- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。261記事
 - [RSS](https://www.piste-ai.com/feed.xml) / [サイトマップ](https://www.piste-ai.com/sitemap.xml)
 
 ## 料金（税込）
@@ -31,6 +31,7 @@
 Claude Code と業務ツール（会計・EC・SNS・チャット・予約など）をつなぐ自動化ガイド。一覧: https://www.piste-ai.com/blog/category-tool-integration.html
 
 - [Claude Code × バクラク請求書受取で支払い前の点検を軽くする！中小企業のための仕訳CSVの見比べと二重払いを防ぐ頼み方ガイド](https://www.piste-ai.com/blog/claude-code-bakuraku-integration.html) (2027-01-01): バクラク請求書受取とClaude Codeを組み合わせて、支払い前の点検を軽くする方法です。仕訳CSVの写しを使った二重払いの候補探し、先月との見比べ、直接つなぐときの注意を、非エンジニア向けにまとめました。
+- [Claude Code × freee人事労務連携で給与計算の前の点検を軽くする！中小企業のための公式の接続手順と任せる範囲の決め方ガイド](https://www.piste-ai.com/blog/claude-code-freee-hr-integration.html) (2027-01-01): freee人事労務は、公式の「freee-mcp」でClaude Codeとつなげます。つなぐ手順、給与計算の前に頼める勤怠の抜け・残業と有休・明細の点検、読み取りだけに絞る権限の決め方を、非エンジニア向けにまとめました。
 - [Claude Code × Misoca連携で請求書づくりと未入金の確認を軽くする！中小企業・一人社長のための公式の接続手順と頼み方ガイド](https://www.piste-ai.com/blog/claude-code-misoca-integration.html) (2026-12-31): Misocaは、弥生公式の「Misoca MCP」でClaudeとつなげます。つなぐ手順、未入金の一覧や請求書づくりの頼み方、無料プランでも使えるCSVの方法、人が確かめる所を、非エンジニア向けにまとめました。
 - [Claude Code × 勘定奉行連携で仕訳データの準備と点検を軽くする｜受入用CSVの作り方と確認手順](https://www.piste-ai.com/blog/claude-code-kanjo-bugyo-integration.html) (2026-12-28): 勘定奉行と Claude を直接つなぐ公式コネクタは確認できず、仕訳の受入用CSVを Claude Code で作り、人が確認して取り込む方法が現実的です。CSVの準備・取り込み前後の点検の手順と指示例、APIや奉行AIとの違い、奉行11シリーズのサポート終了時期を解説します。
 - [Claude Code × KING OF TIME連携で勤怠の締め作業を軽くする｜打刻漏れ・残業・有休の確認手順](https://www.piste-ai.com/blog/claude-code-king-of-time-integration.html) (2026-12-21): Claude CodeとKING OF TIMEを組み合わせ、月別データ・日別データのCSVから打刻漏れ・残業の超過・有休の取得状況を確認する手順を解説。CSVを渡す方法とWebAPIを使う方法の違い、利用禁止時間帯などの注意点も紹介します。
