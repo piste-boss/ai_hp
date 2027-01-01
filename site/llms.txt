@@ -14,7 +14,7 @@
 - [横浜の中小企業向けAI導入支援](https://www.piste-ai.com/yokohama.html): 横浜の事業者向けの案内（オンライン）と、使える公的支援
 - [名古屋の中小企業向けAI導入支援](https://www.piste-ai.com/nagoya.html): 名古屋の事業者向けの案内（訪問・オンライン）と、使える公的支援
 - [代表プロフィール](https://www.piste-ai.com/about.html): 石川 卓（岐阜大学大学院修了、大手鉄鋼メーカーで約8年勤務、400社以上のAI導入支援（2026年9月時点））
-- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。261記事
+- [ブログ一覧](https://www.piste-ai.com/blog/): 毎日更新。262記事
 - [RSS](https://www.piste-ai.com/feed.xml) / [サイトマップ](https://www.piste-ai.com/sitemap.xml)
 
 ## 料金（税込）
@@ -30,6 +30,7 @@
 
 Claude Code と業務ツール（会計・EC・SNS・チャット・予約など）をつなぐ自動化ガイド。一覧: https://www.piste-ai.com/blog/category-tool-integration.html
 
+- [Claude Code × マネーフォワード クラウド経費で締め前の点検を軽くする！中小企業のための重複申請の見つけ方と明細CSVの頼み方ガイド](https://www.piste-ai.com/blog/claude-code-moneyforward-expense-integration.html) (2027-01-02): マネーフォワード クラウド経費の明細CSVをClaude Codeで点検し、アラートに出ない重複申請の候補を探す方法です。アラートの条件、名前の伏せ方、差し戻し文の下書きまで、非エンジニア向けにまとめました。
 - [Claude Code × バクラク請求書受取で支払い前の点検を軽くする！中小企業のための仕訳CSVの見比べと二重払いを防ぐ頼み方ガイド](https://www.piste-ai.com/blog/claude-code-bakuraku-integration.html) (2027-01-01): バクラク請求書受取とClaude Codeを組み合わせて、支払い前の点検を軽くする方法です。仕訳CSVの写しを使った二重払いの候補探し、先月との見比べ、直接つなぐときの注意を、非エンジニア向けにまとめました。
 - [Claude Code × freee人事労務連携で給与計算の前の点検を軽くする！中小企業のための公式の接続手順と任せる範囲の決め方ガイド](https://www.piste-ai.com/blog/claude-code-freee-hr-integration.html) (2027-01-01): freee人事労務は、公式の「freee-mcp」でClaude Codeとつなげます。つなぐ手順、給与計算の前に頼める勤怠の抜け・残業と有休・明細の点検、読み取りだけに絞る権限の決め方を、非エンジニア向けにまとめました。
 - [Claude Code × Misoca連携で請求書づくりと未入金の確認を軽くする！中小企業・一人社長のための公式の接続手順と頼み方ガイド](https://www.piste-ai.com/blog/claude-code-misoca-integration.html) (2026-12-31): Misocaは、弥生公式の「Misoca MCP」でClaudeとつなげます。つなぐ手順、未入金の一覧や請求書づくりの頼み方、無料プランでも使えるCSVの方法、人が確かめる所を、非エンジニア向けにまとめました。

@@ -6,7 +6,16 @@
   <atom:link href="https://www.piste-ai.com/feed.xml" rel="self" type="application/rss+xml"/>
   <description>中小企業のための Claude Code・AI活用ガイド。ツール連携、経理・財務、営業・顧客対応、業務記録・現場改善、AI導入の基礎を毎日更新。</description>
   <language>ja</language>
-  <lastBuildDate>Fri, 01 Jan 2027 08:43:39 +0900</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 07:00:46 +0900</lastBuildDate>
+  <item>
+    <title>Claude Code × マネーフォワード クラウド経費で締め前の点検を軽くする！中小企業のための重複申請の見つけ方と明細CSVの頼み方ガイド</title>
+    <link>https://www.piste-ai.com/blog/claude-code-moneyforward-expense-integration.html</link>
+    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-moneyforward-expense-integration.html</guid>
+    <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+    <category>ツール連携</category>
+    <description>マネーフォワード クラウド経費の明細CSVをClaude Codeで点検し、アラートに出ない重複申請の候補を探す方法です。アラートの条件、名前の伏せ方、差し戻し文の下書きまで、非エンジニア向けにまとめました。</description>
+    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-moneyforward-expense-integration-og.jpg" type="image/jpeg" length="0"/>
+  </item>
   <item>
     <title>Claude Code × バクラク請求書受取で支払い前の点検を軽くする！中小企業のための仕訳CSVの見比べと二重払いを防ぐ頼み方ガイド</title>
     <link>https://www.piste-ai.com/blog/claude-code-bakuraku-integration.html</link>
@@ -267,15 +276,6 @@
     <category>業務記録・現場改善</category>
     <description>年末の大掃除の記録が去年の予定表の書き込みや業者の請求書に分かれている中小企業向けに、Claude Codeで場所ごとの掃除した年とかかった時間と出たごみの量の一覧をそろえ、今年やる場所と来年に回す場所を見分ける手順を解説します。</description>
     <enclosure url="https://www.piste-ai.com/images/blog-claude-code-year-end-cleaning-records-og.jpg" type="image/jpeg" length="0"/>
-  </item>
-  <item>
-    <title>Claude Codeで売り場の陳列替えの記録を整える！中小企業のための棚ごとの替えた日と置いた品物と売れた数の一覧づくりと動きのよくなった棚・変わらなかった棚を分ける判断材料整理ガイド</title>
-    <link>https://www.piste-ai.com/blog/claude-code-shelf-display-change-records.html</link>
-    <guid isPermaLink="true">https://www.piste-ai.com/blog/claude-code-shelf-display-change-records.html</guid>
-    <pubDate>Mon, 30 Nov 2026 09:00:00 +0900</pubDate>
-    <category>AI導入の基礎</category>
-    <description>売り場の陳列替えの記録が替えた人の記憶や写真や売れた数の控えに分かれている中小企業向けに、Claude Codeで棚ごとの替えた日と置いた品物と前後の売れた数の一覧をそろえ、動きのよくなった棚と変わらなかった棚を見分ける手順を解説します。</description>
-    <enclosure url="https://www.piste-ai.com/images/blog-claude-code-shelf-display-change-records-og.jpg" type="image/jpeg" length="0"/>
   </item>
 </channel>
 </rss>

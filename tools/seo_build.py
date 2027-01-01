@@ -117,6 +117,7 @@ TITLE_OVERRIDES = {
     "claude-code-kanjo-bugyo-integration": "Claude Code×勘定奉行連携｜仕訳CSVの作成と点検",
     "claude-code-freee-hr-integration": "Claude Code×freee人事労務連携｜給与計算前の点検",
     "claude-code-misoca-integration": "Claude Code×Misoca連携｜請求書づくりと未入金の確認",
+    "claude-code-moneyforward-expense-integration": "Claude Code×マネーフォワード経費｜重複申請の探し方",
     "claude-code-bakuraku-integration": "Claude Code×バクラク連携｜仕訳CSVの点検と二重払い防止",
     "claude-code-store-daily-checks": "店の日々の点検・手入れの記録表の作り方｜Claude Code",
     "claude-code-king-of-time-integration": "Claude Code×KING OF TIME連携｜勤怠の締め作業",
